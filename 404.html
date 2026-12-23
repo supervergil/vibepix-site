@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — VibePix</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/vibepix-site/assets/icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#0A0714;--text:#F2EEF9;--muted:#A79FBB;--dim:#6E6584;--line:rgba(255,255,255,.09);--glass:rgba(255,255,255,.04);--grad:linear-gradient(115deg,#E458F0,#8B5CF6 48%,#45C8F1)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--text);font-family:-apple-system,'PingFang SC','Segoe UI',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+  body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 40%,#000 30%,transparent 75%)}
+  .box{position:relative;max-width:520px}
+  .code{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);margin-bottom:16px}
+  h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(40px,8vw,72px);line-height:1;letter-spacing:-1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:16px}
+  p{color:var(--muted);margin-bottom:32px}
+  a.btn{display:inline-flex;align-items:center;gap:8px;background:var(--grad);color:#0B0714;font-weight:600;font-size:15px;padding:13px 22px;border-radius:12px;text-decoration:none}
+  a.btn:hover{filter:brightness(1.08)}
+  img{width:64px;border-radius:16px;margin-bottom:24px}
+</style>
+</head>
+<body>
+  <div class="box">
+    <img src="/vibepix-site/assets/icon-256.png" alt="VibePix">
+    <div class="code">404 · not found</div>
+    <h1>这一帧没渲染出来。</h1>
+    <p>你找的页面不存在，可能被移动了。回首页看看别的。</p>
+    <a class="btn" href="/vibepix-site/">回到首页</a>
+  </div>
+</body>
+</html>

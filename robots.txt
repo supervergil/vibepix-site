@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://supervergil.github.io/vibepix-site/sitemap.xml
