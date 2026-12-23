@@ -177,8 +177,8 @@
   @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:36px}.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw);height:min(420px,88vw)}}
 
   /* ---------- section scaffolding ---------- */
-  section{padding:76px 0}
-  .sec-label{font-family:var(--mono);font-size:12.5px;color:var(--dim);margin-bottom:14px}
+  section{padding:52px 0}
+  @media(max-width:700px){section{padding:40px 0}}
   h2{font-family:var(--display);font-weight:700;font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.3px;margin-bottom:16px}
   .sec-sub{color:var(--muted);max-width:56ch;margin-bottom:44px}
 
@@ -210,13 +210,6 @@
   .b-lg::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;
       background:radial-gradient(circle,rgba(139,92,246,.22),transparent 70%)}
   @media(max-width:880px){.bento{grid-template-columns:1fr}.b-lg,.b-md,.b-sm{grid-column:span 1;grid-row:auto}}
-  /* real shots */
-  .shots-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;margin:26px 0 18px}
-  .shots-grid figure{margin:0;border:1px solid var(--line);background:var(--glass);border-radius:var(--r);overflow:hidden}
-  .shots-grid img{display:block;width:100%;height:100%;object-fit:cover}
-  .shots-grid figcaption{padding:12px 16px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
-  .shots-grid figcaption b{color:var(--text);font-weight:600}
-  @media(max-width:880px){.shots-grid{grid-template-columns:1fr}}
 
   /* marketplace */
   .market{border:1px solid var(--line);border-radius:22px;padding:48px;position:relative;overflow:hidden;
@@ -314,7 +307,6 @@
 
 <section id="local">
   <div class="wrap">
-    <div class="sec-label">// 为什么本地</div>
     <h2>生成，不必上传。</h2>
     <p class="sec-sub">云端生图工具要你的提示词、你的参考图。VibePix 把这些都留在你手里。</p>
     <div class="rows">
@@ -327,7 +319,6 @@
 
 <section id="models">
   <div class="wrap">
-    <div class="sec-label">// 模型</div>
     <h2>主流开源模型，原生引擎驱动。</h2>
     <p class="sec-sub">底层是 sd.cpp 与 llama.cpp 的原生管线，Metal / CUDA 加速，不走兼容层。</p>
     <div class="chips">
@@ -344,7 +335,6 @@
 
 <section id="features">
   <div class="wrap">
-    <div class="sec-label">// 特性</div>
     <h2>说人话就出图，还能抠细节。</h2>
     <div class="bento">
       <div class="card b-lg">
@@ -378,27 +368,10 @@
   </div>
 </section>
 
-<section id="shots">
-  <div class="wrap">
-    <div class="sec-label">// 真实画面</div>
-    <h2>不是渲染图，每一帧都是实拍。</h2>
-    <div class="shots-grid">
-      <figure>
-        <img src="assets/shot-result.png" alt="VibePix 生成界面：一句中文描述直接出图，Cyberpunk 夜市画面" loading="lazy">
-        <figcaption><b>提需求，就出图</b> —— 一句描述直接生成，附实时倒计时与每步耗时</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/shot-editor.png" alt="VibePix 遮罩标注编辑器：框选霓虹灯牌区域做局部精修" loading="lazy">
-        <figcaption><b>涂哪里，改哪里</b> —— 遮罩标注局部精修，不破坏整体</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
 
 <section id="market">
   <div class="wrap">
     <div class="market">
-      <div class="sec-label">// Skill 商城</div>
       <h2>你的生图流程，可以分享。</h2>
       <p>在 Skill 商城浏览别人写好的生成流程，登录后一键使用，也可以发布你自己的。登录与发布都在你的服务器上完成。</p>
       <!-- TODO: 替换为真实服务器地址 -->
