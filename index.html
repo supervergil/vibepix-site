@@ -434,7 +434,9 @@
 
 <script>
 /* hero demo: programmatic typewriter → loading sequence → reveal, loops.
-   No-JS / reduced-motion: static reveal state (class p-img in markup). */
+   Self-healing driver: ONE interval walks time-based milestones (idempotent), so a
+   single failure or a suspended tab can never kill the loop; returning to foreground
+   re-anchors the current phase. No-JS / reduced-motion: static reveal (p-img in markup). */
 (function () {
   var d = document.getElementById('demo');
   if (!d) return;
@@ -444,45 +446,68 @@
   var steps = document.getElementById('dSteps');
   var bar = document.getElementById('dBar');
   var eta = document.getElementById('dEta');
-  var prompt = typeEl.textContent;
-  var timers = [];
-  function T(fn, ms) { timers.push(setTimeout(fn, ms)); }
-  function clearAll() { timers.forEach(clearTimeout); timers = []; }
-  function load() {
-    d.classList.remove('p-type', 'p-img');
-    d.classList.add('p-load');
-    var seq = [
-      [1900, '2/4', '30', '33'],
-      [2700, '3/4', '62', '21'],
-      [3500, '4/4', '90', '9'],
-      [4300, '✓',   '100','2']
-    ];
-    seq.forEach(function (s) {
-      T(function () { steps.textContent = s[1]; bar.style.width = s[2] + '%'; eta.textContent = '预计剩余 ' + s[3] + ' 秒'; }, s[0]);
-    });
-    T(function () { d.classList.remove('p-type', 'p-load'); d.classList.add('p-img'); }, 4900);
-    T(cycle, 10300);
+  var PROMPT = typeEl.textContent;
+  var CHARS = PROMPT.length;
+  var PRE = 900;            // breath before typing starts
+  var TYPE = CHARS * 85;   // typing duration
+  var FIRE = 420;          // send-button press dwell
+  var LOAD = 4900;         // loading phase length
+  var HOLD = 5400;         // reveal dwell before next cycle
+  var MILE = [
+    [1900, '2/4', '30', '33'],
+    [2700, '3/4', '62', '21'],
+    [3500, '4/4', '90', '9'],
+    [4300, '✓', '100', '2']
+  ];
+  var phase = '', start = 0, mile = -1;
+
+  function setPhase(p) {
+    phase = p;
+    start = Date.now();
+    mile = -1;
+    d.classList.remove('p-type', 'p-load', 'p-img');
+    d.classList.add('p-' + p);
+    if (p === 'type') {
+      typeEl.textContent = '';
+      send.classList.remove('fire');
+      bar.style.width = '8%';
+      steps.textContent = '1/4';
+      eta.textContent = '预计剩余 43 秒';
+    }
   }
-  function cycle() {
-    clearAll();
-    d.classList.remove('p-load', 'p-img');
-    d.classList.add('p-type');
-    typeEl.textContent = '';
-    send.classList.remove('fire');
-    bar.style.width = '8%';
-    steps.textContent = '1/4';
-    eta.textContent = '预计剩余 43 秒';
-    var i = 0;
-    var tick = setInterval(function () {
-      typeEl.textContent = prompt.slice(0, ++i);
-      if (i >= prompt.length) {
-        clearInterval(tick);
-        T(function () { send.classList.add('fire'); }, 420);
-        T(load, 820);
+
+  function tick() {
+    try {
+      var el = Date.now() - start;
+      if (phase === 'type') {
+        var n = Math.floor((el - PRE) / 85);
+        if (n < 0) n = 0;
+        if (n > CHARS) n = CHARS;
+        var txt = PROMPT.slice(0, n);
+        if (typeEl.textContent !== txt) typeEl.textContent = txt;
+        if (n >= CHARS && el >= PRE + TYPE) send.classList.add('fire');
+        if (el >= PRE + TYPE + FIRE) setPhase('load');
+      } else if (phase === 'load') {
+        var mi = -1;
+        for (var i = 0; i < MILE.length; i++) if (el >= MILE[i][0]) mi = i;
+        if (mi !== mile && mi >= 0) {
+          mile = mi;
+          steps.textContent = MILE[mi][1];
+          bar.style.width = MILE[mi][2] + '%';
+          eta.textContent = '预计剩余 ' + MILE[mi][3] + ' 秒';
+        }
+        if (el >= LOAD) setPhase('img');
+      } else if (el >= HOLD) {
+        setPhase('type');
       }
-    }, 85);
+    } catch (e) { /* one bad frame must not kill the driver; next tick retries */ }
   }
-  T(cycle, 900);
+
+  setPhase('type');
+  setInterval(tick, 90);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) setPhase(phase); // suspended timers leave stale state → re-anchor
+  });
 })();
 </script>
 
