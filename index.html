@@ -210,7 +210,7 @@
   .demo-cap{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
   .demo-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:#45C8F1;box-shadow:0 0 8px #45C8F1}
   /* small screens: hero copy first, demo below it; glow capped so narrow viewports never overflow */
-  @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:36px}.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw);height:min(420px,88vw)}}
+  @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:36px}.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw)}.demo-chips{gap:6px}.demo-chips span{font-size:10.5px;padding:3px 8px}}
 
   /* ---------- showcase: freedom copy + demo side-by-side ---------- */
   .showcase{padding:44px 0 24px}
@@ -365,7 +365,7 @@
           <div class="demo-body">
             <div class="demo-phase ph-compose">
               <div class="demo-input"><span id="dType">生成一辆酷炫的跑车在跑道上弯道超越其他车辆</span><span class="caret"></span></div>
-              <div class="demo-chips"><span>Skills</span><span>◆ 无风格</span><span>1024×1024</span><span>Turbo·4 步</span></div>
+              <div class="demo-chips"><span>Skills</span><span>1024×1024</span><span>Turbo·4 步</span></div>
               <div class="demo-send" id="dSend">➤</div>
             </div>
             <div class="demo-phase ph-load">
