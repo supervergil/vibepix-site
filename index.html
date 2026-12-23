@@ -105,7 +105,7 @@
   .nav-star,.foot-star{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;text-decoration:none}
   .nav-star:hover,.foot-star:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
   .nav-star svg,.foot-star svg{width:14px;height:14px;color:#f7c948;flex:none}
-  .copy-link{display:inline-flex;align-items:center;gap:6px;margin-left:2px;padding:2px 0 2px 12px;border:0;border-left:1px solid rgba(255,255,255,.22);background:none;border-radius:0;font-size:13.5px;color:var(--cyan);white-space:nowrap}
+  .copy-link{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:10px;padding:10px 0 0;border:0;border-top:1px dashed rgba(255,255,255,.18);background:none;border-radius:0;font-size:13.5px;color:var(--cyan);white-space:nowrap}
   .copy-link svg{width:14px;height:14px;flex:none}
   .copy-link.ok{color:var(--accent)}
 
@@ -131,9 +131,10 @@
   @media(max-width:560px){.spec-stats{grid-template-columns:1fr;gap:14px}.spec-or{justify-self:center;padding-bottom:0}}
   .spec-line{color:var(--text);font-size:15.5px;line-height:1.75;margin:18px 0 0}
   .spec-foot{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;line-height:1.7}
-  .mobile-cta{display:none;align-items:center;gap:10px;font-size:14.5px;color:var(--muted);
+  .mobile-cta{display:none;flex-direction:column;align-items:stretch;font-size:14.5px;color:var(--muted);
       border:1px dashed rgba(255,255,255,.22);background:var(--glass);border-radius:12px;padding:12px 16px}
-  .mobile-cta svg{width:18px;height:18px;flex:none;color:var(--cyan)}
+  .mc-line{display:flex;align-items:center;gap:10px}
+  .mc-line svg{width:18px;height:18px;flex:none;color:var(--cyan)}
   .dl .mobile-cta{margin:0 auto}
   @media(max-width:880px){.cta-row{display:none}.mobile-cta{display:inline-flex}}
   .btn{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:13px 22px;border-radius:12px;transition:transform .15s,box-shadow .2s,filter .2s}
@@ -334,7 +335,7 @@
           下载 macOS 版
         </a>
       </div>
-      <div class="mobile-cta rise d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用<button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text">复制链接</span></button></div>
+      <div class="mobile-cta rise d4"><span class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</span><button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text">复制链接，去电脑浏览器打开</span></button></div>
     </div>
     <aside class="spec rise d3">
       <div class="spec-eyebrow">硬件门槛</div>
@@ -503,7 +504,7 @@
       <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win">下载 Windows 绿色版</a>
       <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac">下载 macOS 版</a>
     </div>
-    <div class="mobile-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用<button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text">复制链接</span></button></div>
+    <div class="mobile-cta"><span class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</span><button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text">复制链接，去电脑浏览器打开</span></button></div>
     <div class="req">Windows 10/11 · macOS 12+ · 6GB 显存或 16GB 统一内存起步</div>
   </div>
 </section>
