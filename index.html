@@ -114,14 +114,17 @@
   h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{font-size:17px;color:var(--muted);max-width:52ch;margin-bottom:32px}
   .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .mobile-cta{display:none;align-items:center;gap:10px;font-size:14.5px;color:var(--muted);
+      border:1px dashed rgba(255,255,255,.22);background:var(--glass);border-radius:12px;padding:12px 16px}
+  .mobile-cta svg{width:18px;height:18px;flex:none;color:var(--cyan)}
+  .dl .mobile-cta{margin:0 auto}
+  @media(max-width:880px){.cta-row{display:none}.mobile-cta{display:inline-flex}}
   .btn{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;padding:13px 22px;border-radius:12px;transition:transform .15s,box-shadow .2s,filter .2s}
   .btn-primary{background:var(--grad);color:#0B0714;box-shadow:0 8px 30px rgba(139,92,246,.35)}
   .btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
   .btn-ghost{border:1px solid var(--line);background:var(--glass);color:var(--text)}
   .btn-ghost:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
   .btn svg{width:17px;height:17px}
-  .link-arrow{font-size:14.5px;color:var(--cyan);margin-left:4px}
-  .link-arrow:hover{text-decoration:underline}
 
   /* hero live demo (pseudo-interactive) */
   .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px}
@@ -180,6 +183,14 @@
   /* small screens: hero copy first, demo below it; glow capped so narrow viewports never overflow */
   @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:36px}.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw);height:min(420px,88vw)}}
 
+  /* ---------- freedom highlight ---------- */
+  .freedom{padding:48px 0 0;text-align:center}
+  .freedom h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.6vw,52px);line-height:1.14;letter-spacing:-.5px;margin-bottom:14px}
+  .freedom .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .freedom p{color:var(--muted);max-width:54ch;margin:0 auto;font-size:16px}
+  .freedom-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  .freedom-chips span{font-family:var(--mono);font-size:12.5px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:6px 14px}
+
   /* ---------- section scaffolding ---------- */
   section{padding:52px 0}
   @media(max-width:700px){section{padding:40px 0}}
@@ -188,8 +199,8 @@
 
   /* privacy editorial rows */
   .rows{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
-  .row{display:grid;grid-template-columns:220px 1fr;gap:28px;padding:26px 4px;border-bottom:1px solid var(--line);align-items:baseline}
-  .row .t{font-family:var(--display);font-weight:700;font-size:19px;display:flex;align-items:center;gap:12px}
+  .row{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:26px 4px;border-bottom:1px solid var(--line);align-items:baseline}
+  .row .t{font-family:var(--display);font-weight:700;font-size:19px;display:flex;align-items:center;gap:12px;white-space:nowrap}
   .row .t::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--grad);flex:none}
   .row p{color:var(--muted);font-size:15.5px}
   @media(max-width:700px){.row{grid-template-columns:1fr;gap:8px}}
@@ -277,8 +288,8 @@
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           下载 macOS 版
         </a>
-        <a class="link-arrow" href="#market">浏览 Skill 商城 →</a>
       </div>
+      <div class="mobile-cta rise d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</div>
     </div>
     <div class="stage">
       <div class="glow"></div>
@@ -310,6 +321,14 @@
   </div>
 </header>
 
+<section class="freedom" id="freedom">
+  <div class="wrap">
+    <h2>生图，<br><span class="grad">不受约束。</span></h2>
+    <p>没有审核拦截、没有次数配额、没有风格限制——生成什么，只取决于你的描述和你的硬件。</p>
+    <div class="freedom-chips"><span>无审核</span><span>无配额</span><span>无风格限制</span><span>全部本地运行</span></div>
+  </div>
+</section>
+
 <section id="local">
   <div class="wrap">
     <h2>生成，不必上传。</h2>
@@ -325,14 +344,12 @@
 <section id="models">
   <div class="wrap">
     <h2>主流开源模型，原生引擎驱动。</h2>
-    <p class="sec-sub">底层是 sd.cpp 与 llama.cpp 的原生管线，Metal / CUDA 加速，不走兼容层。</p>
+    <p class="sec-sub">内置多款主流开源生图模型，覆盖文生图、图生图与参考图理解；可按需切换、持续扩展。</p>
     <div class="chips">
-      <span class="chip"><b>Qwen-Image 2.1</b> · 主力</span>
-      <span class="chip"><b>FLUX.2 Klein 4B</b></span>
-      <span class="chip"><b>SDXL</b></span>
-      <span class="chip"><b>z-image</b></span>
-      <span class="chip"><b>Qwen-Omni</b></span>
-      <span class="chip"><b>Qwen3-VL</b> · 参考图理解</span>
+      <span class="chip"><b>文生图</b> · 一句描述直出</span>
+      <span class="chip"><b>图生图</b> · 参考图与局部精修</span>
+      <span class="chip"><b>参考图理解</b> · 多图输入</span>
+      <span class="chip"><b>多模型</b> · 切换与扩展</span>
     </div>
     <div class="models-note">native pipeline · sd.cpp + llama.cpp · Metal / CUDA</div>
   </div>
@@ -394,6 +411,7 @@
       <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip">下载 Windows 绿色版</a>
       <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon">下载 macOS 版</a>
     </div>
+    <div class="mobile-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</div>
     <div class="req">Windows 10/11 · macOS 12+ · 建议 8GB 显存起步</div>
   </div>
 </section>
