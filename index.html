@@ -104,11 +104,10 @@
   @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
 
   /* ---------- hero ---------- */
-  .hero{padding:96px 0 36px}
-  .hero-in{max-width:920px;margin:0 auto;text-align:center}
+  .hero{padding:96px 0 64px}
+  .hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
   .hero-in > *{min-width:0}
-  .hero .cta-row{justify-content:center}
-  .demo-row{padding:28px 0 76px}
+  .lede{font-size:17px;color:var(--muted);max-width:52ch;margin:0 0 32px}
   .kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;
       color:var(--muted);border:1px solid var(--line);background:var(--glass);padding:6px 12px;border-radius:999px;margin-bottom:22px}
   .kicker .dot{width:7px;height:7px;border-radius:2px;background:var(--grad)}
@@ -116,6 +115,12 @@
   h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{font-size:17px;color:var(--muted);max-width:52ch;margin:0 auto 32px}
   .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .spec{position:relative;border:1px solid var(--line);background:var(--glass);border-radius:var(--radius);padding:36px 38px;backdrop-filter:blur(8px)}
+  .spec-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:18px}
+  .spec-big{font-family:var(--display);font-weight:800;font-size:clamp(56px,6.4vw,84px);line-height:1;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .spec-unit{margin-top:12px;font-size:17px;font-weight:700;color:var(--text)}
+  .spec-line{color:var(--text);font-size:15.5px;line-height:1.75;margin:18px 0 0}
+  .spec-foot{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;line-height:1.7}
   .mobile-cta{display:none;align-items:center;gap:10px;font-size:14.5px;color:var(--muted);
       border:1px dashed rgba(255,255,255,.22);background:var(--glass);border-radius:12px;padding:12px 16px}
   .mobile-cta svg{width:18px;height:18px;flex:none;color:var(--cyan)}
@@ -129,6 +134,7 @@
   .btn svg{width:17px;height:17px}
 
   /* hero live demo (pseudo-interactive) */
+  .demo-row{padding:28px 0 76px}
   .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px}
   .stage .glow{position:absolute;width:420px;height:420px;border-radius:50%;
       background:radial-gradient(circle,rgba(139,92,246,.4),rgba(228,88,240,.16) 45%,transparent 70%);filter:blur(10px)}
@@ -183,7 +189,7 @@
   .demo-cap{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
   .demo-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:#45C8F1;box-shadow:0 0 8px #45C8F1}
   /* small screens: hero copy first, demo below it; glow capped so narrow viewports never overflow */
-  @media(max-width:880px){.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw);height:min(420px,88vw)}}
+  @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:36px}.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw);height:min(420px,88vw)}}
 
   /* ---------- freedom highlight ---------- */
   .freedom{padding:48px 0 0;text-align:center}
@@ -290,8 +296,8 @@
   <div class="wrap hero-in">
     <div>
       <span class="kicker rise d1"><span class="dot"></span>本地 AI 图像生成引擎</span>
-      <h1 class="rise d2">安装即部署，<br><span class="grad">一句话出图。</span></h1>
-      <p class="lede rise d3">没有繁琐的连线、没有参数面板——装好打开，用一句中文描述直接出图；画完还能涂抹局部、精细修改。全程在你自己的电脑上运行，素材不上传。</p>
+      <h1 class="rise d2">部署只有安装，<br><span class="grad">描述只有一句话。</span></h1>
+      <p class="lede rise d3">不用连节点、不用调参数：一句中文进去，构图、光影与比例由引擎补齐，图就出来了；想改哪里，涂哪里。模型和素材都留在你自己的机器上。</p>
       <div class="cta-row rise d4">
         <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
@@ -304,6 +310,13 @@
       </div>
       <div class="mobile-cta rise d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</div>
     </div>
+    <aside class="spec rise d3">
+      <div class="spec-eyebrow">硬件门槛</div>
+      <div class="spec-big">6GB</div>
+      <div class="spec-unit">显存起步</div>
+      <p class="spec-line">最低到这个配置，整套流程就能跑起来：从下载模型，到出图与局部精修。</p>
+      <div class="spec-foot">每档模型的实际显存需求，模型面板会按你的硬件如实标出，下载前一目了然。</div>
+    </aside>
   </div>
 </header>
 
