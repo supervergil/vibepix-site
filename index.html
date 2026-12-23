@@ -414,6 +414,7 @@
   var d = document.getElementById('demo');
   if (!d) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  window.__vpDemoRan = true;
   var typeEl = document.getElementById('dType');
   var send = document.getElementById('dSend');
   var steps = document.getElementById('dSteps');
@@ -436,6 +437,7 @@
 
   function setPhase(p) {
     phase = p;
+    window.__vpDemoPhase = p;
     start = Date.now();
     mile = -1;
     d.classList.remove('p-type', 'p-load', 'p-img');
@@ -482,8 +484,29 @@
     if (!document.hidden) setPhase(phase); // suspended timers leave stale state → re-anchor
   });
 })();
-</script>
 
+/* TEMP diagnostic strip: open with ?diag=1 to surface driver state on the device.
+   js=driver started | rm=reduced-motion media query hit | phase=current | vis=visibility | ua */
+(function () {
+  if (location.search.indexOf('diag') === -1) return;
+  var host = document.querySelector('.stage');
+  if (!host) return;
+  var el = document.createElement('div');
+  el.style.cssText = 'margin-top:10px;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;'
+    + 'color:#45C8F1;background:rgba(10,7,20,.92);border:1px solid rgba(69,200,241,.35);border-radius:8px;'
+    + 'padding:8px 10px;word-break:break-all;text-align:left;position:relative;z-index:2';
+  host.appendChild(el);
+  function refresh() {
+    el.textContent = 'js=' + (window.__vpDemoRan ? 1 : 0)
+      + ' rm=' + (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0)
+      + ' phase=' + (window.__vpDemoPhase || '-')
+      + ' vis=' + document.visibilityState
+      + ' | ua=' + navigator.userAgent.slice(0, 90);
+  }
+  refresh();
+  setInterval(refresh, 1000);
+})();
+</script>
 
 </body>
 </html>
