@@ -121,21 +121,57 @@
   .link-arrow{font-size:14.5px;color:var(--cyan);margin-left:4px}
   .link-arrow:hover{text-decoration:underline}
 
-  /* hero sculpture */
+  /* hero live demo (pseudo-interactive) */
   .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:340px}
-  .stage .glow{position:absolute;width:340px;height:340px;border-radius:50%;
+  .stage .glow{position:absolute;width:420px;height:420px;border-radius:50%;
       background:radial-gradient(circle,rgba(139,92,246,.4),rgba(228,88,240,.16) 45%,transparent 70%);filter:blur(10px)}
-  .stage img{position:relative;width:min(300px,72%);border-radius:26%;
-      box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);
-      animation:float 7s ease-in-out infinite}
-  .cube{position:absolute;border-radius:6px;background:var(--grad);opacity:.85;
-      box-shadow:0 0 22px rgba(139,92,246,.5);animation:float 6s ease-in-out infinite}
-  .c1{width:26px;height:26px;top:12%;left:14%;animation-delay:.4s}
-  .c2{width:16px;height:16px;top:70%;left:6%;animation-delay:1.2s;opacity:.6}
-  .c3{width:20px;height:20px;bottom:8%;right:12%;animation-delay:.8s}
-  .c4{width:12px;height:12px;top:20%;right:8%;animation-delay:1.6s;opacity:.55}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-  @media(max-width:880px){.hero-in{grid-template-columns:1fr}.stage{order:-1;min-height:280px}}
+  .demo{position:relative;width:min(600px,100%)}
+  .demo-win{border:1px solid var(--line);background:rgba(10,7,20,.82);backdrop-filter:blur(14px);
+      border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+  .demo-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line)}
+  .demo-bar .td{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16)}
+  .demo-bar .td:nth-child(1){background:#E458F0}.demo-bar .td:nth-child(2){background:#8B5CF6}.demo-bar .td:nth-child(3){background:#45C8F1}
+  .demo-title{margin-left:8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+  .demo-body{position:relative;height:352px;overflow:hidden}
+  .demo-phase{position:absolute;inset:0;padding:16px;opacity:0;pointer-events:none;transition:opacity .45s ease}
+  #demo.p-type .ph-compose,#demo.p-load .ph-load,#demo.p-img .ph-img{opacity:1}
+  .demo-input{border:1px solid var(--line);background:var(--glass);border-radius:10px;padding:12px 14px;
+      font-size:15px;line-height:1.6;min-height:74px;color:var(--text)}
+  .caret{display:inline-block;width:2px;height:1.05em;background:#45C8F1;vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .demo-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .demo-chips span{font-family:var(--mono);font-size:11.5px;color:var(--muted);border:1px solid var(--line);
+      background:var(--glass);border-radius:999px;padding:4px 10px}
+  .demo-send{position:absolute;right:16px;bottom:16px;width:40px;height:40px;border-radius:10px;
+      background:var(--grad);color:#0B0714;display:flex;align-items:center;justify-content:center;font-size:16px}
+  #demo.p-type .demo-send{animation:sendpulse 1s ease-in-out infinite}
+  @keyframes sendpulse{50%{transform:scale(1.08)}}
+  .demo-send.fire{animation:none;transform:scale(.9);filter:brightness(1.35)}
+  .ph-load{display:flex;flex-direction:column;gap:10px;justify-content:center}
+  .dl-row{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);opacity:0;transform:translateY(6px)}
+  .dl-row .dl-t{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--dim)}
+  .dl-ic{width:20px;height:20px;border-radius:50%;background:var(--grad);color:#0B0714;font-size:12px;
+      display:flex;align-items:center;justify-content:center;flex:none}
+  .dl-ic.spin{background:transparent;border:2px solid rgba(139,92,246,.35);border-top-color:#8B5CF6;animation:spin .8s linear infinite;color:transparent}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  #demo.p-load .dl-row{animation:rowin .4s ease forwards}
+  #demo.p-load .r1{animation-delay:.15s}#demo.p-load .r2{animation-delay:1.05s}#demo.p-load .r3{animation-delay:1.9s}
+  @keyframes rowin{to{opacity:1;transform:none}}
+  .dl-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+  .dl-bar span{display:block;height:100%;width:8%;border-radius:999px;background:var(--grad);
+      background-size:200% 100%;animation:shimmer 1.2s linear infinite;transition:width .5s ease}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  .dl-eta{font-family:var(--mono);font-size:12.5px;color:#45C8F1;margin-top:2px}
+  #demo.p-load .demo-body::after{content:"";position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(180deg,transparent 0%,rgba(69,200,241,.07) 48%,rgba(228,88,240,.09) 52%,transparent 100%);
+      background-size:100% 260px;background-repeat:no-repeat;animation:scan 1.6s linear infinite}
+  @keyframes scan{from{background-position:0 -260px}to{background-position:0 620px}}
+  .ph-img img{display:block;width:100%;height:300px;object-fit:cover;border-radius:10px}
+  #demo.p-img .ph-img img{animation:punch .7s cubic-bezier(.2,.7,.2,1)}
+  @keyframes punch{from{transform:scale(1.07);filter:brightness(1.5)}to{transform:scale(1);filter:none}}
+  .demo-cap{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .demo-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:#45C8F1;box-shadow:0 0 8px #45C8F1}
+  @media(max-width:880px){.hero-in{grid-template-columns:1fr}.stage{order:-1;min-height:280px}.demo-body{height:300px}.ph-img img{height:250px}}
 
   /* ---------- section scaffolding ---------- */
   section{padding:76px 0}
@@ -244,10 +280,31 @@
         <a class="link-arrow" href="#market">浏览 Skill 商城 →</a>
       </div>
     </div>
-    <div class="stage" aria-hidden="true">
+    <div class="stage">
       <div class="glow"></div>
-      <span class="cube c1"></span><span class="cube c2"></span><span class="cube c3"></span><span class="cube c4"></span>
-      <img src="assets/icon.png" alt="">
+      <div class="demo p-img" id="demo">
+        <div class="demo-win">
+          <div class="demo-bar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="demo-title">VibePix · 会话</span></div>
+          <div class="demo-body">
+            <div class="demo-phase ph-compose">
+              <div class="demo-input"><span id="dType">生成一辆酷炫的跑车在跑道上弯道超越其他车辆</span><span class="caret"></span></div>
+              <div class="demo-chips"><span>Skills</span><span>◆ 无风格</span><span>1024×1024</span><span>Turbo·4 步</span><span>Qwen-Image-2.1</span></div>
+              <div class="demo-send" id="dSend">➤</div>
+            </div>
+            <div class="demo-phase ph-load">
+              <div class="dl-row r1"><span class="dl-ic">✓</span>提示词重写<span class="dl-t">0.8s</span></div>
+              <div class="dl-row r2"><span class="dl-ic">✓</span>加载生图模型<span class="dl-t">4.1s</span></div>
+              <div class="dl-row r3"><span class="dl-ic spin"></span>采样生成<span class="dl-t" id="dSteps">1/4</span></div>
+              <div class="dl-bar"><span id="dBar"></span></div>
+              <div class="dl-eta" id="dEta">预计剩余 43 秒</div>
+            </div>
+            <div class="demo-phase ph-img">
+              <img src="assets/demo-car.jpg" alt="演示生成结果：跑车在跑道弯道超越其他车辆">
+              <div class="demo-cap">生成完成 · 全程本地运行，素材未离开本机</div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </header>
@@ -372,6 +429,60 @@
     </div>
   </div>
 </footer>
+
+<script>
+/* hero demo: programmatic typewriter → loading sequence → reveal, loops.
+   No-JS / reduced-motion: static reveal state (class p-img in markup). */
+(function () {
+  var d = document.getElementById('demo');
+  if (!d) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var typeEl = document.getElementById('dType');
+  var send = document.getElementById('dSend');
+  var steps = document.getElementById('dSteps');
+  var bar = document.getElementById('dBar');
+  var eta = document.getElementById('dEta');
+  var prompt = typeEl.textContent;
+  var timers = [];
+  function T(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clearAll() { timers.forEach(clearTimeout); timers = []; }
+  function load() {
+    d.classList.remove('p-type', 'p-img');
+    d.classList.add('p-load');
+    var seq = [
+      [1900, '2/4', '30', '33'],
+      [2700, '3/4', '62', '21'],
+      [3500, '4/4', '90', '9'],
+      [4300, '✓',   '100','2']
+    ];
+    seq.forEach(function (s) {
+      T(function () { steps.textContent = s[1]; bar.style.width = s[2] + '%'; eta.textContent = '预计剩余 ' + s[3] + ' 秒'; }, s[0]);
+    });
+    T(function () { d.classList.remove('p-type', 'p-load'); d.classList.add('p-img'); }, 4900);
+    T(cycle, 10300);
+  }
+  function cycle() {
+    clearAll();
+    d.classList.remove('p-load', 'p-img');
+    d.classList.add('p-type');
+    typeEl.textContent = '';
+    send.classList.remove('fire');
+    bar.style.width = '8%';
+    steps.textContent = '1/4';
+    eta.textContent = '预计剩余 43 秒';
+    var i = 0;
+    var tick = setInterval(function () {
+      typeEl.textContent = prompt.slice(0, ++i);
+      if (i >= prompt.length) {
+        clearInterval(tick);
+        T(function () { send.classList.add('fire'); }, 420);
+        T(load, 820);
+      }
+    }, 85);
+  }
+  T(cycle, 900);
+})();
+</script>
 
 </body>
 </html>
