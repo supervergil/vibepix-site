@@ -171,6 +171,10 @@
   .ph-img img{display:block;width:100%;height:300px;object-fit:cover;border-radius:10px}
   #demo.p-img .ph-img img{animation:punch .7s cubic-bezier(.2,.7,.2,1)}
   @keyframes punch{from{transform:scale(1.07);filter:brightness(1.5)}to{transform:scale(1);filter:none}}
+  .demo-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+    background:var(--grad);color:#0B0714;font-weight:700;font-size:14px;border:0;border-radius:999px;
+    padding:12px 22px;cursor:pointer;box-shadow:0 10px 30px rgba(139,92,246,.4)}
+  .demo-play[hidden]{display:none}
   .demo-cap{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
   .demo-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:#45C8F1;box-shadow:0 0 8px #45C8F1}
   /* small screens: hero copy first, demo below it; glow capped so narrow viewports never overflow */
@@ -237,7 +241,7 @@
   .d1{animation-delay:.05s}.d2{animation-delay:.15s}.d3{animation-delay:.25s}.d4{animation-delay:.35s}
   @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation:none!important;transition:none!important}
+    *:not(#demo):not(#demo *){animation:none!important;transition:none!important}
     .rise{opacity:1;transform:none}
     html{scroll-behavior:auto}
   }
@@ -294,6 +298,7 @@
               <div class="dl-bar"><span id="dBar"></span></div>
               <div class="dl-eta" id="dEta">预计剩余 43 秒</div>
             </div>
+            <button class="demo-play" id="dPlay" type="button" hidden>▶ 播放演示</button>
             <div class="demo-phase ph-img">
               <img src="assets/demo-car.jpg" alt="演示生成结果：跑车在跑道弯道超越其他车辆">
               <div class="demo-cap">生成完成 · 全程本地运行，素材未离开本机</div>
@@ -413,7 +418,7 @@
 (function () {
   var d = document.getElementById('demo');
   if (!d) return;
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.__vpDemoRan = true;
   var typeEl = document.getElementById('dType');
   var send = document.getElementById('dSend');
@@ -478,11 +483,22 @@
     } catch (e) { /* one bad frame must not kill the driver; next tick retries */ }
   }
 
-  setPhase('type');
-  setInterval(tick, 90);
-  document.addEventListener('visibilitychange', function () {
-    if (!document.hidden) setPhase(phase); // suspended timers leave stale state → re-anchor
-  });
+  var playBtn = document.getElementById('dPlay');
+  function start() {
+    setPhase('type');
+    setInterval(tick, 90);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) setPhase(phase);
+    });
+  }
+  if (reduce) {
+    if (playBtn) {
+      playBtn.hidden = false;
+      playBtn.addEventListener('click', function () { playBtn.hidden = true; start(); });
+    }
+  } else {
+    start();
+  }
 })();
 
 /* TEMP diagnostic strip: open with ?diag=1 to surface driver state on the device.
