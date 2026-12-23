@@ -105,6 +105,7 @@
   /* ---------- hero ---------- */
   .hero{padding:88px 0 72px}
   .hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .hero-in > *{min-width:0}
   .kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;
       color:var(--muted);border:1px solid var(--line);background:var(--glass);padding:6px 12px;border-radius:999px;margin-bottom:22px}
   .kicker .dot{width:7px;height:7px;border-radius:2px;background:var(--grad)}
@@ -171,7 +172,8 @@
   @keyframes punch{from{transform:scale(1.07);filter:brightness(1.5)}to{transform:scale(1);filter:none}}
   .demo-cap{margin-top:10px;font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:8px}
   .demo-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:#45C8F1;box-shadow:0 0 8px #45C8F1}
-  @media(max-width:880px){.hero-in{grid-template-columns:1fr}.stage{order:-1;min-height:280px}.demo-body{height:300px}.ph-img img{height:250px}}
+  /* small screens: hero copy first, demo below it; glow capped so narrow viewports never overflow */
+  @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:36px}.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw);height:min(420px,88vw)}}
 
   /* ---------- section scaffolding ---------- */
   section{padding:76px 0}
@@ -483,6 +485,7 @@
   T(cycle, 900);
 })();
 </script>
+
 
 </body>
 </html>
