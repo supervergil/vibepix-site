@@ -118,6 +118,7 @@
   .spec{position:relative;border:1px solid var(--line);background:var(--glass);border-radius:var(--radius);padding:36px 38px;backdrop-filter:blur(8px)}
   .spec-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:18px}
   .spec-big{font-family:var(--display);font-weight:800;font-size:clamp(56px,6.4vw,84px);line-height:1;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .spec-big .unit{font-size:.4em;font-weight:800;margin-left:8px;letter-spacing:0}
   .spec-unit{margin-top:12px;font-size:17px;font-weight:700;color:var(--text)}
   .spec-line{color:var(--text);font-size:15.5px;line-height:1.75;margin:18px 0 0}
   .spec-foot{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);color:var(--muted);font-size:13px;line-height:1.7}
@@ -312,7 +313,7 @@
     </div>
     <aside class="spec rise d3">
       <div class="spec-eyebrow">硬件门槛</div>
-      <div class="spec-big">6GB</div>
+      <div class="spec-big">6<span class="unit">GB</span></div>
       <div class="spec-unit">显存起步</div>
       <p class="spec-line">最低到这个配置，整套流程就能跑起来：从下载模型，到出图与局部精修。</p>
       <div class="spec-foot">每档模型的实际显存需求，模型面板会按你的硬件如实标出，下载前一目了然。</div>
