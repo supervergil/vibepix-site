@@ -303,11 +303,10 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标">VibePix</a>
     <div class="nav-links">
-      <a href="#local">为什么本地</a>
       <a href="#models">模型</a>
       <a href="#features">特性</a>
       <a href="#market">Skill 商城</a>
-      <a class="nav-cta" href="#download">下载</a>
+      <a class="nav-cta" href="#download" data-track="nav-download">下载</a>
     </div>
   </div>
 </nav>
@@ -319,11 +318,11 @@
       <h1 class="rise d2">装好就能用，<br><span class="grad">一句话就出图。</span></h1>
       <p class="lede rise d3">不用连节点、不用调参数：一句中文进去，构图、光影与比例由引擎补齐，图就出来了；想改哪里，涂哪里。模型和素材都留在你自己的机器上。</p>
       <div class="cta-row rise d4">
-        <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip">
+        <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-hero">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           下载 Windows 绿色版
         </a>
-        <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon">
+        <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-hero">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           下载 macOS 版
         </a>
@@ -396,7 +395,7 @@
       <figure><img src="assets/style-presets/oil.jpg" alt="古典油画 风格参考图" loading="lazy"><figcaption>古典油画</figcaption></figure>
     </div>
     <div class="styles-cta">
-      <a class="btn btn-primary" href="#download">更多风格，立即体验
+      <a class="btn btn-primary" href="#download" data-track="styles-cta">更多风格，立即体验
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
@@ -483,7 +482,7 @@
       <h2>你的生图流程，可以分享。</h2>
       <p>在 Skill 商城浏览别人写好的生成流程，登录后一键使用；写了好流程，也可以发布出去给别人用。</p>
       <!-- TODO: 替换为真实商城地址 -->
-      <a class="btn btn-primary" href="#">进入 Skill 商城
+      <a class="btn btn-primary" href="#" data-track="market">进入 Skill 商城
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
@@ -494,11 +493,11 @@
   <div class="wrap">
     <h2>现在就把画室搬回本机。</h2>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip">下载 Windows 绿色版</a>
-      <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon">下载 macOS 版</a>
+      <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win">下载 Windows 绿色版</a>
+      <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac">下载 macOS 版</a>
     </div>
     <div class="mobile-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</div>
-    <div class="req">Windows 10/11 · macOS 12+ · 建议 8GB 显存起步</div>
+    <div class="req">Windows 10/11 · macOS 12+ · 6GB 显存或 16GB 统一内存起步</div>
   </div>
 </section>
 
@@ -603,6 +602,32 @@
   }
 })();
 
+</script>
+
+<!-- ───────── 统计占位骨架：服务定了再启用，当前不发送任何数据 ─────────
+     接入步骤：① 在 CONFIG 填 provider 与服务方给的 ID/代码；② enabled 改 true；
+     ③ 在 track() 里接对应 SDK（百度统计 hm.push / GA4 gtag / Umami umami.track）。
+     关键按钮已挂 data-track 属性，点击事件经捕获代理统一上报，无需改按钮。 -->
+<script>
+  window.vpAnalytics = {
+    enabled: false,
+    provider: "", // "baidu" | "ga4" | "umami"
+    id: "",
+    track: function (event, label) {
+      if (!window.vpAnalytics.enabled) return;
+      // TODO: 接选定服务的 SDK
+      console.debug("[analytics]", event, label || "");
+    },
+  };
+  window.vpAnalytics.track("pageview", location.pathname);
+  document.addEventListener(
+    "click",
+    function (e) {
+      var el = e.target.closest && e.target.closest("[data-track]");
+      if (el) window.vpAnalytics.track("click", el.getAttribute("data-track"));
+    },
+    true,
+  );
 </script>
 
 </body>
