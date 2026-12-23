@@ -419,7 +419,6 @@
   var d = document.getElementById('demo');
   if (!d) return;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.__vpDemoRan = true;
   var typeEl = document.getElementById('dType');
   var send = document.getElementById('dSend');
   var steps = document.getElementById('dSteps');
@@ -438,11 +437,10 @@
     [3500, '4/4', '90', '9'],
     [4300, '✓', '100', '2']
   ];
-  var phase = '', t0 = 0, mile = -1, ticks = 0;
+  var phase = '', t0 = 0, mile = -1;
 
   function setPhase(p) {
     phase = p;
-    window.__vpDemoPhase = p;
     t0 = Date.now();
     mile = -1;
     d.classList.remove('p-type', 'p-load', 'p-img');
@@ -457,8 +455,6 @@
   }
 
   function tick() {
-    ticks++;
-    window.__vpTicks = ticks;
     try {
       var el = Date.now() - t0;
       if (phase === 'type') {
@@ -487,7 +483,6 @@
 
   var playBtn = document.getElementById('dPlay');
   function start() {
-    window.__vpStart = true;
     setPhase('type');
     setInterval(tick, 90);
     document.addEventListener('visibilitychange', function () {
@@ -497,42 +492,13 @@
   if (reduce) {
     if (playBtn) {
       playBtn.hidden = false;
-      playBtn.addEventListener('click', function () {
-        window.__vpClick = true;
-        try { playBtn.hidden = true; start(); }
-        catch (e) { window.__vpErr = (e && e.message) || String(e); }
-      });
+      playBtn.addEventListener('click', function () { playBtn.hidden = true; start(); });
     }
   } else {
     start();
   }
 })();
 
-/* TEMP diagnostic strip: open with ?diag=1 to surface driver state on the device.
-   js=driver started | rm=reduced-motion media query hit | phase=current | vis=visibility | ua */
-(function () {
-  if (location.search.indexOf('diag') === -1) return;
-  var host = document.querySelector('.stage');
-  if (!host) return;
-  var el = document.createElement('div');
-  el.style.cssText = 'margin-top:10px;font-family:ui-monospace,monospace;font-size:11px;line-height:1.5;'
-    + 'color:#45C8F1;background:rgba(10,7,20,.92);border:1px solid rgba(69,200,241,.35);border-radius:8px;'
-    + 'padding:8px 10px;word-break:break-all;text-align:left;position:relative;z-index:2';
-  host.appendChild(el);
-  function refresh() {
-    el.textContent = 'js=' + (window.__vpDemoRan ? 1 : 0)
-      + ' rm=' + (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0)
-      + ' phase=' + (window.__vpDemoPhase || '-')
-      + ' vis=' + document.visibilityState
-      + ' click=' + (window.__vpClick ? 1 : 0)
-      + ' start=' + (window.__vpStart ? 1 : 0)
-      + ' ticks=' + (window.__vpTicks || 0)
-      + ' err=' + (window.__vpErr || '-')
-      + ' | ua=' + navigator.userAgent.slice(0, 90);
-  }
-  refresh();
-  setInterval(refresh, 1000);
-})();
 </script>
 
 </body>
