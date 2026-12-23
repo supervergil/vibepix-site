@@ -116,6 +116,7 @@
   .lede{font-size:17px;color:var(--muted);max-width:52ch;margin:0 auto 32px}
   .cta-row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
   .spec{position:relative;border:1px solid var(--line);background:var(--glass);border-radius:var(--radius);padding:36px 38px;backdrop-filter:blur(8px)}
+  .hero-side{display:flex;flex-direction:column;gap:20px;min-width:0}
   .spec-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--accent);margin-bottom:18px}
   .spec-stats{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:end}
   .spec-stat .n{font-family:var(--display);font-weight:800;font-size:clamp(40px,4.4vw,58px);line-height:1;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -313,15 +314,25 @@
       </div>
       <div class="mobile-cta rise d4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</div>
     </div>
-    <aside class="spec rise d3">
-      <div class="spec-eyebrow">硬件门槛</div>
-      <div class="spec-stats">
-        <div class="spec-stat"><div class="n">6<span class="unit">GB</span></div><div class="l">显存 · 独立显卡</div></div>
-        <div class="spec-stat"><div class="n">16<span class="unit">GB</span></div><div class="l">统一内存 · Apple 芯片</div></div>
-      </div>
-      <p class="spec-line">最低到这个配置，整套流程就能跑起来：从下载模型，到出图与局部精修。</p>
-      <div class="spec-foot">每档模型的实际显存需求，模型面板会按你的硬件如实标出，下载前一目了然。</div>
-    </aside>
+    <div class="hero-side">
+      <aside class="spec rise d3">
+        <div class="spec-eyebrow">硬件门槛</div>
+        <div class="spec-stats">
+          <div class="spec-stat"><div class="n">6<span class="unit">GB</span></div><div class="l">显存 · 独立显卡</div></div>
+          <div class="spec-stat"><div class="n">16<span class="unit">GB</span></div><div class="l">统一内存 · Apple 芯片</div></div>
+        </div>
+        <p class="spec-line">最低到这个配置，整套流程就能跑起来：从下载模型，到出图与局部精修。</p>
+        <div class="spec-foot">每档模型的实际显存需求，模型面板会按你的硬件如实标出，下载前一目了然。</div>
+      </aside>
+      <aside class="spec rise d4">
+        <div class="spec-eyebrow">风格库</div>
+        <div class="spec-stats">
+          <div class="spec-stat"><div class="n">60<span class="unit">种</span></div><div class="l">预设风格 · 随意选</div></div>
+        </div>
+        <p class="spec-line">动画、油画、水墨、像素、赛博朋克……一键切换即生效，不用额外下载。</p>
+        <div class="spec-foot">每种风格配一张构图一致的对比参考图，选之前先看明白差别。</div>
+      </aside>
+    </div>
   </div>
 </header>
 
