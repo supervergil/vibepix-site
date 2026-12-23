@@ -101,14 +101,15 @@
   .nav-cta{font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);
       padding:8px 16px;border-radius:10px;transition:border-color .2s,background .2s}
   .nav-cta:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
-  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.nav-in{gap:12px}.nav-cta{white-space:nowrap}.lang-sw button{font-size:11px;padding:3px 8px}}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.nav-in{gap:12px}.nav-links{gap:12px}.nav-cta{white-space:nowrap}.brand-t{display:none}}
   .nav-star,.foot-star{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;text-decoration:none}
   .nav-star:hover,.foot-star:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
   .nav-star svg,.foot-star svg{width:14px;height:14px;color:#f7c948;flex:none}
-  .lang-sw{display:flex;gap:2px;border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:3px;flex:none}
-  .lang-sw button{font-family:var(--mono);font-size:12px;color:var(--muted);background:none;border:0;border-radius:999px;padding:4px 9px;cursor:pointer;transition:color .15s,background .15s}
-  .lang-sw button:not(.on):hover{color:var(--text)}
-  .lang-sw button.on{color:#0B0714;background:var(--grad);font-weight:700}
+  .lang-sel{appearance:none;-webkit-appearance:none;font-family:var(--mono);font-size:12.5px;color:var(--text);
+      border:1px solid var(--line);border-radius:999px;padding:7px 26px 7px 13px;cursor:pointer;flex:none;
+      background:var(--glass) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="%23A79FBB" stroke-width="1.6" stroke-linecap="round"/></svg>') no-repeat right 10px center/9px}
+  .lang-sel:hover{border-color:rgba(255,255,255,.25);background-color:var(--glass-2)}
+  .lang-sel option{background:#161126;color:var(--text)}
   .copy-link{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:10px;padding:10px 0 0;border:0;border-top:1px dashed rgba(255,255,255,.18);background:none;border-radius:0;font-size:13.5px;color:var(--cyan);white-space:nowrap}
   .copy-link svg{width:14px;height:14px;flex:none}
   .copy-link.ok{color:var(--accent)}
@@ -253,8 +254,8 @@
   /* privacy editorial rows */
   .rows{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
   .row{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:26px 4px;border-bottom:1px solid var(--line);align-items:baseline}
-  .row .t{font-family:var(--display);font-weight:700;font-size:19px;display:flex;align-items:center;gap:12px;white-space:nowrap}
-  .row .t::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--grad);flex:none}
+  .row .t{font-family:var(--display);font-weight:700;font-size:19px;display:flex;align-items:flex-start;gap:12px}
+  .row .t::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--grad);flex:none;margin-top:8px}
   .row p{color:var(--muted);font-size:15.5px}
   @media(max-width:700px){.row{grid-template-columns:1fr;gap:8px}}
 
@@ -315,16 +316,16 @@
 
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标">VibePix</a>
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标"><span class="brand-t">VibePix</span></a>
     <div class="nav-links">
       <a href="#models" data-i18n="nav.models">模型</a>
       <a href="#features" data-i18n="nav.features">特性</a>
       <a href="#market" data-i18n="nav.market">Skill 商城</a>
-      <div class="lang-sw" role="group" aria-label="Language">
-        <button type="button" data-lang="zh" class="on" aria-pressed="true">中</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
-        <button type="button" data-lang="ja" aria-pressed="false">日</button>
-      </div>
+      <select class="lang-sel" aria-label="Language">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+        <option value="ja">日本語</option>
+      </select>
       <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">下载</a>
       <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
     </div>
@@ -912,21 +913,17 @@
       document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
         el.setAttribute("title", window.vpI18n.t(el.getAttribute("data-i18n-title")));
       });
-      document.querySelectorAll(".lang-sw button").forEach(function (b) {
-        var on = b.getAttribute("data-lang") === lang;
-        b.classList.toggle("on", on);
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
+      var sel = document.querySelector(".lang-sel");
+      if (sel) sel.value = lang;
       if (window.vpDemoRefresh) window.vpDemoRefresh();
     }
-    document.querySelectorAll(".lang-sw button").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var l = b.getAttribute("data-lang");
-        if (l === lang) return;
-        lang = l;
-        try { localStorage.setItem(KEY, l); } catch (e) {}
-        apply();
-      });
+    var langSel = document.querySelector(".lang-sel");
+    if (langSel) langSel.addEventListener("change", function () {
+      var l = langSel.value;
+      if (!D[l] || l === lang) return;
+      lang = l;
+      try { localStorage.setItem(KEY, l); } catch (e) {}
+      apply();
     });
     apply();
   })();
