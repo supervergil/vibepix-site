@@ -104,7 +104,7 @@
   @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
 
   /* ---------- hero ---------- */
-  .hero{padding:96px 0 64px}
+  .hero{padding:56px 0 40px}
   .hero-in{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center}
   .hero-in > *{min-width:0}
   .lede{font-size:17px;color:var(--muted);max-width:52ch;margin:0 0 32px}
@@ -142,7 +142,7 @@
   .styles{padding:72px 0}
   .styles h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.14;letter-spacing:-.5px;margin-bottom:14px;text-align:center}
   .styles .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .styles .sec-sub{text-align:center}
+  .styles .sec-sub{max-width:none;margin:0 auto 44px;text-align:center}
   .style-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:34px}
   .style-grid figure{margin:0;min-width:0}
   .style-grid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block;background:var(--glass)}
@@ -205,14 +205,16 @@
   @media(max-width:880px){.hero-in{grid-template-columns:1fr;gap:36px}.stage{min-height:0}.demo-body{height:300px}.ph-img img{height:250px}.stage .glow{width:min(420px,88vw);height:min(420px,88vw)}}
 
   /* ---------- showcase: freedom copy + demo side-by-side ---------- */
-  .showcase{padding:76px 0 20px}
-  .showcase-in{display:grid;grid-template-columns:.92fr 1.08fr;gap:52px;align-items:center}
+  .showcase{padding:44px 0 24px}
+  .showcase-in{display:grid;grid-template-columns:.95fr 1.05fr;gap:48px;align-items:center;border:1px solid var(--line);background:var(--glass);border-radius:24px;padding:48px 52px}
   .showcase-in > *{min-width:0}
-  .showcase h2{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.2vw,48px);line-height:1.14;letter-spacing:-.5px;margin-bottom:14px}
+  .showcase-in .glow{display:none}
+  .showcase h2{font-family:var(--display);font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.16;letter-spacing:-.5px;margin-bottom:14px}
   .showcase .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .showcase-copy p{color:var(--muted);max-width:46ch;font-size:16px}
-  .showcase-copy .freedom-chips{justify-content:flex-start}
-  @media(max-width:880px){.showcase-in{grid-template-columns:1fr;gap:32px}}
+  .showcase-copy p{color:var(--muted);max-width:40ch;font-size:15.5px;line-height:1.8}
+  .showcase-copy .freedom-chips{justify-content:flex-start;margin-top:20px}
+  .showcase-in .demo{width:min(560px,100%);margin:0 auto}
+  @media(max-width:880px){.showcase-in{grid-template-columns:1fr;gap:30px;padding:28px}}
   .freedom-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
   .freedom-chips span{font-family:var(--mono);font-size:12.5px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:6px 14px}
   /* ---------- plugins highlight ---------- */
@@ -379,7 +381,7 @@
 
 <section class="styles" id="styles">
   <div class="wrap">
-    <h2>60 种风格，<br><span class="grad">随意选。</span></h2>
+    <h2>60+ 种风格，<span class="grad">随意选。</span></h2>
     <p class="sec-sub">每种风格都配一张构图一致的参考图，选之前先看明白差别；一键切换即生效，不用额外下载。</p>
     <div class="style-grid">
       <figure><img src="assets/style-presets/anime.jpg" alt="日式动画 风格参考图" loading="lazy"><figcaption>日式动画</figcaption></figure>
