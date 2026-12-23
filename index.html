@@ -101,10 +101,14 @@
   .nav-cta{font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);
       padding:8px 16px;border-radius:10px;transition:border-color .2s,background .2s}
   .nav-cta:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
-  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.nav-in{gap:12px}.nav-cta{white-space:nowrap}.lang-sw button{font-size:11px;padding:3px 8px}}
   .nav-star,.foot-star{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;text-decoration:none}
   .nav-star:hover,.foot-star:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
   .nav-star svg,.foot-star svg{width:14px;height:14px;color:#f7c948;flex:none}
+  .lang-sw{display:flex;gap:2px;border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:3px;flex:none}
+  .lang-sw button{font-family:var(--mono);font-size:12px;color:var(--muted);background:none;border:0;border-radius:999px;padding:4px 9px;cursor:pointer;transition:color .15s,background .15s}
+  .lang-sw button:not(.on):hover{color:var(--text)}
+  .lang-sw button.on{color:#0B0714;background:var(--grad);font-weight:700}
   .copy-link{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:10px;padding:10px 0 0;border:0;border-top:1px dashed rgba(255,255,255,.18);background:none;border-radius:0;font-size:13.5px;color:var(--cyan);white-space:nowrap}
   .copy-link svg{width:14px;height:14px;flex:none}
   .copy-link.ok{color:var(--accent)}
@@ -311,11 +315,16 @@
   <div class="wrap nav-in">
     <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标">VibePix</a>
     <div class="nav-links">
-      <a href="#models">模型</a>
-      <a href="#features">特性</a>
-      <a href="#market">Skill 商城</a>
-      <a class="nav-cta" href="#download" data-track="nav-download">下载</a>
-      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#features" data-i18n="nav.features">特性</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <div class="lang-sw" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" class="on" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" aria-pressed="false">日</button>
+      </div>
+      <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">下载</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
     </div>
   </div>
 </nav>
@@ -323,30 +332,30 @@
 <header class="hero" id="top">
   <div class="wrap hero-in">
     <div>
-      <span class="kicker rise d1"><span class="dot"></span>本地 AI 图像生成引擎</span>
-      <h1 class="rise d2">装好就能用，<br><span class="grad">一句话就出图。</span></h1>
-      <p class="lede rise d3">不用连节点、不用调参数：一句中文进去，构图、光影与比例由引擎补齐，图就出来了；想改哪里，涂哪里。模型和素材都留在你自己的机器上。</p>
+      <span class="kicker rise d1"><span class="dot"></span><span data-i18n="hero.kicker">本地 AI 图像生成引擎</span></span>
+      <h1 class="rise d2"><span data-i18n="hero.h1a">装好就能用，</span><br><span class="grad" data-i18n="hero.h1b">一句话就出图。</span></h1>
+      <p class="lede rise d3" data-i18n="hero.lede">不用连节点、不用调参数：一句中文进去，构图、光影与比例由引擎补齐，图就出来了；想改哪里，涂哪里。模型和素材都留在你自己的机器上。</p>
       <div class="cta-row rise d4">
         <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-hero">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          下载 Windows 绿色版
+          <span data-i18n="dl.win">下载 Windows 绿色版</span>
         </a>
         <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-hero">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
-          下载 macOS 版
+          <span data-i18n="dl.mac">下载 macOS 版</span>
         </a>
       </div>
-      <div class="mobile-cta rise d4"><span class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</span><button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text">复制链接，去电脑浏览器打开</span></button></div>
+      <div class="mobile-cta rise d4"><span class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="hero.mc">桌面应用 · 请在电脑上下载与使用</span></span><button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text" data-i18n="hero.copy">复制链接，去电脑浏览器打开</span></button></div>
     </div>
     <aside class="spec rise d3">
-      <div class="spec-eyebrow">硬件门槛</div>
+      <div class="spec-eyebrow" data-i18n="hero.spec.eyebrow">硬件门槛</div>
       <div class="spec-stats">
-        <div class="spec-stat"><div class="n">6<span class="unit">GB</span></div><div class="l">显存 · 独立显卡</div></div>
-        <div class="spec-or">或</div>
-        <div class="spec-stat"><div class="n">16<span class="unit">GB</span></div><div class="l">统一内存 · Apple 芯片</div></div>
+        <div class="spec-stat"><div class="n">6<span class="unit">GB</span></div><div class="l" data-i18n="hero.spec.stat1">显存 · 独立显卡</div></div>
+        <div class="spec-or" data-i18n="hero.spec.or">或</div>
+        <div class="spec-stat"><div class="n">16<span class="unit">GB</span></div><div class="l" data-i18n="hero.spec.stat2">统一内存 · Apple 芯片</div></div>
       </div>
-      <p class="spec-line">最低到这个配置，整套流程就能跑起来：从下载模型，到出图与局部精修。</p>
-      <div class="spec-foot">每档模型的实际显存需求，模型面板会按你的硬件如实标出，下载前一目了然。</div>
+      <p class="spec-line" data-i18n="hero.spec.line">最低到这个配置，整套流程就能跑起来：从下载模型，到出图与局部精修。</p>
+      <div class="spec-foot" data-i18n="hero.spec.foot">每档模型的实际显存需求，模型面板会按你的硬件如实标出，下载前一目了然。</div>
     </aside>
   </div>
 </header>
@@ -354,32 +363,32 @@
 <section class="showcase" id="showcase">
   <div class="wrap showcase-in">
     <div class="showcase-copy">
-      <h2>生图，<br><span class="grad">只受想象约束。</span></h2>
-      <p>模型完全在你自己的机器上运行：没有次数、没有风格清单、没有服务方的限制——生成什么，只取决于你的描述和你的硬件。</p>
-      <div class="freedom-chips"><span>没有订阅费</span><span>生成不设限</span><span>素材不出本机</span></div>
+      <h2><span data-i18n="showcase.h2a">生图，</span><br><span class="grad" data-i18n="showcase.h2b">只受想象约束。</span></h2>
+      <p data-i18n="showcase.p">模型完全在你自己的机器上运行：没有次数、没有风格清单、没有服务方的限制——生成什么，只取决于你的描述和你的硬件。</p>
+      <div class="freedom-chips"><span data-i18n="showcase.c1">没有订阅费</span><span data-i18n="showcase.c2">生成不设限</span><span data-i18n="showcase.c3">素材不出本机</span></div>
     </div>
     <div class="stage">
       <div class="glow"></div>
       <div class="demo p-img" id="demo">
         <div class="demo-win">
-          <div class="demo-bar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="demo-title">VibePix · 会话</span></div>
+          <div class="demo-bar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="demo-title" data-i18n="demo.title">VibePix · 会话</span></div>
           <div class="demo-body">
             <div class="demo-phase ph-compose">
               <div class="demo-input"><span id="dType">生成一辆酷炫的跑车在跑道上弯道超越其他车辆</span><span class="caret"></span></div>
-              <div class="demo-chips"><span>Skills</span><span>1024×1024</span><span>Turbo·4 步</span></div>
+              <div class="demo-chips"><span>Skills</span><span>1024×1024</span><span data-i18n="demo.chip">Turbo·4 步</span></div>
               <div class="demo-send" id="dSend">➤</div>
             </div>
             <div class="demo-phase ph-load">
-              <div class="dl-row r1"><span class="dl-ic">✓</span>提示词重写<span class="dl-t">0.8s</span></div>
-              <div class="dl-row r2"><span class="dl-ic">✓</span>加载生图模型<span class="dl-t">4.1s</span></div>
-              <div class="dl-row r3"><span class="dl-ic spin"></span>采样生成<span class="dl-t" id="dSteps">1/4</span></div>
+              <div class="dl-row r1"><span class="dl-ic">✓</span><span data-i18n="demo.step1">提示词重写</span><span class="dl-t">0.8s</span></div>
+              <div class="dl-row r2"><span class="dl-ic">✓</span><span data-i18n="demo.step2">加载生图模型</span><span class="dl-t">4.1s</span></div>
+              <div class="dl-row r3"><span class="dl-ic spin"></span><span data-i18n="demo.step3">采样生成</span><span class="dl-t" id="dSteps">1/4</span></div>
               <div class="dl-bar"><span id="dBar"></span></div>
-              <div class="dl-eta" id="dEta">预计剩余 43 秒</div>
+              <div class="dl-eta" id="dEta" data-i18n="demo.etaInit">预计剩余 43 秒</div>
             </div>
-            <button class="demo-play" id="dPlay" type="button" hidden>▶ 播放演示</button>
+            <button class="demo-play" id="dPlay" type="button" hidden><span data-i18n="demo.play">▶ 播放演示</span></button>
             <div class="demo-phase ph-img">
               <img src="assets/demo-car.jpg" alt="演示生成结果：跑车在跑道弯道超越其他车辆">
-              <div class="demo-cap">生成完成 · 全程本地运行，素材未离开本机</div>
+              <div class="demo-cap" data-i18n="demo.cap">生成完成 · 全程本地运行，素材未离开本机</div>
             </div>
           </div>
         </div>
@@ -390,21 +399,21 @@
 
 <section class="styles" id="styles">
   <div class="wrap">
-    <h2>60+ 种风格，<span class="grad">随意选。</span></h2>
-    <p class="sec-sub">下面只是其中 9 种——每种都配一张构图一致的参考图，差别一眼看懂；一键切换即生效，不用额外下载。</p>
+    <h2><span data-i18n="styles.h2a">60+ 种风格，</span><span class="grad" data-i18n="styles.h2b">随意选。</span></h2>
+    <p class="sec-sub" data-i18n="styles.sub">下面只是其中 9 种——每种都配一张构图一致的参考图，差别一眼看懂；一键切换即生效，不用额外下载。</p>
     <div class="style-grid">
-      <figure><img src="assets/style-presets/anime.jpg" alt="日式动画 风格参考图" loading="lazy"><figcaption>日式动画</figcaption></figure>
-      <figure><img src="assets/style-presets/pixar3d.jpg" alt="3D 动画 风格参考图" loading="lazy"><figcaption>3D 动画</figcaption></figure>
-      <figure><img src="assets/style-presets/uscartoon.jpg" alt="美式卡通 风格参考图" loading="lazy"><figcaption>美式卡通</figcaption></figure>
-      <figure><img src="assets/style-presets/liveaction.jpg" alt="电影实拍 风格参考图" loading="lazy"><figcaption>电影实拍</figcaption></figure>
-      <figure><img src="assets/style-presets/hyperreal.jpg" alt="超写实 CG 风格参考图" loading="lazy"><figcaption>超写实 CG</figcaption></figure>
-      <figure><img src="assets/style-presets/clay.jpg" alt="黏土定格 风格参考图" loading="lazy"><figcaption>黏土定格</figcaption></figure>
-      <figure><img src="assets/style-presets/paper.jpg" alt="纸片动画 风格参考图" loading="lazy"><figcaption>纸片动画</figcaption></figure>
-      <figure><img src="assets/style-presets/watercolor.jpg" alt="水彩绘本 风格参考图" loading="lazy"><figcaption>水彩绘本</figcaption></figure>
-      <figure><img src="assets/style-presets/oil.jpg" alt="古典油画 风格参考图" loading="lazy"><figcaption>古典油画</figcaption></figure>
+      <figure><img src="assets/style-presets/anime.jpg" alt="日式动画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s1">日式动画</figcaption></figure>
+      <figure><img src="assets/style-presets/pixar3d.jpg" alt="3D 动画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s2">3D 动画</figcaption></figure>
+      <figure><img src="assets/style-presets/uscartoon.jpg" alt="美式卡通 风格参考图" loading="lazy"><figcaption data-i18n="styles.s3">美式卡通</figcaption></figure>
+      <figure><img src="assets/style-presets/liveaction.jpg" alt="电影实拍 风格参考图" loading="lazy"><figcaption data-i18n="styles.s4">电影实拍</figcaption></figure>
+      <figure><img src="assets/style-presets/hyperreal.jpg" alt="超写实 CG 风格参考图" loading="lazy"><figcaption data-i18n="styles.s5">超写实 CG</figcaption></figure>
+      <figure><img src="assets/style-presets/clay.jpg" alt="黏土定格 风格参考图" loading="lazy"><figcaption data-i18n="styles.s6">黏土定格</figcaption></figure>
+      <figure><img src="assets/style-presets/paper.jpg" alt="纸片动画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s7">纸片动画</figcaption></figure>
+      <figure><img src="assets/style-presets/watercolor.jpg" alt="水彩绘本 风格参考图" loading="lazy"><figcaption data-i18n="styles.s8">水彩绘本</figcaption></figure>
+      <figure><img src="assets/style-presets/oil.jpg" alt="古典油画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s9">古典油画</figcaption></figure>
     </div>
     <div class="styles-cta">
-      <a class="btn btn-primary" href="#download" data-track="styles-cta">更多风格，立即体验
+      <a class="btn btn-primary" href="#download" data-track="styles-cta"><span data-i18n="styles.cta">更多风格，立即体验</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
@@ -413,37 +422,37 @@
 
 <section class="plugins" id="plugins">
   <div class="wrap">
-    <h2>插件，<span class="grad">按需加装。</span></h2>
-    <p>改写、转矢量、加速——在插件市场装上需要的插件，对应工具直接出现在输入框旁。</p>
+    <h2><span data-i18n="plugins.h2a">插件，</span><span class="grad" data-i18n="plugins.h2b">按需加装。</span></h2>
+    <p data-i18n="plugins.sub">改写、转矢量、加速——在插件市场装上需要的插件，对应工具直接出现在输入框旁。</p>
     <div class="plugin-cards">
-      <div><b>提示词改写</b><p>大白话描述想法，一键润色成专业级提示词；改写由本地模型完成，全程不上传。</p></div>
-      <div><b>图转矢量</b><p>把位图重画成结构化、可编辑的 SVG：图层、路径、文字节点齐全，直接进设计工具二次编辑。</p></div>
-      <div><b>Turbo 快速模式<em>4/8 步</em></b><p>一个开关把采样步数压到 4 或 8 步，出图立等可取。</p></div>
+      <div><b data-i18n="plugins.c1t">提示词改写</b><p data-i18n="plugins.c1p">大白话描述想法，一键润色成专业级提示词；改写由本地模型完成，全程不上传。</p></div>
+      <div><b data-i18n="plugins.c2t">图转矢量</b><p data-i18n="plugins.c2p">把位图重画成结构化、可编辑的 SVG：图层、路径、文字节点齐全，直接进设计工具二次编辑。</p></div>
+      <div><b><span data-i18n="plugins.c3t">Turbo 快速模式</span><em data-i18n="plugins.c3e">4/8 步</em></b><p data-i18n="plugins.c3p">一个开关把采样步数压到 4 或 8 步，出图立等可取。</p></div>
     </div>
   </div>
 </section>
 
 <section id="local">
   <div class="wrap">
-    <h2>生成，不必上传。</h2>
-    <p class="sec-sub">云端生图工具要你的提示词、你的参考图。VibePix 把这些都留在你手里。</p>
+    <h2 data-i18n="local.h2">生成，不必上传。</h2>
+    <p class="sec-sub" data-i18n="local.sub">云端生图工具要你的提示词、你的参考图。VibePix 把这些都留在你手里。</p>
     <div class="rows">
-      <div class="row"><div class="t">数据留在本机</div><p>提示词、参考图、成品只存在你自己的本地磁盘，绝不上传。</p></div>
-      <div class="row"><div class="t">离线可跑</div><p>模型下载完成后，断网也能正常出图，地铁、飞机、内网都一样。</p></div>
-      <div class="row"><div class="t">一次下载，本地永久运行</div><p>模型装进本机后永久使用，不依赖云端算力，出图快慢只取决于你的硬件。</p></div>
+      <div class="row"><div class="t" data-i18n="local.r1t">数据留在本机</div><p data-i18n="local.r1p">提示词、参考图、成品只存在你自己的本地磁盘，绝不上传。</p></div>
+      <div class="row"><div class="t" data-i18n="local.r2t">离线可跑</div><p data-i18n="local.r2p">模型下载完成后，断网也能正常出图，地铁、飞机、内网都一样。</p></div>
+      <div class="row"><div class="t" data-i18n="local.r3t">一次下载，本地永久运行</div><p data-i18n="local.r3p">模型装进本机后永久使用，不依赖云端算力，出图快慢只取决于你的硬件。</p></div>
     </div>
   </div>
 </section>
 
 <section id="models">
   <div class="wrap">
-    <h2>主流开源模型，原生引擎驱动。</h2>
-    <p class="sec-sub">内置多款主流开源生图模型，覆盖文生图、图生图与参考图理解；可按需切换、持续扩展。</p>
+    <h2 data-i18n="models.h2">主流开源模型，原生引擎驱动。</h2>
+    <p class="sec-sub" data-i18n="models.sub">内置多款主流开源生图模型，覆盖文生图、图生图与参考图理解；可按需切换、持续扩展。</p>
     <div class="chips">
-      <span class="chip"><b>文生图</b> · 一句描述直出</span>
-      <span class="chip"><b>图生图</b> · 参考图与局部精修</span>
-      <span class="chip"><b>参考图理解</b> · 多图输入</span>
-      <span class="chip"><b>多模型</b> · 切换与扩展</span>
+      <span class="chip"><b data-i18n="models.c1b">文生图</b> · <span data-i18n="models.c1t">一句描述直出</span></span>
+      <span class="chip"><b data-i18n="models.c2b">图生图</b> · <span data-i18n="models.c2t">参考图与局部精修</span></span>
+      <span class="chip"><b data-i18n="models.c3b">参考图理解</b> · <span data-i18n="models.c3t">多图输入</span></span>
+      <span class="chip"><b data-i18n="models.c4b">多模型</b> · <span data-i18n="models.c4t">切换与扩展</span></span>
     </div>
     <div class="models-note">native pipeline · sd.cpp + llama.cpp · Metal / CUDA</div>
   </div>
@@ -451,34 +460,34 @@
 
 <section id="features">
   <div class="wrap">
-    <h2>说人话就出图，还能抠细节。</h2>
+    <h2 data-i18n="feat.h2">说人话就出图，还能抠细节。</h2>
     <div class="bento">
       <div class="card b-lg">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
-        <h3>提需求，就出图</h3>
-        <p>没有节点图、没有参数面板，不用像 ComfyUI 那样搭工作流。一句中文描述，本地模型自动补全成结构化提示（构图、光影、比例）并生成，出图更稳。</p>
+        <h3 data-i18n="feat.c1t">提需求，就出图</h3>
+        <p data-i18n="feat.c1p">没有节点图、没有参数面板，不用像 ComfyUI 那样搭工作流。一句中文描述，本地模型自动补全成结构化提示（构图、光影、比例）并生成，出图更稳。</p>
       </div>
       <div class="card b-md">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
-        <h3>局部精细修改</h3>
-        <p>涂抹遮罩，改哪里动哪里；配合图生图参考，局部重绘不破坏整体。</p>
+        <h3 data-i18n="feat.c2t">局部精细修改</h3>
+        <p data-i18n="feat.c2p">涂抹遮罩，改哪里动哪里；配合图生图参考，局部重绘不破坏整体。</p>
       </div>
       <div class="card b-md">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5 15.5 15.5"/></svg></div>
-        <h3>进阶：Skill 工作流</h3>
-        <p>需要多步串联时，用节点画布组合：角色四视图、场景母图、多角度，一键出图。默认流程无需这些。</p>
+        <h3 data-i18n="feat.c3t">进阶：Skill 工作流</h3>
+        <p data-i18n="feat.c3p">需要多步串联时，用节点画布组合：角色四视图、场景母图、多角度，一键出图。默认流程无需这些。</p>
       </div>
       <div class="card b-sm">
-        <h3>Turbo 模式</h3>
-        <p>少步数快速出草稿，先看图再精修。</p>
+        <h3 data-i18n="feat.c4t">Turbo 模式</h3>
+        <p data-i18n="feat.c4p">少步数快速出草稿，先看图再精修。</p>
       </div>
       <div class="card b-sm">
-        <h3>实时倒计时</h3>
-        <p>按你的硬件实测每步耗时，估算剩余时间。</p>
+        <h3 data-i18n="feat.c5t">实时倒计时</h3>
+        <p data-i18n="feat.c5p">按你的硬件实测每步耗时，估算剩余时间。</p>
       </div>
       <div class="card b-sm">
-        <h3>断点续传</h3>
-        <p>模型下载中断可续，不重来。</p>
+        <h3 data-i18n="feat.c6t">断点续传</h3>
+        <p data-i18n="feat.c6p">模型下载中断可续，不重来。</p>
       </div>
     </div>
   </div>
@@ -488,10 +497,10 @@
 <section id="market">
   <div class="wrap">
     <div class="market">
-      <h2>你的生图流程，可以分享。</h2>
-      <p>在 Skill 商城浏览别人写好的生成流程，登录后一键使用；写了好流程，也可以发布出去给别人用。</p>
+      <h2 data-i18n="market.h2">你的生图流程，可以分享。</h2>
+      <p data-i18n="market.p">在 Skill 商城浏览别人写好的生成流程，登录后一键使用；写了好流程，也可以发布出去给别人用。</p>
       <!-- TODO: 替换为真实商城地址 -->
-      <a class="btn btn-primary" href="#" data-track="market">进入 Skill 商城
+      <a class="btn btn-primary" href="#" data-track="market"><span data-i18n="market.cta">进入 Skill 商城</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </a>
     </div>
@@ -500,24 +509,24 @@
 
 <section class="dl" id="download">
   <div class="wrap">
-    <h2>现在就把画室搬回本机。</h2>
+    <h2 data-i18n="dl.h2">现在就把画室搬回本机。</h2>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win">下载 Windows 绿色版</a>
-      <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac">下载 macOS 版</a>
+      <a class="btn btn-primary" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win"><span data-i18n="dl.win">下载 Windows 绿色版</span></a>
+      <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac"><span data-i18n="dl.mac">下载 macOS 版</span></a>
     </div>
-    <div class="mobile-cta"><span class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</span><button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text">复制链接，去电脑浏览器打开</span></button></div>
-    <div class="req">Windows 10/11 · macOS 12+ · 6GB 显存或 16GB 统一内存起步</div>
+    <div class="mobile-cta"><span class="mc-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg><span data-i18n="hero.mc">桌面应用 · 请在电脑上下载与使用</span></span><button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text" data-i18n="hero.copy">复制链接，去电脑浏览器打开</span></button></div>
+    <div class="req" data-i18n="dl.req">Windows 10/11 · macOS 12+ · 6GB 显存或 16GB 统一内存起步</div>
   </div>
 </section>
 
 <footer>
   <div class="wrap foot-in">
     <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">VibePix</a>
-    <span>本地 AI 图像生成 · © 2026</span>
+    <span data-i18n="foot.tag">本地 AI 图像生成 · © 2026</span>
     <div class="sp">
-      <a href="#models">模型</a>
-      <a href="#market">Skill 商城</a>
-      <a href="#download">下载</a>
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <a href="#download" data-i18n="nav.download">下载</a>
     </div>
     <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
   </div>
@@ -537,6 +546,10 @@
   var steps = document.getElementById('dSteps');
   var bar = document.getElementById('dBar');
   var eta = document.getElementById('dEta');
+  function fmtEta(s) {
+    var tpl = window.vpI18n ? window.vpI18n.t('demo.eta') : '预计剩余 {s} 秒';
+    return tpl.replace('{s}', s);
+  }
   var PROMPT = typeEl.textContent;
   var CHARS = PROMPT.length;
   var PRE = 900;            // breath before typing starts
@@ -563,7 +576,7 @@
       send.classList.remove('fire');
       bar.style.width = '8%';
       steps.textContent = '1/4';
-      eta.textContent = '预计剩余 43 秒';
+      eta.textContent = fmtEta(43);
     }
   }
 
@@ -585,7 +598,7 @@
           mile = mi;
           steps.textContent = MILE[mi][1];
           bar.style.width = MILE[mi][2] + '%';
-          eta.textContent = '预计剩余 ' + MILE[mi][3] + ' 秒';
+          eta.textContent = fmtEta(MILE[mi][3]);
         }
         if (el >= LOAD) setPhase('img');
       } else if (el >= HOLD) {
@@ -593,6 +606,15 @@
       }
     } catch (e) { /* one bad frame must not kill the driver; next tick retries */ }
   }
+
+  // 语言切换后由 i18n 调用：用新语言的提示词重开打字序列
+  window.vpDemoRefresh = function () {
+    if (!window.vpI18n) return;
+    PROMPT = window.vpI18n.t('demo.prompt');
+    CHARS = PROMPT.length;
+    TYPE = CHARS * 85;
+    if (!reduce) setPhase('type');
+  };
 
   var playBtn = document.getElementById('dPlay');
   function start() {
@@ -679,8 +701,9 @@
       var orig = label.textContent;
       function flash(ok) {
         btn.classList.toggle("ok", ok);
-        label.textContent = ok ? "已复制 · 去电脑浏览器打开" : "复制失败，请手动复制地址栏";
-        setTimeout(function () { btn.classList.remove("ok"); label.textContent = orig; }, 2500);
+        var L = function (k, fb) { return window.vpI18n ? window.vpI18n.t(k) : fb; };
+        label.textContent = ok ? L("copy.ok", "已复制 · 去电脑浏览器打开") : L("copy.fail", "复制失败，请手动复制地址栏");
+        setTimeout(function () { btn.classList.remove("ok"); label.textContent = L("hero.copy", orig); }, 2500);
       }
       btn.addEventListener("click", function () {
         var url = location.href;
@@ -691,6 +714,219 @@
         }
       });
     });
+  })();
+</script>
+
+<script>
+  /* ---------- i18n: zh / en / ja ----------
+     文案节点挂 data-i18n，title 挂 data-i18n-title；选择存 localStorage 'vp-lang'，
+     首次访问按 navigator.language 判定（zh / en / ja，其余回落 zh）。 */
+  (function () {
+    var D = {
+      zh: {
+        "meta.title": "VibePix — 本地 AI 图像生成桌面应用",
+        "meta.desc": "VibePix 是无需配置的本地 AI 生图桌面应用：提需求就出图，支持局部精细修改，离线运行、隐私不出本机。支持 Windows 与 macOS。",
+        "nav.models": "模型", "nav.features": "特性", "nav.market": "Skill 商城", "nav.download": "下载",
+        "nav.starTitle": "在 GitHub 上给这个项目加星",
+        "hero.kicker": "本地 AI 图像生成引擎",
+        "hero.h1a": "装好就能用，", "hero.h1b": "一句话就出图。",
+        "hero.lede": "不用连节点、不用调参数：一句中文进去，构图、光影与比例由引擎补齐，图就出来了；想改哪里，涂哪里。模型和素材都留在你自己的机器上。",
+        "dl.win": "下载 Windows 绿色版", "dl.mac": "下载 macOS 版",
+        "hero.mc": "桌面应用 · 请在电脑上下载与使用",
+        "hero.copy": "复制链接，去电脑浏览器打开",
+        "copy.ok": "已复制 · 去电脑浏览器打开", "copy.fail": "复制失败，请手动复制地址栏",
+        "hero.spec.eyebrow": "硬件门槛", "hero.spec.stat1": "显存 · 独立显卡", "hero.spec.or": "或",
+        "hero.spec.stat2": "统一内存 · Apple 芯片",
+        "hero.spec.line": "最低到这个配置，整套流程就能跑起来：从下载模型，到出图与局部精修。",
+        "hero.spec.foot": "每档模型的实际显存需求，模型面板会按你的硬件如实标出，下载前一目了然。",
+        "showcase.h2a": "生图，", "showcase.h2b": "只受想象约束。",
+        "showcase.p": "模型完全在你自己的机器上运行：没有次数、没有风格清单、没有服务方的限制——生成什么，只取决于你的描述和你的硬件。",
+        "showcase.c1": "没有订阅费", "showcase.c2": "生成不设限", "showcase.c3": "素材不出本机",
+        "demo.title": "VibePix · 会话", "demo.chip": "Turbo·4 步",
+        "demo.prompt": "生成一辆酷炫的跑车在跑道上弯道超越其他车辆",
+        "demo.step1": "提示词重写", "demo.step2": "加载生图模型", "demo.step3": "采样生成",
+        "demo.eta": "预计剩余 {s} 秒", "demo.etaInit": "预计剩余 43 秒",
+        "demo.play": "▶ 播放演示", "demo.cap": "生成完成 · 全程本地运行，素材未离开本机",
+        "styles.h2a": "60+ 种风格，", "styles.h2b": "随意选。",
+        "styles.sub": "下面只是其中 9 种——每种都配一张构图一致的参考图，差别一眼看懂；一键切换即生效，不用额外下载。",
+        "styles.s1": "日式动画", "styles.s2": "3D 动画", "styles.s3": "美式卡通", "styles.s4": "电影实拍",
+        "styles.s5": "超写实 CG", "styles.s6": "黏土定格", "styles.s7": "纸片动画", "styles.s8": "水彩绘本", "styles.s9": "古典油画",
+        "styles.cta": "更多风格，立即体验",
+        "plugins.h2a": "插件，", "plugins.h2b": "按需加装。",
+        "plugins.sub": "改写、转矢量、加速——在插件市场装上需要的插件，对应工具直接出现在输入框旁。",
+        "plugins.c1t": "提示词改写", "plugins.c1p": "大白话描述想法，一键润色成专业级提示词；改写由本地模型完成，全程不上传。",
+        "plugins.c2t": "图转矢量", "plugins.c2p": "把位图重画成结构化、可编辑的 SVG：图层、路径、文字节点齐全，直接进设计工具二次编辑。",
+        "plugins.c3t": "Turbo 快速模式", "plugins.c3e": "4/8 步", "plugins.c3p": "一个开关把采样步数压到 4 或 8 步，出图立等可取。",
+        "local.h2": "生成，不必上传。", "local.sub": "云端生图工具要你的提示词、你的参考图。VibePix 把这些都留在你手里。",
+        "local.r1t": "数据留在本机", "local.r1p": "提示词、参考图、成品只存在你自己的本地磁盘，绝不上传。",
+        "local.r2t": "离线可跑", "local.r2p": "模型下载完成后，断网也能正常出图，地铁、飞机、内网都一样。",
+        "local.r3t": "一次下载，本地永久运行", "local.r3p": "模型装进本机后永久使用，不依赖云端算力，出图快慢只取决于你的硬件。",
+        "models.h2": "主流开源模型，原生引擎驱动。", "models.sub": "内置多款主流开源生图模型，覆盖文生图、图生图与参考图理解；可按需切换、持续扩展。",
+        "models.c1b": "文生图", "models.c1t": "一句描述直出", "models.c2b": "图生图", "models.c2t": "参考图与局部精修",
+        "models.c3b": "参考图理解", "models.c3t": "多图输入", "models.c4b": "多模型", "models.c4t": "切换与扩展",
+        "feat.h2": "说人话就出图，还能抠细节。",
+        "feat.c1t": "提需求，就出图", "feat.c1p": "没有节点图、没有参数面板，不用像 ComfyUI 那样搭工作流。一句中文描述，本地模型自动补全成结构化提示（构图、光影、比例）并生成，出图更稳。",
+        "feat.c2t": "局部精细修改", "feat.c2p": "涂抹遮罩，改哪里动哪里；配合图生图参考，局部重绘不破坏整体。",
+        "feat.c3t": "进阶：Skill 工作流", "feat.c3p": "需要多步串联时，用节点画布组合：角色四视图、场景母图、多角度，一键出图。默认流程无需这些。",
+        "feat.c4t": "Turbo 模式", "feat.c4p": "少步数快速出草稿，先看图再精修。",
+        "feat.c5t": "实时倒计时", "feat.c5p": "按你的硬件实测每步耗时，估算剩余时间。",
+        "feat.c6t": "断点续传", "feat.c6p": "模型下载中断可续，不重来。",
+        "market.h2": "你的生图流程，可以分享。", "market.p": "在 Skill 商城浏览别人写好的生成流程，登录后一键使用；写了好流程，也可以发布出去给别人用。",
+        "market.cta": "进入 Skill 商城",
+        "dl.h2": "现在就把画室搬回本机。", "dl.req": "Windows 10/11 · macOS 12+ · 6GB 显存或 16GB 统一内存起步",
+        "foot.tag": "本地 AI 图像生成 · © 2026"
+      },
+      en: {
+        "meta.title": "VibePix — Local AI Image Generation Desktop App",
+        "meta.desc": "VibePix is a no-setup local AI image generation desktop app: describe it and get an image, refine areas locally, run offline with everything kept on-device. For Windows and macOS.",
+        "nav.models": "Models", "nav.features": "Features", "nav.market": "Skill Store", "nav.download": "Download",
+        "nav.starTitle": "Star this project on GitHub",
+        "hero.kicker": "Local AI image generation engine",
+        "hero.h1a": "Install and go,", "hero.h1b": "one line makes the image.",
+        "hero.lede": "No nodes to wire, no parameters to tune: type one sentence and the engine fills in composition, lighting and aspect ratio, and the image appears; paint over any area to refine it. Models and assets never leave your machine.",
+        "dl.win": "Download Windows portable", "dl.mac": "Download for macOS",
+        "hero.mc": "Desktop app · download and use it on a computer",
+        "hero.copy": "Copy link to open on desktop",
+        "copy.ok": "Copied · open it on your desktop", "copy.fail": "Copy failed · copy the address bar manually",
+        "hero.spec.eyebrow": "Hardware bar", "hero.spec.stat1": "VRAM · discrete GPU", "hero.spec.or": "or",
+        "hero.spec.stat2": "unified memory · Apple silicon",
+        "hero.spec.line": "At this bar the whole pipeline runs, from model download to generation and local refinements.",
+        "hero.spec.foot": "The model panel shows each tier's real VRAM needs for your hardware, before you download.",
+        "showcase.h2a": "Images,", "showcase.h2b": "limited only by imagination.",
+        "showcase.p": "The model runs entirely on your own machine: no quotas, no style lists, no provider limits — what you get depends only on your description and your hardware.",
+        "showcase.c1": "No subscription", "showcase.c2": "Unlimited generation", "showcase.c3": "Assets stay local",
+        "demo.title": "VibePix · Session", "demo.chip": "Turbo · 4 steps",
+        "demo.prompt": "A sleek sports car overtaking rival cars through a track corner",
+        "demo.step1": "Rewriting prompt", "demo.step2": "Loading model", "demo.step3": "Sampling",
+        "demo.eta": "about {s}s left", "demo.etaInit": "about 43s left",
+        "demo.play": "▶ Play demo", "demo.cap": "Done · fully local, nothing left this machine",
+        "styles.h2a": "60+ styles, ", "styles.h2b": "pick any.",
+        "styles.sub": "Nine of them below — each with a composition-matched reference image so the difference is obvious at a glance; one click applies it, nothing extra to download.",
+        "styles.s1": "Anime", "styles.s2": "3D Animation", "styles.s3": "US Cartoon", "styles.s4": "Live Action",
+        "styles.s5": "Hyperreal CG", "styles.s6": "Claymation", "styles.s7": "Paper Animation", "styles.s8": "Watercolor", "styles.s9": "Classical Oil",
+        "styles.cta": "More styles — try it now",
+        "plugins.h2a": "Plugins, ", "plugins.h2b": "add only what you need.",
+        "plugins.sub": "Rewriting, vectorizing, speeding up — install a plugin from the store and its tool appears right beside the input box.",
+        "plugins.c1t": "Prompt rewrite", "plugins.c1p": "Describe the idea in plain words; one click polishes it into a professional prompt. Rewriting runs on the local model, nothing is uploaded.",
+        "plugins.c2t": "Image to vector", "plugins.c2p": "Raster images redrawn as structured, editable SVG: layers, paths and text nodes intact, ready for a second pass in design tools.",
+        "plugins.c3t": "Turbo mode", "plugins.c3e": "4/8 steps", "plugins.c3p": "One switch drops sampling to 4 or 8 steps — images land almost instantly.",
+        "local.h2": "Generation, without uploading.", "local.sub": "Cloud tools ask for your prompts and reference images. VibePix keeps all of that in your hands.",
+        "local.r1t": "Data stays on-device", "local.r1p": "Prompts, references and finished images live only on your own disk, never uploaded.",
+        "local.r2t": "Runs offline", "local.r2p": "Once models are downloaded, generation works with no network — on the subway, on a plane, on an intranet.",
+        "local.r3t": "Download once, run locally forever", "local.r3p": "Models installed once stay yours forever; no cloud compute involved — speed depends only on your hardware.",
+        "models.h2": "Mainstream open models, native engine.", "models.sub": "Built-in mainstream open-source models covering text-to-image, image-to-image and reference understanding; switch freely and keep expanding.",
+        "models.c1b": "Text to image", "models.c1t": "one line, straight out", "models.c2b": "Image to image", "models.c2t": "reference plus local refinement",
+        "models.c3b": "Reference understanding", "models.c3t": "multi-image input", "models.c4b": "Multiple models", "models.c4t": "switching and expanding",
+        "feat.h2": "Plain words in, images out — down to the details.",
+        "feat.c1t": "Describe it, get it", "feat.c1p": "No node graphs, no parameter panels, no ComfyUI-style workflow building. One plain sentence is expanded by the local model into a structured prompt (composition, lighting, ratio) and generated — steadier results.",
+        "feat.c2t": "Local refinement", "feat.c2p": "Paint a mask and only that area changes; paired with an image-to-image reference, local repaints leave the whole intact.",
+        "feat.c3t": "Advanced: Skill workflows", "feat.c3p": "When steps must chain, compose them on the node canvas: character sheets, scene masters, multi-angle sets — one click each. The default flow needs none of this.",
+        "feat.c4t": "Turbo mode", "feat.c4p": "Fewer steps for fast drafts — look first, refine later.",
+        "feat.c5t": "Live countdown", "feat.c5p": "Per-step timings measured on your hardware estimate the time left.",
+        "feat.c6t": "Resumable downloads", "feat.c6p": "Interrupted model downloads resume — no restart.",
+        "market.h2": "Your pipeline, shareable.", "market.p": "Browse generation pipelines written by others in the Skill Store and use them in one click after signing in; built a good one? Publish it for others.",
+        "market.cta": "Enter the Skill Store",
+        "dl.h2": "Move the studio back onto your own machine.", "dl.req": "Windows 10/11 · macOS 12+ · 6GB VRAM or 16GB unified memory to start",
+        "foot.tag": "Local AI image generation · © 2026"
+      },
+      ja: {
+        "meta.title": "VibePix — ローカルAI画像生成デスクトップアプリ",
+        "meta.desc": "VibePix は設定不要のローカルAI画像生成デスクトップアプリ。説明すれば画像が生成され、一部の修正も可能。オフライン動作、データは端末内完結。Windows / macOS 対応。",
+        "nav.models": "モデル", "nav.features": "機能", "nav.market": "Skillストア", "nav.download": "ダウンロード",
+        "nav.starTitle": "GitHub でスターをお願いします",
+        "hero.kicker": "ローカルAI画像生成エンジン",
+        "hero.h1a": "インストールだけで、", "hero.h1b": "一言で画像が完成。",
+        "hero.lede": "ノード配線もパラメータ調整も不要。一文入力すれば構図・光線・比率をエンジンが補完して画像が完成。気になる部分は塗るだけ。モデルと素材は端末から出ません。",
+        "dl.win": "Windows ポータブル版", "dl.mac": "macOS 版",
+        "hero.mc": "デスクトップアプリ · PC でご利用ください",
+        "hero.copy": "リンクをコピーして PC で開く",
+        "copy.ok": "コピーしました · PC で開いてください", "copy.fail": "コピー失敗 · アドレスバーからコピーしてください",
+        "hero.spec.eyebrow": "動作要件", "hero.spec.stat1": "VRAM · デスクトップGPU", "hero.spec.or": "または",
+        "hero.spec.stat2": "ユニファイドメモリ · Apple silicon",
+        "hero.spec.line": "この要件でフロー一連が動作します：モデルのダウンロードから生成・部分的な修正まで。",
+        "hero.spec.foot": "各ティアの実際の VRAM 要件はモデルパネルにハードウェア別に表記、ダウンロード前に確認できます。",
+        "showcase.h2a": "画像生成は、", "showcase.h2b": "想像力だけに制限される。",
+        "showcase.p": "モデルは完全にあなたの端末で動作：回数制限なし、スタイルリストなし、運営側の制限なし——生成される内容はあなたの説明とハードウェア次第です。",
+        "showcase.c1": "月額課金なし", "showcase.c2": "生成回数無制限", "showcase.c3": "素材は端末外に出ない",
+        "demo.title": "VibePix · セッション", "demo.chip": "ターボ · 4ステップ",
+        "demo.prompt": "コースのカーブで他の車を追い越していくかっこいいスポーツカー",
+        "demo.step1": "プロンプト書き換え", "demo.step2": "モデル読み込み", "demo.step3": "サンプリング生成",
+        "demo.eta": "残り約 {s} 秒", "demo.etaInit": "残り約 43 秒",
+        "demo.play": "▶ デモを再生", "demo.cap": "生成完了 · すべて端末内で実行、素材は端末外へ",
+        "styles.h2a": "60 以上のスタイル、", "styles.h2b": "選び放題。",
+        "styles.sub": "以下はその中の 9 種——いずれも構図が揃った参照画像付きで差が一目瞭然。ワンクリックで反映、追加ダウンロード不要。",
+        "styles.s1": "日本アニメ", "styles.s2": "3Dアニメ", "styles.s3": "カートゥーン", "styles.s4": "実写",
+        "styles.s5": "超リアルCG", "styles.s6": "クレイ", "styles.s7": "紙アニメ", "styles.s8": "水彩絵本", "styles.s9": "古典油絵",
+        "styles.cta": "他のスタイルを試す",
+        "plugins.h2a": "プラグイン、", "plugins.h2b": "必要なものだけ追加。",
+        "plugins.sub": "書き換え・ベクター化・高速化——ストアから入れれば、対応ツールが入力欄のすぐ隣に現れます。",
+        "plugins.c1t": "プロンプト書き換え", "plugins.c1p": "普段の言葉でアイデアを書けば、ワンクリックでプロ級のプロンプトに。書き換えはローカルモデルで完結、アップロードなし。",
+        "plugins.c2t": "画像→ベクター", "plugins.c2p": "ビットマップを構造化された編集可能な SVG に再描画：レイヤー・パス・テキストノード完備、デザインツールでそのまま二次編集。",
+        "plugins.c3t": "ターボモード", "plugins.c3e": "4/8ステップ", "plugins.c3p": "スイッチ一つでサンプル数を 4 または 8 ステップに、画像はほぼ即座に。",
+        "local.h2": "アップロード不要の生成。", "local.sub": "クラウド生成ツールはプロンプトや参照画像を要求します。VibePix はそれらをあなたの手に残します。",
+        "local.r1t": "データは端末内", "local.r1p": "プロンプト・参照画像・完成画像はあなたのローカルディスク上にのみ保存され、アップロードすることはありません。",
+        "local.r2t": "オフライン動作", "local.r2p": "モデルのダウンロード後はネットワークなしでも生成可能。地下鉄・飛行機・社内ネットワークでも同様です。",
+        "local.r3t": "一度のダウンロードで永久ローカル動作", "local.r3p": "モデルは一度インストールすれば永久使用。クラウド算力に依存せず、速度はあなたのハードウェア次第です。",
+        "models.h2": "主要オープンソースモデル、ネイティブエンジン駆動。", "models.sub": "主要なオープンソース生成モデルを内蔵：テキストからの画像生成、画像からの生成、参照画像理解をカバー。必要に応じて切り替え、拡張可能。",
+        "models.c1b": "テキストから画像", "models.c1t": "一文で即生成", "models.c2b": "画像から画像", "models.c2t": "参照画像と部分修正",
+        "models.c3b": "参照画像理解", "models.c3t": "複数画像入力", "models.c4b": "複数モデル", "models.c4t": "切り替えと拡張",
+        "feat.h2": "普通の言葉で画像を、細部まで作り込める。",
+        "feat.c1t": "説明すれば画像が完成", "feat.c1p": "ノードグラフもパラメータパネルも不要、ComfyUI のようなワークフロー構築も不要。一文の説明をローカルモデルが構造化プロンプト（構図・光線・比率）に補完して生成し、結果はより安定します。",
+        "feat.c2t": "部分の精密修正", "feat.c2p": "マスクを塗ればその部分だけが変わる。画像参照と組み合わせれば、一部の再描画でも全体を壊しません。",
+        "feat.c3t": "応用：Skill ワークフロー", "feat.c3p": "複数ステップを繋げるときはノードキャンバスで構成：キャラ四面図・シーン元画像・多角度などをワンクリック生成。標準フローでは不要です。",
+        "feat.c4t": "ターボモード", "feat.c4p": "少なめのステップでラフを素早く、見てから調整。",
+        "feat.c5t": "リアルタイムカウントダウン", "feat.c5p": "あなたのハードウェアでの実測ステップ秒数から残り時間を推定します。",
+        "feat.c6t": "中断再開", "feat.c6p": "モデルのダウンロードは中断から再開可能、最初からやり直し不要。",
+        "market.h2": "あなたの生成フローを共有。", "market.p": "Skillストアで他人が書いた生成フローを見て、ログイン後ワンクリックで利用。良いフローは公開して他の人に届けられます。",
+        "market.cta": "Skillストアへ",
+        "dl.h2": "いま、スタジオを自分の端末へ。", "dl.req": "Windows 10/11 · macOS 12+ · VRAM 6GB またはユニファイドメモリ 16GB から",
+        "foot.tag": "ローカルAI画像生成 · © 2026"
+      }
+    };
+    var KEY = "vp-lang";
+    function detect() {
+      try { var s = localStorage.getItem(KEY); if (s && D[s]) return s; } catch (e) {}
+      var n = (navigator.language || "zh").toLowerCase();
+      if (n.indexOf("ja") === 0) return "ja";
+      if (n.indexOf("en") === 0) return "en";
+      return "zh";
+    }
+    var lang = detect();
+    window.vpI18n = {
+      t: function (k) {
+        if (D[lang] && D[lang][k] != null) return D[lang][k];
+        return D.zh[k] != null ? D.zh[k] : k;
+      },
+      lang: function () { return lang; }
+    };
+    function apply() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
+      document.title = window.vpI18n.t("meta.title");
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute("content", window.vpI18n.t("meta.desc"));
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        el.textContent = window.vpI18n.t(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+        el.setAttribute("title", window.vpI18n.t(el.getAttribute("data-i18n-title")));
+      });
+      document.querySelectorAll(".lang-sw button").forEach(function (b) {
+        var on = b.getAttribute("data-lang") === lang;
+        b.classList.toggle("on", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      if (window.vpDemoRefresh) window.vpDemoRefresh();
+    }
+    document.querySelectorAll(".lang-sw button").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var l = b.getAttribute("data-lang");
+        if (l === lang) return;
+        lang = l;
+        try { localStorage.setItem(KEY, l); } catch (e) {}
+        apply();
+      });
+    });
+    apply();
   })();
 </script>
 
