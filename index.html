@@ -438,7 +438,7 @@
     [3500, '4/4', '90', '9'],
     [4300, '✓', '100', '2']
   ];
-  var phase = '', start = 0, mile = -1;
+  var phase = '', start = 0, mile = -1, ticks = 0;
 
   function setPhase(p) {
     phase = p;
@@ -457,6 +457,8 @@
   }
 
   function tick() {
+    ticks++;
+    window.__vpTicks = ticks;
     try {
       var el = Date.now() - start;
       if (phase === 'type') {
@@ -485,6 +487,7 @@
 
   var playBtn = document.getElementById('dPlay');
   function start() {
+    window.__vpStart = true;
     setPhase('type');
     setInterval(tick, 90);
     document.addEventListener('visibilitychange', function () {
@@ -494,7 +497,7 @@
   if (reduce) {
     if (playBtn) {
       playBtn.hidden = false;
-      playBtn.addEventListener('click', function () { playBtn.hidden = true; start(); });
+      playBtn.addEventListener('click', function () { window.__vpClick = true; playBtn.hidden = true; start(); });
     }
   } else {
     start();
@@ -517,6 +520,9 @@
       + ' rm=' + (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 0)
       + ' phase=' + (window.__vpDemoPhase || '-')
       + ' vis=' + document.visibilityState
+      + ' click=' + (window.__vpClick ? 1 : 0)
+      + ' start=' + (window.__vpStart ? 1 : 0)
+      + ' ticks=' + (window.__vpTicks || 0)
       + ' | ua=' + navigator.userAgent.slice(0, 90);
   }
   refresh();
