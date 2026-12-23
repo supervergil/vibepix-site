@@ -101,7 +101,10 @@
   .nav-cta{font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);
       padding:8px 16px;border-radius:10px;transition:border-color .2s,background .2s}
   .nav-cta:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
-  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
+  @media(max-width:760px){.nav-links a:not(.nav-cta):not(.nav-star){display:none}}
+  .nav-star,.foot-star{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;text-decoration:none}
+  .nav-star:hover,.foot-star:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
+  .nav-star svg,.foot-star svg{width:14px;height:14px;color:#f7c948;flex:none}
 
   /* ---------- hero ---------- */
   .hero{padding:56px 0 40px}
@@ -307,6 +310,7 @@
       <a href="#features">特性</a>
       <a href="#market">Skill 商城</a>
       <a class="nav-cta" href="#download" data-track="nav-download">下载</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
     </div>
   </div>
 </nav>
@@ -510,6 +514,7 @@
       <a href="#market">Skill 商城</a>
       <a href="#download">下载</a>
     </div>
+    <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
   </div>
 </footer>
 
@@ -628,6 +633,22 @@
     },
     true,
   );
+</script>
+
+<script>
+  // GitHub Star 数：刷新所有 [data-star] 占位；拉取失败保持默认「Star」文案
+  (function () {
+    var els = document.querySelectorAll("[data-star]");
+    if (!els.length || !window.fetch) return;
+    fetch("https://api.github.com/repos/supervergil/vibepix-site")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || typeof j.stargazers_count !== "number") return;
+        var t = j.stargazers_count > 0 ? String(j.stargazers_count) : "Star";
+        els.forEach(function (el) { el.textContent = t; });
+      })
+      .catch(function () {});
+  })();
 </script>
 
 </body>
