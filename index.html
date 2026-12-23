@@ -438,12 +438,12 @@
     [3500, '4/4', '90', '9'],
     [4300, '✓', '100', '2']
   ];
-  var phase = '', start = 0, mile = -1, ticks = 0;
+  var phase = '', t0 = 0, mile = -1, ticks = 0;
 
   function setPhase(p) {
     phase = p;
     window.__vpDemoPhase = p;
-    start = Date.now();
+    t0 = Date.now();
     mile = -1;
     d.classList.remove('p-type', 'p-load', 'p-img');
     d.classList.add('p-' + p);
@@ -460,7 +460,7 @@
     ticks++;
     window.__vpTicks = ticks;
     try {
-      var el = Date.now() - start;
+      var el = Date.now() - t0;
       if (phase === 'type') {
         var n = Math.floor((el - PRE) / 85);
         if (n < 0) n = 0;
@@ -497,7 +497,11 @@
   if (reduce) {
     if (playBtn) {
       playBtn.hidden = false;
-      playBtn.addEventListener('click', function () { window.__vpClick = true; playBtn.hidden = true; start(); });
+      playBtn.addEventListener('click', function () {
+        window.__vpClick = true;
+        try { playBtn.hidden = true; start(); }
+        catch (e) { window.__vpErr = (e && e.message) || String(e); }
+      });
     }
   } else {
     start();
@@ -523,6 +527,7 @@
       + ' click=' + (window.__vpClick ? 1 : 0)
       + ' start=' + (window.__vpStart ? 1 : 0)
       + ' ticks=' + (window.__vpTicks || 0)
+      + ' err=' + (window.__vpErr || '-')
       + ' | ua=' + navigator.userAgent.slice(0, 90);
   }
   refresh();
