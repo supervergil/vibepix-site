@@ -101,10 +101,16 @@
   .nav-cta{font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);
       padding:8px 16px;border-radius:10px;transition:border-color .2s,background .2s}
   .nav-cta:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
-  @media(max-width:760px){.nav-links a:not(.nav-cta):not(.nav-star){display:none}}
+  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}}
   .nav-star,.foot-star{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;text-decoration:none}
   .nav-star:hover,.foot-star:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
   .nav-star svg,.foot-star svg{width:14px;height:14px;color:#f7c948;flex:none}
+  .copy-link{display:none}
+  @media(max-width:760px){
+    .copy-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:9px 16px}
+    .copy-link svg{width:14px;height:14px;flex:none;color:var(--accent)}
+    .copy-link.ok{border-color:var(--accent)}
+  }
 
   /* ---------- hero ---------- */
   .hero{padding:56px 0 40px}
@@ -501,6 +507,7 @@
       <a class="btn btn-ghost" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac">下载 macOS 版</a>
     </div>
     <div class="mobile-cta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>桌面应用 · 请在电脑上下载与使用</div>
+    <button class="copy-link" type="button" data-track="copy-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span class="cl-text">复制页面链接，去电脑浏览器打开</span></button>
     <div class="req">Windows 10/11 · macOS 12+ · 6GB 显存或 16GB 统一内存起步</div>
   </div>
 </section>
@@ -648,6 +655,42 @@
         els.forEach(function (el) { el.textContent = t; });
       })
       .catch(function () {});
+  })();
+</script>
+
+<script>
+  // 移动端下载区：复制当前页链接，提示去 PC 浏览器打开（clipboard API 失败回退 execCommand）
+  (function () {
+    var btn = document.querySelector(".copy-link");
+    if (!btn) return;
+    var label = btn.querySelector(".cl-text");
+    var orig = label.textContent;
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+    function flash(ok) {
+      btn.classList.toggle("ok", ok);
+      label.textContent = ok ? "已复制 · 去电脑浏览器打开下载" : "复制失败，请手动复制地址栏链接";
+      setTimeout(function () { btn.classList.remove("ok"); label.textContent = orig; }, 2500);
+    }
+    btn.addEventListener("click", function () {
+      var url = location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(function () { flash(true); }, function () { flash(fallbackCopy(url)); });
+      } else {
+        flash(fallbackCopy(url));
+      }
+    });
   })();
 </script>
 
