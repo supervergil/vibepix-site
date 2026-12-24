@@ -638,19 +638,32 @@
 
 </script>
 
-<!-- ───────── 统计占位骨架：服务定了再启用，当前不发送任何数据 ─────────
-     接入步骤：① 在 CONFIG 填 provider 与服务方给的 ID/代码；② enabled 改 true；
-     ③ 在 track() 里接对应 SDK（百度统计 hm.push / GA4 gtag / Umami umami.track）。
-     关键按钮已挂 data-track 属性，点击事件经捕获代理统一上报，无需改按钮。 -->
+<!-- ───────── 站点访问埋点：pageview 上报官方服务器 /api/track-site（PV/UV，管理端「统计」页聚合） ─────────
+     关键按钮已挂 data-track 属性，点击经捕获代理统一处理（当前仅 pageview 上报服务器；点击留作扩展）。
+     跨源说明：站点托管在 GitHub Pages，服务器 Access-Control-Allow-Origin:* 放行；
+     用 text/plain + sendBeacon 免 CORS 预检；一切失败静默（埋点绝不影响页面）。 -->
 <script>
   window.vpAnalytics = {
-    enabled: false,
-    provider: "", // "baidu" | "ga4" | "umami"
-    id: "",
+    enabled: true,
+    endpoint: "https://101.43.124.136:28520/api/track-site",
     track: function (event, label) {
       if (!window.vpAnalytics.enabled) return;
-      // TODO: 接选定服务的 SDK
-      console.debug("[analytics]", event, label || "");
+      if (event !== "pageview") return; // 当前仅页面访问上报服务器（PV/UV）
+      try {
+        var body = JSON.stringify({ path: label || location.pathname, ref: document.referrer || "" });
+        if (navigator.sendBeacon) {
+          // sendBeacon：text/plain 属简单请求，免预检；页面卸载时也能发出
+          navigator.sendBeacon(window.vpAnalytics.endpoint, new Blob([body], { type: "text/plain" }));
+        } else {
+          fetch(window.vpAnalytics.endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: body,
+            keepalive: true,
+            mode: "no-cors",
+          }).catch(function () {});
+        }
+      } catch (e) { /* 静默：埋点失败不影响页面 */ }
     },
   };
   window.vpAnalytics.track("pageview", location.pathname);
