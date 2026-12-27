@@ -1,2 +1,5 @@
 # 本地文档目录（交接文档等），不进 git
 .doc/
+# macOS 杂物与本地工具元数据
+.DS_Store
+*.miora
