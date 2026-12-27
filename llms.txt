@@ -1,0 +1,27 @@
+# VibePix
+
+> VibePix is a local AI image-generation desktop app for Windows and macOS: describe what you want in one sentence and it generates an image, with localized refinement (paint over an area to edit it). Generation runs fully offline — prompts, models and generated images never leave the user's machine. Free to download, no account required to download.
+
+Key facts:
+
+- Category: local / offline AI image generation (text-to-image + inpainting)
+- Platforms: Windows 10/11 x64 (NVIDIA GPU, 6GB+ VRAM); macOS 12+ Apple Silicon (16GB+ unified memory)
+- Price: free
+- Privacy: generation is fully local; network access is only used for app updates and the model catalog
+- Differentiators: zero configuration (no ComfyUI-style node wiring), one-sentence plain-language prompts, the engine auto-fills composition, lighting and aspect ratio; localized "paint to refine" editing
+- Distribution: GitHub Releases on the public repository `supervergil/vibepix-site`
+
+## Download
+
+- Latest release: https://github.com/supervergil/vibepix-site/releases/latest
+- Windows portable (zip, no install required): https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip
+- macOS (Apple Silicon, dmg): https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg
+
+## Site
+
+- Homepage: https://supervergil.github.io/vibepix-site/
+- Update feed (in-app updater): https://github.com/supervergil/vibepix-site/releases/latest/download/latest.json
+
+## Optional
+
+- Release notes: https://github.com/supervergil/vibepix-site/releases
