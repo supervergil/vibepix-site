@@ -939,28 +939,43 @@
 </script>
 
 <script>
-  // 发布状态自检：releases/latest 有对应资产 → 显示下载按钮（href 走 releases/latest/download/ 永远指最新 release）；
-  // 404 / 无资产 / 网络失败 → 保持「即将发布」灰按钮。asset 名与 CI 产物一致：VibePix-portable.zip / VibePix-aarch64.dmg
+  // 发布状态自检：优先读同域静态 release-status.json（CI 镜像成功后同步写入真实资产名），
+  // 避免浏览器直连 api.github.com 受代理/网络抖动影响而误显示「即将发布」；
+  // 静态文件不可用时回退 release API。href 仍走 releases/latest/download/，永远指向最新 release。
   (function () {
     if (!window.fetch) return;
-    fetch("https://api.github.com/repos/supervergil/vibepix-site/releases/latest", {
-      headers: { Accept: "application/vnd.github+json" }
-    })
+    var WANT = { win: "VibePix-portable.zip", mac: "VibePix-aarch64.dmg" };
+    function apply(assets) {
+      if (!Array.isArray(assets)) return;
+      var names = {};
+      assets.forEach(function (a) {
+        if (typeof a === "string") names[a] = 1;
+        else if (a && a.name) names[a.name] = 1;
+      });
+      var any = false;
+      document.querySelectorAll("a.rel-dl").forEach(function (a) {
+        var want = WANT[a.getAttribute("data-asset")] || "";
+        var hit = !!names[want];
+        a.hidden = !hit;
+        if (hit) any = true;
+      });
+      if (any) document.querySelectorAll("button.btn-soon").forEach(function (b) { b.hidden = true; });
+    }
+    function fromApi() {
+      return fetch("https://api.github.com/repos/supervergil/vibepix-site/releases/latest", {
+        headers: { Accept: "application/vnd.github+json" }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && Array.isArray(j.assets)) apply(j.assets); })
+        .catch(function () { /* 二者皆失败：保持即将发布态，宁保守勿误放 */ });
+    }
+    fetch("release-status.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
-        if (!j || !Array.isArray(j.assets)) return;
-        var names = {};
-        j.assets.forEach(function (a) { names[a.name] = 1; });
-        var any = false;
-        document.querySelectorAll("a.rel-dl").forEach(function (a) {
-          var want = a.getAttribute("data-asset") === "win" ? "VibePix-portable.zip" : "VibePix-aarch64.dmg";
-          var hit = !!names[want];
-          a.hidden = !hit;
-          if (hit) any = true;
-        });
-        if (any) document.querySelectorAll("button.btn-soon").forEach(function (b) { b.hidden = true; });
+        if (j && Array.isArray(j.assets)) apply(j.assets);
+        else return fromApi();
       })
-      .catch(function () { /* 失败保持即将发布态，宁保守勿误放 */ });
+      .catch(fromApi);
   })();
 </script>
 

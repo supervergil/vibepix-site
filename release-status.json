@@ -1,0 +1,8 @@
+{
+  "tag": "v1.0.0-beta.2",
+  "assets": [
+    "VibePix-aarch64.dmg",
+    "VibePix.app.tar.gz",
+    "latest.json"
+  ]
+}
