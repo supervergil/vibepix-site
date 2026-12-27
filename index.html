@@ -153,9 +153,6 @@
   .btn-soon{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--muted);box-shadow:none;opacity:1}
   .btn-soon:hover{transform:none;filter:none;background:rgba(255,255,255,.07)}
   .btn[hidden]{display:none}
-  /* 下载状态查询中：转圈 spinner，避免慢网先闪「即将发布」再跳下载按钮 */
-  .btn-loading .spin{animation:vp-spin .9s linear infinite;transform-origin:center}
-  @keyframes vp-spin{to{transform:rotate(360deg)}}
   .btn svg{width:17px;height:17px}
 
   /* hero live demo (pseudo-interactive) */
@@ -345,13 +342,12 @@
       <h1 class="rise d2"><span data-i18n="hero.h1a">装好就能用，</span><br><span class="grad" data-i18n="hero.h1b">一句话就出图。</span></h1>
       <p class="lede rise d3" data-i18n="hero.lede">不用连节点、不用调参数：一句中文进去，构图、光影与比例由引擎补齐，图就出来了；想改哪里，涂哪里。模型和素材都留在你自己的机器上。</p>
       <div class="cta-row rise d4">
-        <button type="button" disabled class="btn btn-soon btn-loading"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9"/></svg><span data-i18n="dl.loading">加载中…</span></button>
         <button type="button" disabled class="btn btn-soon" hidden><span data-i18n="dl.soon">即将发布</span></button>
-        <a class="btn btn-primary rel-dl" hidden data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-hero">
+        <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-hero">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
           <span data-i18n="dl.win">下载 Windows 绿色版</span>
         </a>
-        <a class="btn btn-ghost rel-dl" hidden data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-hero">
+        <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-hero">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
           <span data-i18n="dl.mac">下载 macOS 版</span>
         </a>
@@ -517,10 +513,9 @@
   <div class="wrap">
     <h2 data-i18n="dl.h2">现在就把画室搬回本机。</h2>
     <div class="cta-row">
-      <button type="button" disabled class="btn btn-soon btn-loading"><svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-9-9"/></svg><span data-i18n="dl.loading">加载中…</span></button>
       <button type="button" disabled class="btn btn-soon" hidden><span data-i18n="dl.soon">即将发布</span></button>
-      <a class="btn btn-primary rel-dl" hidden data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win"><span data-i18n="dl.win">下载 Windows 绿色版</span></a>
-      <a class="btn btn-ghost rel-dl" hidden data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac"><span data-i18n="dl.mac">下载 macOS 版</span></a>
+      <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win"><span data-i18n="dl.win">下载 Windows 绿色版</span></a>
+      <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac"><span data-i18n="dl.mac">下载 macOS 版</span></a>
     </div>
     <div class="req" data-i18n="dl.req">Windows 10/11 · macOS 12+ · 6GB 显存或 16GB 统一内存起步</div>
   </div>
@@ -751,7 +746,7 @@
         "hero.kicker": "本地 AI 图像生成引擎",
         "hero.h1a": "装好就能用，", "hero.h1b": "一句话就出图。",
         "hero.lede": "不用连节点、不用调参数：一句中文进去，构图、光影与比例由引擎补齐，图就出来了；想改哪里，涂哪里。模型和素材都留在你自己的机器上。",
-        "dl.win": "下载 Windows 绿色版", "dl.mac": "下载 macOS 版", "dl.soon": "即将发布", "dl.loading": "加载中…",
+        "dl.win": "下载 Windows 绿色版", "dl.mac": "下载 macOS 版", "dl.soon": "即将发布",
         "hero.mc": "桌面应用 · 即将发布，敬请期待",
         "hero.copy": "复制链接，稍后在电脑上打开",
         "copy.ok": "已复制 · 稍后在电脑上打开", "copy.fail": "复制失败，请手动复制地址栏",
@@ -803,7 +798,7 @@
         "hero.kicker": "Local AI image generation engine",
         "hero.h1a": "Install and go,", "hero.h1b": "one line makes the image.",
         "hero.lede": "No nodes to wire, no parameters to tune: type one sentence and the engine fills in composition, lighting and aspect ratio, and the image appears; paint over any area to refine it. Models and assets never leave your machine.",
-        "dl.win": "Download Windows portable", "dl.mac": "Download for macOS", "dl.soon": "Coming soon", "dl.loading": "Loading…",
+        "dl.win": "Download Windows portable", "dl.mac": "Download for macOS", "dl.soon": "Coming soon",
         "hero.mc": "Desktop app · coming soon, stay tuned",
         "hero.copy": "Copy link to open later on desktop",
         "copy.ok": "Copied · open later on desktop", "copy.fail": "Copy failed · copy the address bar manually",
@@ -855,7 +850,7 @@
         "hero.kicker": "ローカルAI画像生成エンジン",
         "hero.h1a": "インストールだけで、", "hero.h1b": "一言で画像が完成。",
         "hero.lede": "ノード配線もパラメータ調整も不要。一文入力すれば構図・光線・比率をエンジンが補完して画像が完成。気になる部分は塗るだけ。モデルと素材は端末から出ません。",
-        "dl.win": "Windows ポータブル版", "dl.mac": "macOS 版", "dl.soon": "近日公開", "dl.loading": "読み込み中…",
+        "dl.win": "Windows ポータブル版", "dl.mac": "macOS 版", "dl.soon": "近日公開",
         "hero.mc": "デスクトップアプリ · 近日公開、ご期待ください",
         "hero.copy": "リンクをコピーして後で PC で開く",
         "copy.ok": "コピーしました · 後で PC で開いてください", "copy.fail": "コピー失敗 · アドレスバーからコピーしてください",
@@ -944,20 +939,16 @@
 </script>
 
 <script>
-  // 发布状态自检：优先读同域静态 release-status.json（CI 镜像成功后同步写入真实资产名），
-  // 避免浏览器直连 api.github.com 受代理/网络抖动影响而误显示「即将发布」；
-  // 静态文件不可用时回退 release API。href 仍走 releases/latest/download/，永远指向最新 release。
-  // 查询期间显示「加载中…」转圈按钮：慢网下不会先闪「即将发布」再跳成下载按钮；
-  // 查询有 8s 超时兜底，网络挂死也不会永远转圈，最终必落到「下载」或「即将发布」之一。
+  // 发布状态自检（fail-open）：下载 href 恒指 releases/latest/download/（永远跟最新 release，无版本号），
+  // 按钮在 HTML 里默认可见——页面一加载就能点，不等任何请求。
+  // 自检只做「反向收敛」：优先读同域静态 release-status.json（CI 镜像成功后同步写入真实资产名），
+  // 不可用时回退 release API；仅当**确定**最新 release 缺少对应资产（或根本没有 release）时，
+  // 才隐藏该平台按钮并显示「即将发布」。网络失败/超时一律保持按钮可见，宁可靠点击撞 404，不误藏可用下载。
   (function () {
-    var loadingBtns = document.querySelectorAll(".btn-loading");
-    var soonBtns = document.querySelectorAll("button.btn-soon:not(.btn-loading)");
-    function hideLoading() { loadingBtns.forEach(function (b) { b.hidden = true; }); }
-    function showSoon() { hideLoading(); soonBtns.forEach(function (b) { b.hidden = false; }); }
-    if (!window.fetch) { showSoon(); return; }
+    if (!window.fetch) return;
     var WANT = { win: "VibePix-portable.zip", mac: "VibePix-aarch64.dmg" };
     function apply(assets) {
-      if (!Array.isArray(assets)) return false;
+      if (!Array.isArray(assets)) return;
       var names = {};
       assets.forEach(function (a) {
         if (typeof a === "string") names[a] = 1;
@@ -965,14 +956,11 @@
       });
       var any = false;
       document.querySelectorAll("a.rel-dl").forEach(function (a) {
-        var want = WANT[a.getAttribute("data-asset")] || "";
-        var hit = !!names[want];
+        var hit = !!names[WANT[a.getAttribute("data-asset")] || ""];
         a.hidden = !hit;
         if (hit) any = true;
       });
-      hideLoading();
-      soonBtns.forEach(function (b) { b.hidden = any; });
-      return true;
+      document.querySelectorAll("button.btn-soon").forEach(function (b) { b.hidden = any; });
     }
     function fetchT(url, opts) {
       if (!window.AbortController) return fetch(url, opts);
@@ -986,14 +974,17 @@
       return fetchT("https://api.github.com/repos/supervergil/vibepix-site/releases/latest", {
         headers: { Accept: "application/vnd.github+json" }
       })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (j) { if (!apply(j && j.assets)) showSoon(); })
-        .catch(showSoon);
+        .then(function (r) {
+          if (r.status === 404) { apply([]); return null; } // 确定没有 release
+          return r.ok ? r.json() : null;
+        })
+        .then(function (j) { if (j && Array.isArray(j.assets)) apply(j.assets); })
+        .catch(function () { /* 网络失败：保持按钮可见（fail-open） */ });
     }
     fetchT("release-status.json?t=" + Date.now(), { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
-        if (apply(j && j.assets)) return;
+        if (j && Array.isArray(j.assets)) { apply(j.assets); return; }
         return fromApi();
       })
       .catch(fromApi);
