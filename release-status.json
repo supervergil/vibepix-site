@@ -2,6 +2,7 @@
   "tag": "v1.0.0-beta.2",
   "assets": [
     "VibePix-aarch64.dmg",
+    "VibePix-portable.zip",
     "VibePix.app.tar.gz",
     "latest.json"
   ]
