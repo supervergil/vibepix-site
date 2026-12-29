@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibePix vs Midjourney — 本机出图与云端订阅的取舍</title>
+<meta name="description" content="Midjourney 是云端订阅服务（Basic 每月 10 美元起），VibePix 在本机跑开源模型、免费无上限。对比隐私、断网可用性、局部修改、硬件门槛与成本结构。">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="wSzDYCdOSFF8aV_gzUVaZ5NLugTuyZM8E5A3YcoXRs4" />
+<meta name="theme-color" content="#0A0714">
+<link rel="canonical" href="https://supervergil.github.io/vibepix-site/vs-midjourney.html">
+<link rel="alternate" hreflang="zh-CN" href="https://supervergil.github.io/vibepix-site/vs-midjourney.html">
+<link rel="alternate" hreflang="en" href="https://supervergil.github.io/vibepix-site/vs-midjourney-en.html">
+<link rel="alternate" hreflang="ja" href="https://supervergil.github.io/vibepix-site/vs-midjourney-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://supervergil.github.io/vibepix-site/vs-midjourney.html">
+<meta property="og:title" content="VibePix vs Midjourney — 本机出图与云端订阅的取舍">
+<meta property="og:description" content="Midjourney 是云端订阅服务（Basic 每月 10 美元起），VibePix 在本机跑开源模型、免费无上限。对比隐私、断网可用性、局部修改、硬件门槛与成本结构。">
+<meta property="og:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<meta property="og:image:alt" content="VibePix 应用图标：玻璃质感像素方块组成的 V">
+<meta property="og:url" content="https://supervergil.github.io/vibepix-site/vs-midjourney.html">
+<meta property="og:site_name" content="VibePix">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VibePix vs Midjourney — 本机出图与云端订阅的取舍">
+<meta name="twitter:description" content="Midjourney 是云端订阅服务（Basic 每月 10 美元起），VibePix 在本机跑开源模型、免费无上限。对比隐私、断网可用性、局部修改、硬件门槛与成本结构。">
+<meta name="twitter:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "VibePix vs Midjourney — 本机出图与云端订阅的取舍",
+      "description": "Midjourney 是云端订阅服务（Basic 每月 10 美元起），VibePix 在本机跑开源模型、免费无上限。对比隐私、断网可用性、局部修改、硬件门槛与成本结构。",
+      "url": "https://supervergil.github.io/vibepix-site/vs-midjourney.html",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "VibePix",
+        "url": "https://supervergil.github.io/vibepix-site/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://supervergil.github.io/vibepix-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VibePix vs Midjourney",
+          "item": "https://supervergil.github.io/vibepix-site/vs-midjourney.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "VibePix 的出图质量能比 Midjourney 好吗?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "取决于模型与你的硬件，不取决于谁更好听。VibePix 用的是开源生态里的模型，风格覆盖广；Midjourney 的优势在服务方调过的审美。想要哪种，取决于你要可控还是省事。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "没有独立显卡能用吗?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple 芯片 16GB 统一内存起步可以跑；显存更低的机器会在模型面板里看到每档模型的实际需求，选低一档即可。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "素材真的完全不上传吗?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "在 VibePix 里是的：提示词、参考图与成品只写本地磁盘。联网只用于检查应用更新和拉取模型目录，出图过程不经过服务方。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标" data-i18n-alt="brand.alt"><span class="brand-t">VibePix</span></a>
+    <div class="nav-links">
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#features" data-i18n="nav.features">特性</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <div class="lang-sw" aria-label="Language">
+        <a href="./" hreflang="zh-CN" lang="zh-CN" title="中文" aria-current="page">中</a>
+        <a href="en.html" hreflang="en" lang="en" title="English">EN</a>
+        <a href="ja.html" hreflang="ja" lang="ja" title="日本語">日</a>
+      </div>
+      <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">下载</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="./">首页</a><span>/</span><span>vs Midjourney</span></nav>
+  </div>
+  <header class="vs-hero"><div class="wrap">
+    <h1>VibePix vs Midjourney</h1>
+    <p class="vs-lede">Midjourney 的强项是出片审美和零硬件门槛——算力在云端，打开网页或 Discord 就能画。代价是订阅制、提示词与成品要上云、断网不能用。VibePix 把同一件事搬回本机：免费、无次数限制、素材不出机器，但需要你自己出硬件。</p>
+  </div></header>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>逐项对比</h2>
+    <p class="sec-sub">价格来自 Midjourney 官方定价页，可能随时间调整。</p>
+    <div class="vs-table-wrap"><table class="vs-table">
+      <thead><tr><th>对比维度</th><th>VibePix</th><th>Midjourney</th></tr></thead>
+      <tbody>
+        <tr><td class="dim-col">运行位置</td><td class="ours">本机（Windows / macOS），模型下载后离线可用</td><td>云端：网页或 Discord，算力在服务方</td></tr>
+        <tr><td class="dim-col">价格</td><td class="ours">免费，无订阅、无生成次数限制</td><td>订阅制：Basic 每月 10 美元、Standard 30、Pro 60、Mega 120（年付约 8 折）</td></tr>
+        <tr><td class="dim-col">隐私</td><td class="ours">提示词、参考图与成品只存本机</td><td>内容上云；公开频道里默认他人可见，Stealth 需 Pro/Mega 档</td></tr>
+        <tr><td class="dim-col">断网可用</td><td class="ours">模型下载完成后完全离线出图</td><td>需要联网</td></tr>
+        <tr><td class="dim-col">局部修改</td><td class="ours">涂抹遮罩，改哪里动哪里</td><td>云端编辑功能，依赖服务方提供的能力</td></tr>
+        <tr><td class="dim-col">进阶工作流</td><td class="ours">内置 Skill 节点画布，可串联多步（可选）</td><td>以提示词与参考图为中心，流程自定义有限</td></tr>
+        <tr><td class="dim-col">硬件门槛</td><td class="ours">独显 6GB 显存或 16GB 统一内存起步</td><td>无需本地硬件，任何能开浏览器的设备都行</td></tr>
+        <tr><td class="dim-col">模型与风格</td><td class="ours">本机开源模型，可换可扩，风格由模型决定</td><td>服务方模型，出片审美强且稳定，但不可自行更换</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>各自适合谁</h2>
+    <div class="vs-cards">
+      <div class="vs-card"><h3>选 VibePix，如果你</h3>
+        <ul>
+          <li>不想按月付费，或生成量大到订阅不划算</li>
+          <li>素材不能上云：客户稿、内部资料、未发布企划</li>
+          <li>要在地铁、飞机、内网等无网环境继续出图</li>
+          <li>想换模型、扩模型，而不是被服务方的模型锁定</li>
+        </ul>
+      </div>
+      <div class="vs-card"><h3>选 Midjourney，如果你</h3>
+        <ul>
+          <li>本机硬件太弱，不想为出图买显卡</li>
+          <li>最看重出片审美与风格一致性，愿意为此付费</li>
+          <li>已经在 Discord 协作流程里，团队都用它</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>成本的分界线</h2>
+    <p class="vs-lede">订阅制与本机运行的差别不在功能，而在成本结构：Midjourney 把硬件成本摊进月费，VibePix 让你一次性出硬件、之后边际成本为零。生成量越大、跑得越久，本机方案越划算；偶尔画几张、又没有像样的显卡，云端订阅更省事。两者也常配合用：Midjourney 找感觉，VibePix 出量产图与精修。</p>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>关于这个对比的常见问题</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>VibePix 的出图质量能比 Midjourney 好吗?</summary><p class="faq-a">取决于模型与你的硬件，不取决于谁更好听。VibePix 用的是开源生态里的模型，风格覆盖广；Midjourney 的优势在服务方调过的审美。想要哪种，取决于你要可控还是省事。</p></details>
+      <details class="faq-item"><summary>没有独立显卡能用吗?</summary><p class="faq-a">Apple 芯片 16GB 统一内存起步可以跑；显存更低的机器会在模型面板里看到每档模型的实际需求，选低一档即可。</p></details>
+      <details class="faq-item"><summary>素材真的完全不上传吗?</summary><p class="faq-a">在 VibePix 里是的：提示词、参考图与成品只写本地磁盘。联网只用于检查应用更新和拉取模型目录，出图过程不经过服务方。</p></details>
+    </div>
+  </div></section>
+
+  <section class="dl" id="download"><div class="wrap">
+    <h2>现在就把画室搬回本机。</h2>
+    <div class="cta-row">
+      <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-vs"><span>下载 Windows 绿色版</span></a>
+      <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-vs"><span>下载 macOS 版</span></a>
+    </div>
+    <div class="req">免费下载，无需账号即可下载；模型在应用内一键获取。</div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <div class="vs-links">
+      <span>继续看：</span>
+      <a href="vs-comfyui.html">vs ComfyUI</a>
+      <a href="vs-draw-things.html">vs Draw Things</a>
+      <a href="./">返回主页</a>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">VibePix</a>
+    <span data-i18n="foot.tag">本地 AI 图像生成 · © 2026</span>
+    <div class="sp">
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <a href="#download" data-i18n="nav.download">下载</a>
+    </div>
+    <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

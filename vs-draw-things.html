@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibePix vs Draw Things — Windows 与 Apple 生态的本地生图选择</title>
+<meta name="description" content="两者都免费、都在本机跑扩散模型。Draw Things 面向 Mac / iPhone / iPad，VibePix 面向 Windows 与 macOS。对比平台、界面形态、局部修改、模型生态与成本。">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="wSzDYCdOSFF8aV_gzUVaZ5NLugTuyZM8E5A3YcoXRs4" />
+<meta name="theme-color" content="#0A0714">
+<link rel="canonical" href="https://supervergil.github.io/vibepix-site/vs-draw-things.html">
+<link rel="alternate" hreflang="zh-CN" href="https://supervergil.github.io/vibepix-site/vs-draw-things.html">
+<link rel="alternate" hreflang="en" href="https://supervergil.github.io/vibepix-site/vs-draw-things-en.html">
+<link rel="alternate" hreflang="ja" href="https://supervergil.github.io/vibepix-site/vs-draw-things-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://supervergil.github.io/vibepix-site/vs-draw-things.html">
+<meta property="og:title" content="VibePix vs Draw Things — Windows 与 Apple 生态的本地生图选择">
+<meta property="og:description" content="两者都免费、都在本机跑扩散模型。Draw Things 面向 Mac / iPhone / iPad，VibePix 面向 Windows 与 macOS。对比平台、界面形态、局部修改、模型生态与成本。">
+<meta property="og:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<meta property="og:image:alt" content="VibePix 应用图标：玻璃质感像素方块组成的 V">
+<meta property="og:url" content="https://supervergil.github.io/vibepix-site/vs-draw-things.html">
+<meta property="og:site_name" content="VibePix">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VibePix vs Draw Things — Windows 与 Apple 生态的本地生图选择">
+<meta name="twitter:description" content="两者都免费、都在本机跑扩散模型。Draw Things 面向 Mac / iPhone / iPad，VibePix 面向 Windows 与 macOS。对比平台、界面形态、局部修改、模型生态与成本。">
+<meta name="twitter:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "VibePix vs Draw Things — Windows 与 Apple 生态的本地生图选择",
+      "description": "两者都免费、都在本机跑扩散模型。Draw Things 面向 Mac / iPhone / iPad，VibePix 面向 Windows 与 macOS。对比平台、界面形态、局部修改、模型生态与成本。",
+      "url": "https://supervergil.github.io/vibepix-site/vs-draw-things.html",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "VibePix",
+        "url": "https://supervergil.github.io/vibepix-site/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://supervergil.github.io/vibepix-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VibePix vs Draw Things",
+          "item": "https://supervergil.github.io/vibepix-site/vs-draw-things.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "VibePix 有 iPhone / iPad 版吗?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前没有。VibePix 是 Windows 与 macOS 的桌面应用；移动端创作目前仍是 Draw Things 的强项。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Draw Things 真的完全免费吗?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本地生成免费且无使用上限；付费项是可选的云算力（订阅与加速包）。只在本地出图的话不需要付费。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "两边的局部修改哪个更强?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "形态不同：VibePix 是涂抹遮罩改哪里动哪里，Draw Things 是 In-painting Mask 加 Infinite Canvas 扩图。都是本地完成，差别在交互习惯而不是能力边界。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标" data-i18n-alt="brand.alt"><span class="brand-t">VibePix</span></a>
+    <div class="nav-links">
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#features" data-i18n="nav.features">特性</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <div class="lang-sw" aria-label="Language">
+        <a href="./" hreflang="zh-CN" lang="zh-CN" title="中文" aria-current="page">中</a>
+        <a href="en.html" hreflang="en" lang="en" title="English">EN</a>
+        <a href="ja.html" hreflang="ja" lang="ja" title="日本語">日</a>
+      </div>
+      <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">下载</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="./">首页</a><span>/</span><span>vs Draw Things</span></nav>
+  </div>
+  <header class="vs-hero"><div class="wrap">
+    <h1>VibePix vs Draw Things</h1>
+    <p class="vs-lede">Draw Things 是 Apple 全家桶上的免费本地生图应用，界面固定、上手快，支持 Infinite Canvas 与设备端 LoRA 训练。VibePix 覆盖 Windows 与 macOS，默认一句话出图，需要多步串联时有内置节点画布。选谁主要看你手上是什么设备，以及你要固定界面还是可编排流程。</p>
+  </div></header>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>逐项对比</h2>
+    <p class="sec-sub">Draw Things 的价格与平台信息来自其官网与 App Store 页面，可能随版本调整。</p>
+    <div class="vs-table-wrap"><table class="vs-table">
+      <thead><tr><th>对比维度</th><th>VibePix</th><th>Draw Things</th></tr></thead>
+      <tbody>
+        <tr><td class="dim-col">支持平台</td><td class="ours">Windows 10/11 与 macOS 12+</td><td>macOS、iPhone、iPad 与 Apple Vision</td></tr>
+        <tr><td class="dim-col">运行位置</td><td class="ours">本机，模型下载后离线可用</td><td>本机为主；另有可选云模式（需账号）</td></tr>
+        <tr><td class="dim-col">价格</td><td class="ours">免费，无订阅、无生成次数限制</td><td>本地生成免费且无上限；云算力为可选付费（Draw Things+ 每月 8.99 美元等）</td></tr>
+        <tr><td class="dim-col">界面形态</td><td class="ours">一句话输入框 + 可选的 Skill 节点画布</td><td>固定原生界面，功能集合固定</td></tr>
+        <tr><td class="dim-col">局部修改</td><td class="ours">涂抹遮罩，改哪里动哪里</td><td>In-painting Mask 与 Infinite Canvas 扩图</td></tr>
+        <tr><td class="dim-col">进阶工作流</td><td class="ours">内置节点画布串联多步；提示词改写、图转矢量等插件</td><td>设备端 LoRA 训练；可从 Hugging Face / Civitai 导入模型</td></tr>
+        <tr><td class="dim-col">硬件门槛</td><td class="ours">独显 6GB 显存或 16GB 统一内存起步</td><td>官方 FAQ：图像生成约 8GB 内存起，视频类 16GB 以上</td></tr>
+        <tr><td class="dim-col">模型生态</td><td class="ours">内置主流开源模型目录，一键下载、断点续传</td><td>支持多家族扩散模型，可从社区导入检查点与 LoRA</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>各自适合谁</h2>
+    <div class="vs-cards">
+      <div class="vs-card"><h3>选 VibePix，如果你</h3>
+        <ul>
+          <li>主力设备是 Windows，或要在 Windows 与 Mac 之间保持同一套流程</li>
+          <li>想用一句话出图起步，需要时再上节点画布</li>
+          <li>要提示词改写、图转矢量这类开箱即用的插件</li>
+        </ul>
+      </div>
+      <div class="vs-card"><h3>选 Draw Things，如果你</h3>
+        <ul>
+          <li>主要在 iPhone / iPad 上创作，想要原生移动体验</li>
+          <li>喜欢在固定界面里快速出图，不想编排流程</li>
+          <li>需要在设备端训练 LoRA，或大量导入社区模型</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>按设备选，不必二选一</h2>
+    <p class="vs-lede">Draw Things 的深度绑定 Apple 生态，VibePix 覆盖 Windows 与 macOS。很多人实际是「Mac 上用 Draw Things 出随手图，Windows 工作站上用 VibePix 跑量产与精修」。两者都免费、都本地运行，并存没有成本冲突。</p>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>关于这个对比的常见问题</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>VibePix 有 iPhone / iPad 版吗?</summary><p class="faq-a">目前没有。VibePix 是 Windows 与 macOS 的桌面应用；移动端创作目前仍是 Draw Things 的强项。</p></details>
+      <details class="faq-item"><summary>Draw Things 真的完全免费吗?</summary><p class="faq-a">本地生成免费且无使用上限；付费项是可选的云算力（订阅与加速包）。只在本地出图的话不需要付费。</p></details>
+      <details class="faq-item"><summary>两边的局部修改哪个更强?</summary><p class="faq-a">形态不同：VibePix 是涂抹遮罩改哪里动哪里，Draw Things 是 In-painting Mask 加 Infinite Canvas 扩图。都是本地完成，差别在交互习惯而不是能力边界。</p></details>
+    </div>
+  </div></section>
+
+  <section class="dl" id="download"><div class="wrap">
+    <h2>现在就把画室搬回本机。</h2>
+    <div class="cta-row">
+      <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-vs"><span>下载 Windows 绿色版</span></a>
+      <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-vs"><span>下载 macOS 版</span></a>
+    </div>
+    <div class="req">免费下载，无需账号；模型在应用内一键获取，中断可续。</div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <div class="vs-links">
+      <span>继续看：</span>
+      <a href="vs-comfyui.html">vs ComfyUI</a>
+      <a href="vs-midjourney.html">vs Midjourney</a>
+      <a href="./">返回主页</a>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">VibePix</a>
+    <span data-i18n="foot.tag">本地 AI 图像生成 · © 2026</span>
+    <div class="sp">
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <a href="#download" data-i18n="nav.download">下载</a>
+    </div>
+    <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

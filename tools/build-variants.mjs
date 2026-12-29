@@ -98,6 +98,24 @@ function setLangSwitchCurrent(html, lang) {
   return html.replace(block[0], b);
 }
 
+/* FAQPage 结构化数据：Q/A 直接取自字典，保证与页面可见文本逐字一致 */
+function buildFaqJsonLd(d, pageUrl) {
+  const qs = [1, 2, 3, 4, 5, 6].map((i) => ({
+    "@type": "Question",
+    name: d["faq.q" + i],
+    acceptedAnswer: { "@type": "Answer", text: d["faq.a" + i] },
+  }));
+  return (
+    '<script type="application/ld+json" id="faqJsonLd">\n' +
+    JSON.stringify(
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qs, url: pageUrl },
+      null,
+      2
+    ) +
+    "\n</script>"
+  );
+}
+
 /* 残留 CJK 自检（排除脚本与注释）。
    en 页：只允许语言切换按钮的「中 / 日」，其余含汉字/假名的可见文本都算漏翻译。
    ja 页：日文本身大量使用汉字，逐行比对噪音过大，只报计数。 */
@@ -231,6 +249,14 @@ for (const lang of LANGS) {
     "JSON-LD inLanguage"
   );
 
+  /* 3b. FAQPage 结构化数据：与可见 FAQ 文本逐字一致（取自同一字典） */
+  html = must(
+    html,
+    /<script type="application\/ld\+json" id="faqJsonLd">[\s\S]*?<\/script>/.exec(html)[0],
+    buildFaqJsonLd(dict[lang.key], url),
+    "FAQPage JSON-LD"
+  );
+
   /* 4. 语言链接组当前项 */
   html = setLangSwitchCurrent(html, lang.key);
 
@@ -248,15 +274,29 @@ for (const lang of LANGS) {
   });
 }
 
-/* sitemap.xml：三语页都列出 */
+/* sitemap.xml：三语主页 + 全部对比页（对比页清单来自 tools/content/vs-pages.json） */
 const today = new Date().toISOString().slice(0, 10);
 const urlEntry = (loc, prio) =>
   `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${prio}</priority>\n  </url>`;
+let vsSlugs = [];
+try {
+  vsSlugs = Object.keys(
+    JSON.parse(readFileSync(resolve(ROOT, "tools/content/vs-pages.json"), "utf8")).pages || {}
+  );
+} catch { /* 对比页内容源缺失时只列主页 */ }
+const entries = [
+  urlEntry(BASE + "/", "1.0"),
+  urlEntry(BASE + "/en.html", "0.9"),
+  urlEntry(BASE + "/ja.html", "0.9"),
+];
+for (const slug of vsSlugs) {
+  entries.push(urlEntry(`${BASE}/vs-${slug}.html`, "0.8"));
+  entries.push(urlEntry(`${BASE}/vs-${slug}-en.html`, "0.7"));
+  entries.push(urlEntry(`${BASE}/vs-${slug}-ja.html`, "0.7"));
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlEntry(BASE + "/", "1.0")}
-${urlEntry(BASE + "/en.html", "0.9")}
-${urlEntry(BASE + "/ja.html", "0.9")}
+${entries.join("\n")}
 </urlset>
 `;
 writeFileSync(resolve(ROOT, "sitemap.xml"), sitemap);

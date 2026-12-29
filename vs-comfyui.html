@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibePix vs ComfyUI — 本地 AI 生图，要不要连节点？</title>
+<meta name="description" content="VibePix 与 ComfyUI 都在本机跑开源模型、都免费，区别在于上手方式：一句话直接出图，还是自己连节点调参数。逐项对比硬件门槛、隐私、局部修改与进阶工作流。">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="wSzDYCdOSFF8aV_gzUVaZ5NLugTuyZM8E5A3YcoXRs4" />
+<meta name="theme-color" content="#0A0714">
+<link rel="canonical" href="https://supervergil.github.io/vibepix-site/vs-comfyui.html">
+<link rel="alternate" hreflang="zh-CN" href="https://supervergil.github.io/vibepix-site/vs-comfyui.html">
+<link rel="alternate" hreflang="en" href="https://supervergil.github.io/vibepix-site/vs-comfyui-en.html">
+<link rel="alternate" hreflang="ja" href="https://supervergil.github.io/vibepix-site/vs-comfyui-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://supervergil.github.io/vibepix-site/vs-comfyui.html">
+<meta property="og:title" content="VibePix vs ComfyUI — 本地 AI 生图，要不要连节点？">
+<meta property="og:description" content="VibePix 与 ComfyUI 都在本机跑开源模型、都免费，区别在于上手方式：一句话直接出图，还是自己连节点调参数。逐项对比硬件门槛、隐私、局部修改与进阶工作流。">
+<meta property="og:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<meta property="og:image:alt" content="VibePix 应用图标：玻璃质感像素方块组成的 V">
+<meta property="og:url" content="https://supervergil.github.io/vibepix-site/vs-comfyui.html">
+<meta property="og:site_name" content="VibePix">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VibePix vs ComfyUI — 本地 AI 生图，要不要连节点？">
+<meta name="twitter:description" content="VibePix 与 ComfyUI 都在本机跑开源模型、都免费，区别在于上手方式：一句话直接出图，还是自己连节点调参数。逐项对比硬件门槛、隐私、局部修改与进阶工作流。">
+<meta name="twitter:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "VibePix vs ComfyUI — 本地 AI 生图，要不要连节点？",
+      "description": "VibePix 与 ComfyUI 都在本机跑开源模型、都免费，区别在于上手方式：一句话直接出图，还是自己连节点调参数。逐项对比硬件门槛、隐私、局部修改与进阶工作流。",
+      "url": "https://supervergil.github.io/vibepix-site/vs-comfyui.html",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "VibePix",
+        "url": "https://supervergil.github.io/vibepix-site/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://supervergil.github.io/vibepix-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VibePix vs ComfyUI",
+          "item": "https://supervergil.github.io/vibepix-site/vs-comfyui.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "VibePix 是开源的吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "主仓库目前未公开。可以确定的是它免费、本地运行、模型来自开源生态；开源与否不影响你在本机使用与出图。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "从 ComfyUI 迁过来要重学吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "默认流程不用：一句话出图、涂抹局部修改。已有的节点流程如果必须复用，VibePix 的 Skill 节点画布可以串联多步，但节点语义与 ComfyUI 不完全相同。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "硬件要求比 ComfyUI 高吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不存在固定高低：两者都吃你选的模型。VibePix 的门槛是独显 6GB 显存或 16GB 统一内存起步，模型面板会按你的硬件标出每档模型的实际显存需求。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标" data-i18n-alt="brand.alt"><span class="brand-t">VibePix</span></a>
+    <div class="nav-links">
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#features" data-i18n="nav.features">特性</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <div class="lang-sw" aria-label="Language">
+        <a href="./" hreflang="zh-CN" lang="zh-CN" title="中文" aria-current="page">中</a>
+        <a href="en.html" hreflang="en" lang="en" title="English">EN</a>
+        <a href="ja.html" hreflang="ja" lang="ja" title="日本語">日</a>
+      </div>
+      <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">下载</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="./">首页</a><span>/</span><span>vs ComfyUI</span></nav>
+  </div>
+  <header class="vs-hero"><div class="wrap">
+    <h1>VibePix vs ComfyUI</h1>
+    <p class="vs-lede">两者都免费、都在你自己的机器上跑开源模型，隐私上没有本质差别。真正的分水岭是上手方式：ComfyUI 把每一步交给你连成节点图，VibePix 默认一句话就出图，引擎补齐构图、光影和比例。需要多步串联时，VibePix 内置节点画布，ComfyUI 的节点生态更深。</p>
+  </div></header>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>逐项对比</h2>
+    <p class="sec-sub">以下都是可直接核验的事实，不含主观评分。</p>
+    <div class="vs-table-wrap"><table class="vs-table">
+      <thead><tr><th>对比维度</th><th>VibePix</th><th>ComfyUI</th></tr></thead>
+      <tbody>
+        <tr><td class="dim-col">上手方式</td><td class="ours">一句话描述直接出图，引擎自动补全构图、光影与比例</td><td>自己把采样、模型、ControlNet 等步骤连成节点图</td></tr>
+        <tr><td class="dim-col">运行位置</td><td class="ours">本机（Windows / macOS）</td><td>本机（Windows / macOS / Linux）</td></tr>
+        <tr><td class="dim-col">价格</td><td class="ours">免费，无订阅、无生成次数限制</td><td>免费开源（GPL-3.0），无使用费用</td></tr>
+        <tr><td class="dim-col">隐私</td><td class="ours">提示词、参考图与成品只存本机</td><td>同样只存本机，节点与模型都在本地</td></tr>
+        <tr><td class="dim-col">局部修改</td><td class="ours">涂抹遮罩，改哪里动哪里</td><td>需自行搭 inpaint 节点链</td></tr>
+        <tr><td class="dim-col">进阶工作流</td><td class="ours">内置 Skill 节点画布，可串联多步（可选）</td><td>节点图是主界面，自定义深度最高</td></tr>
+        <tr><td class="dim-col">硬件门槛</td><td class="ours">独显 6GB 显存或 16GB 统一内存起步</td><td>取决于所选模型与节点，无固定下限</td></tr>
+        <tr><td class="dim-col">模型生态</td><td class="ours">内置主流开源模型目录，一键下载、断点续传</td><td>社区模型与自定义节点生态最丰富</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>各自适合谁</h2>
+    <div class="vs-cards">
+      <div class="vs-card"><h3>选 VibePix，如果你</h3>
+        <ul>
+          <li>想描述一句就出图，不想先学节点图</li>
+          <li>要的是「改哪里动哪里」的局部精修，而不是搭 inpaint 流程</li>
+          <li>希望模型目录一键下载、断点续传，装完就能离线用</li>
+        </ul>
+      </div>
+      <div class="vs-card"><h3>选 ComfyUI，如果你</h3>
+        <ul>
+          <li>要把每个环节都握在手里：采样器、ControlNet、后处理链路</li>
+          <li>依赖社区自定义节点与现成工作流分享</li>
+          <li>需要在 Linux 服务器上跑，或把生成接进自己的脚本</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>两者可以并存</h2>
+    <p class="vs-lede">它们不互斥：ComfyUI 适合把生成流程当工程来搭的人，VibePix 适合想直接拿到图的人。很多人实际是「用 VibePix 出草稿和精修，用 ComfyUI 搭需要复用的流程」。VibePix 的 Skill 节点画布覆盖的正是后一种需求的轻量版。</p>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>关于这个对比的常见问题</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>VibePix 是开源的吗？</summary><p class="faq-a">主仓库目前未公开。可以确定的是它免费、本地运行、模型来自开源生态；开源与否不影响你在本机使用与出图。</p></details>
+      <details class="faq-item"><summary>从 ComfyUI 迁过来要重学吗？</summary><p class="faq-a">默认流程不用：一句话出图、涂抹局部修改。已有的节点流程如果必须复用，VibePix 的 Skill 节点画布可以串联多步，但节点语义与 ComfyUI 不完全相同。</p></details>
+      <details class="faq-item"><summary>硬件要求比 ComfyUI 高吗？</summary><p class="faq-a">不存在固定高低：两者都吃你选的模型。VibePix 的门槛是独显 6GB 显存或 16GB 统一内存起步，模型面板会按你的硬件标出每档模型的实际显存需求。</p></details>
+    </div>
+  </div></section>
+
+  <section class="dl" id="download"><div class="wrap">
+    <h2>现在就把画室搬回本机。</h2>
+    <div class="cta-row">
+      <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-vs"><span>下载 Windows 绿色版</span></a>
+      <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-vs"><span>下载 macOS 版</span></a>
+    </div>
+    <div class="req">免费下载，装好就能用；模型目录在应用内一键下载。</div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <div class="vs-links">
+      <span>继续看：</span>
+      <a href="vs-midjourney.html">vs Midjourney</a>
+      <a href="vs-draw-things.html">vs Draw Things</a>
+      <a href="./">返回主页</a>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">VibePix</a>
+    <span data-i18n="foot.tag">本地 AI 图像生成 · © 2026</span>
+    <div class="sp">
+      <a href="#models" data-i18n="nav.models">模型</a>
+      <a href="#market" data-i18n="nav.market">Skill 商城</a>
+      <a href="#download" data-i18n="nav.download">下载</a>
+    </div>
+    <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

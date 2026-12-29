@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibePix vs Midjourney — Running locally versus a cloud subscription</title>
+<meta name="description" content="Midjourney is a cloud subscription from $10/month; VibePix runs open models on your own machine, free with no quota. A comparison of privacy, offline use, local edits, hardware requirements and cost structure.">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="wSzDYCdOSFF8aV_gzUVaZ5NLugTuyZM8E5A3YcoXRs4" />
+<meta name="theme-color" content="#0A0714">
+<link rel="canonical" href="https://supervergil.github.io/vibepix-site/vs-midjourney-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://supervergil.github.io/vibepix-site/vs-midjourney.html">
+<link rel="alternate" hreflang="en" href="https://supervergil.github.io/vibepix-site/vs-midjourney-en.html">
+<link rel="alternate" hreflang="ja" href="https://supervergil.github.io/vibepix-site/vs-midjourney-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://supervergil.github.io/vibepix-site/vs-midjourney.html">
+<meta property="og:title" content="VibePix vs Midjourney — Running locally versus a cloud subscription">
+<meta property="og:description" content="Midjourney is a cloud subscription from $10/month; VibePix runs open models on your own machine, free with no quota. A comparison of privacy, offline use, local edits, hardware requirements and cost structure.">
+<meta property="og:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<meta property="og:image:alt" content="VibePix app icon: a V formed by glass pixel blocks">
+<meta property="og:url" content="https://supervergil.github.io/vibepix-site/vs-midjourney-en.html">
+<meta property="og:site_name" content="VibePix">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VibePix vs Midjourney — Running locally versus a cloud subscription">
+<meta name="twitter:description" content="Midjourney is a cloud subscription from $10/month; VibePix runs open models on your own machine, free with no quota. A comparison of privacy, offline use, local edits, hardware requirements and cost structure.">
+<meta name="twitter:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "VibePix vs Midjourney — Running locally versus a cloud subscription",
+      "description": "Midjourney is a cloud subscription from $10/month; VibePix runs open models on your own machine, free with no quota. A comparison of privacy, offline use, local edits, hardware requirements and cost structure.",
+      "url": "https://supervergil.github.io/vibepix-site/vs-midjourney-en.html",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "VibePix",
+        "url": "https://supervergil.github.io/vibepix-site/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://supervergil.github.io/vibepix-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VibePix vs Midjourney",
+          "item": "https://supervergil.github.io/vibepix-site/vs-midjourney-en.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is VibePix's output quality as good as Midjourney?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the model and your hardware, not on branding. VibePix uses models from the open ecosystem with broad style coverage; Midjourney's edge is the provider-tuned aesthetic. Which one you want depends on whether you value control or convenience."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I run it without a discrete GPU?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apple silicon with 16GB of unified memory works to start. On weaker machines the model panel shows each tier's real requirements, so you can pick a lighter tier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does nothing really get uploaded?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inside VibePix, correct: prompts, references and finished images are written only to your local disk. The network is used for app updates and the model catalog; generation never passes through a provider."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix app icon" data-i18n-alt="brand.alt"><span class="brand-t">VibePix</span></a>
+    <div class="nav-links">
+      <a href="#models" data-i18n="nav.models">Models</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#market" data-i18n="nav.market">Skill Store</a>
+      <div class="lang-sw" aria-label="Language">
+        <a href="./" hreflang="zh-CN" lang="zh-CN" title="中文">中</a>
+        <a href="en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+        <a href="ja.html" hreflang="ja" lang="ja" title="日本語">日</a>
+      </div>
+      <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">Download</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="Star this project on GitHub" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span>vs Midjourney</span></nav>
+  </div>
+  <header class="vs-hero"><div class="wrap">
+    <h1>VibePix vs Midjourney</h1>
+    <p class="vs-lede">Midjourney's strength is output aesthetics with zero hardware barrier — the compute is in the cloud, so you draw from a browser or Discord. The trade-offs are a subscription, prompts and results going upstream, and no offline use. VibePix moves the same job onto your machine: free, no quota, nothing leaves your disk — but you bring the hardware.</p>
+  </div></header>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Point by point</h2>
+    <p class="sec-sub">Prices come from Midjourney's official pricing page and may change over time.</p>
+    <div class="vs-table-wrap"><table class="vs-table">
+      <thead><tr><th>Dimension</th><th>VibePix</th><th>Midjourney</th></tr></thead>
+      <tbody>
+        <tr><td class="dim-col">Where it runs</td><td class="ours">On your machine (Windows / macOS), offline once models are downloaded</td><td>In the cloud: web or Discord, compute on the provider's side</td></tr>
+        <tr><td class="dim-col">Price</td><td class="ours">Free, no subscription and no generation quota</td><td>Subscription: Basic $10/mo, Standard $30, Pro $60, Mega $120 (about 20% off billed yearly)</td></tr>
+        <tr><td class="dim-col">Privacy</td><td class="ours">Prompts, references and finished images stay on your disk</td><td>Content goes upstream; public channels are visible by default, Stealth needs Pro or Mega</td></tr>
+        <tr><td class="dim-col">Offline use</td><td class="ours">Fully offline generation once models are downloaded</td><td>Requires a network connection</td></tr>
+        <tr><td class="dim-col">Local edits</td><td class="ours">Paint a mask and only that area changes</td><td>Cloud editing features, whatever the provider offers</td></tr>
+        <tr><td class="dim-col">Advanced workflows</td><td class="ours">Built-in Skill node canvas for chaining steps (optional)</td><td>Prompt- and reference-centric; limited pipeline customisation</td></tr>
+        <tr><td class="dim-col">Hardware bar</td><td class="ours">6GB VRAM discrete GPU or 16GB unified memory to start</td><td>No local hardware needed; any device with a browser works</td></tr>
+        <tr><td class="dim-col">Models and style</td><td class="ours">Open models on your machine, swappable and expandable</td><td>Provider models with strong, consistent aesthetics — but not yours to swap</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Who each one fits</h2>
+    <div class="vs-cards">
+      <div class="vs-card"><h3>Pick VibePix if you</h3>
+        <ul>
+          <li>would rather not pay monthly, or generate enough that a subscription stops paying off</li>
+          <li>cannot let material go upstream: client work, internal docs, unreleased plans</li>
+          <li>need to keep generating on a subway, a plane, or an intranet</li>
+          <li>want to swap and add models instead of being locked to one provider</li>
+        </ul>
+      </div>
+      <div class="vs-card"><h3>Pick Midjourney if you</h3>
+        <ul>
+          <li>your machine is too weak and you would rather not buy a GPU</li>
+          <li>output aesthetics and style consistency matter most, and you will pay for them</li>
+          <li>your team already works inside Discord</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Where the cost line sits</h2>
+    <p class="vs-lede">The difference is not features but cost structure: Midjourney folds hardware into a monthly fee, VibePix makes you pay for hardware once and then drives marginal cost to zero. The more you generate and the longer you run, the better the local option pays; if you draw a few images occasionally and own no decent GPU, a cloud subscription is easier. Many people use both: Midjourney to explore looks, VibePix for volume and refinement.</p>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Questions about this comparison</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Is VibePix's output quality as good as Midjourney?</summary><p class="faq-a">It depends on the model and your hardware, not on branding. VibePix uses models from the open ecosystem with broad style coverage; Midjourney's edge is the provider-tuned aesthetic. Which one you want depends on whether you value control or convenience.</p></details>
+      <details class="faq-item"><summary>Can I run it without a discrete GPU?</summary><p class="faq-a">Apple silicon with 16GB of unified memory works to start. On weaker machines the model panel shows each tier's real requirements, so you can pick a lighter tier.</p></details>
+      <details class="faq-item"><summary>Does nothing really get uploaded?</summary><p class="faq-a">Inside VibePix, correct: prompts, references and finished images are written only to your local disk. The network is used for app updates and the model catalog; generation never passes through a provider.</p></details>
+    </div>
+  </div></section>
+
+  <section class="dl" id="download"><div class="wrap">
+    <h2>Move the studio back onto your own machine.</h2>
+    <div class="cta-row">
+      <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-vs"><span>Download Windows portable</span></a>
+      <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-vs"><span>Download for macOS</span></a>
+    </div>
+    <div class="req">Free to download, no account required; models come from inside the app.</div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <div class="vs-links">
+      <span>Keep reading:</span>
+      <a href="vs-comfyui-en.html">vs ComfyUI</a>
+      <a href="vs-draw-things-en.html">vs Draw Things</a>
+      <a href="./">Back to home</a>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">VibePix</a>
+    <span data-i18n="foot.tag">Local AI image generation · © 2026</span>
+    <div class="sp">
+      <a href="#models" data-i18n="nav.models">Models</a>
+      <a href="#market" data-i18n="nav.market">Skill Store</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+    </div>
+    <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

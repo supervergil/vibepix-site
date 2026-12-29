@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibePix vs Draw Things — Local image generation on Windows versus the Apple ecosystem</title>
+<meta name="description" content="Both are free and run diffusion models on your own machine. Draw Things targets Mac / iPhone / iPad; VibePix targets Windows and macOS. A comparison of platforms, interface, local edits, model ecosystem and cost.">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="wSzDYCdOSFF8aV_gzUVaZ5NLugTuyZM8E5A3YcoXRs4" />
+<meta name="theme-color" content="#0A0714">
+<link rel="canonical" href="https://supervergil.github.io/vibepix-site/vs-draw-things-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://supervergil.github.io/vibepix-site/vs-draw-things.html">
+<link rel="alternate" hreflang="en" href="https://supervergil.github.io/vibepix-site/vs-draw-things-en.html">
+<link rel="alternate" hreflang="ja" href="https://supervergil.github.io/vibepix-site/vs-draw-things-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://supervergil.github.io/vibepix-site/vs-draw-things.html">
+<meta property="og:title" content="VibePix vs Draw Things — Local image generation on Windows versus the Apple ecosystem">
+<meta property="og:description" content="Both are free and run diffusion models on your own machine. Draw Things targets Mac / iPhone / iPad; VibePix targets Windows and macOS. A comparison of platforms, interface, local edits, model ecosystem and cost.">
+<meta property="og:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<meta property="og:image:alt" content="VibePix app icon: a V formed by glass pixel blocks">
+<meta property="og:url" content="https://supervergil.github.io/vibepix-site/vs-draw-things-en.html">
+<meta property="og:site_name" content="VibePix">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VibePix vs Draw Things — Local image generation on Windows versus the Apple ecosystem">
+<meta name="twitter:description" content="Both are free and run diffusion models on your own machine. Draw Things targets Mac / iPhone / iPad; VibePix targets Windows and macOS. A comparison of platforms, interface, local edits, model ecosystem and cost.">
+<meta name="twitter:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "VibePix vs Draw Things — Local image generation on Windows versus the Apple ecosystem",
+      "description": "Both are free and run diffusion models on your own machine. Draw Things targets Mac / iPhone / iPad; VibePix targets Windows and macOS. A comparison of platforms, interface, local edits, model ecosystem and cost.",
+      "url": "https://supervergil.github.io/vibepix-site/vs-draw-things-en.html",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "VibePix",
+        "url": "https://supervergil.github.io/vibepix-site/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://supervergil.github.io/vibepix-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VibePix vs Draw Things",
+          "item": "https://supervergil.github.io/vibepix-site/vs-draw-things-en.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does VibePix have an iPhone or iPad version?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. VibePix is a desktop app for Windows and macOS; mobile creation is still Draw Things' strong suit."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Draw Things really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Local generation is free with no usage cap; the paid parts are optional cloud compute (subscriptions and boost packs). If you only generate locally, you pay nothing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which local editing is stronger?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Different shapes: VibePix is paint-a-mask-and-only-that-changes, Draw Things is In-painting Mask plus Infinite Canvas outpainting. Both run locally; the difference is interaction style, not capability."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix app icon" data-i18n-alt="brand.alt"><span class="brand-t">VibePix</span></a>
+    <div class="nav-links">
+      <a href="#models" data-i18n="nav.models">Models</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#market" data-i18n="nav.market">Skill Store</a>
+      <div class="lang-sw" aria-label="Language">
+        <a href="./" hreflang="zh-CN" lang="zh-CN" title="中文">中</a>
+        <a href="en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+        <a href="ja.html" hreflang="ja" lang="ja" title="日本語">日</a>
+      </div>
+      <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">Download</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="Star this project on GitHub" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span>vs Draw Things</span></nav>
+  </div>
+  <header class="vs-hero"><div class="wrap">
+    <h1>VibePix vs Draw Things</h1>
+    <p class="vs-lede">Draw Things is a free local image app across the Apple ecosystem, with a fixed interface that gets you producing quickly, plus Infinite Canvas and on-device LoRA training. VibePix covers Windows and macOS, starts from one plain sentence, and offers a built-in node canvas when steps must chain. The choice mostly comes down to which device you own and whether you want a fixed interface or an orchestrated pipeline.</p>
+  </div></header>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Point by point</h2>
+    <p class="sec-sub">Draw Things pricing and platform details come from its website and App Store listing, and may change between versions.</p>
+    <div class="vs-table-wrap"><table class="vs-table">
+      <thead><tr><th>Dimension</th><th>VibePix</th><th>Draw Things</th></tr></thead>
+      <tbody>
+        <tr><td class="dim-col">Platforms</td><td class="ours">Windows 10/11 and macOS 12+</td><td>macOS, iPhone, iPad and Apple Vision</td></tr>
+        <tr><td class="dim-col">Where it runs</td><td class="ours">On your machine, offline once models are downloaded</td><td>Mostly on-device; an optional cloud mode needs an account</td></tr>
+        <tr><td class="dim-col">Price</td><td class="ours">Free, no subscription and no generation quota</td><td>Local generation is free with no cap; cloud compute is optional paid (Draw Things+ at $8.99/mo and similar)</td></tr>
+        <tr><td class="dim-col">Interface</td><td class="ours">One input box plus an optional Skill node canvas</td><td>Fixed native interface with a fixed feature set</td></tr>
+        <tr><td class="dim-col">Local edits</td><td class="ours">Paint a mask and only that area changes</td><td>In-painting Mask plus Infinite Canvas outpainting</td></tr>
+        <tr><td class="dim-col">Advanced workflows</td><td class="ours">Built-in node canvas to chain steps; prompt rewrite and image-to-vector plugins</td><td>On-device LoRA training; import checkpoints and LoRAs from Hugging Face / Civitai</td></tr>
+        <tr><td class="dim-col">Hardware bar</td><td class="ours">6GB VRAM discrete GPU or 16GB unified memory to start</td><td>Official FAQ: about 8GB RAM for images, 16GB+ for video</td></tr>
+        <tr><td class="dim-col">Model ecosystem</td><td class="ours">Built-in catalog of mainstream open models, one-click download, resumable</td><td>Multiple diffusion families, with community checkpoints and LoRAs importable</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Who each one fits</h2>
+    <div class="vs-cards">
+      <div class="vs-card"><h3>Pick VibePix if you</h3>
+        <ul>
+          <li>your main machine is Windows, or you want one pipeline across Windows and Mac</li>
+          <li>you want to start from one sentence and only reach for nodes when needed</li>
+          <li>you want ready-made plugins such as prompt rewrite and image-to-vector</li>
+        </ul>
+      </div>
+      <div class="vs-card"><h3>Pick Draw Things if you</h3>
+        <ul>
+          <li>you create mostly on iPhone or iPad and want a native mobile experience</li>
+          <li>you prefer producing quickly inside a fixed interface rather than orchestrating pipelines</li>
+          <li>you train LoRAs on-device or import lots of community models</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Pick by device; you do not have to choose one</h2>
+    <p class="vs-lede">Draw Things is deep in the Apple ecosystem, VibePix covers Windows and macOS. In practice many people keep Draw Things for quick images on a Mac and run volume work and refinement in VibePix on a Windows workstation. Both are free and both run locally, so coexisting costs nothing extra.</p>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Questions about this comparison</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Does VibePix have an iPhone or iPad version?</summary><p class="faq-a">Not yet. VibePix is a desktop app for Windows and macOS; mobile creation is still Draw Things' strong suit.</p></details>
+      <details class="faq-item"><summary>Is Draw Things really free?</summary><p class="faq-a">Local generation is free with no usage cap; the paid parts are optional cloud compute (subscriptions and boost packs). If you only generate locally, you pay nothing.</p></details>
+      <details class="faq-item"><summary>Which local editing is stronger?</summary><p class="faq-a">Different shapes: VibePix is paint-a-mask-and-only-that-changes, Draw Things is In-painting Mask plus Infinite Canvas outpainting. Both run locally; the difference is interaction style, not capability.</p></details>
+    </div>
+  </div></section>
+
+  <section class="dl" id="download"><div class="wrap">
+    <h2>Move the studio back onto your own machine.</h2>
+    <div class="cta-row">
+      <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-vs"><span>Download Windows portable</span></a>
+      <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-vs"><span>Download for macOS</span></a>
+    </div>
+    <div class="req">Free to download, no account required; models come from inside the app and resume after interruption.</div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <div class="vs-links">
+      <span>Keep reading:</span>
+      <a href="vs-comfyui-en.html">vs ComfyUI</a>
+      <a href="vs-midjourney-en.html">vs Midjourney</a>
+      <a href="./">Back to home</a>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">VibePix</a>
+    <span data-i18n="foot.tag">Local AI image generation · © 2026</span>
+    <div class="sp">
+      <a href="#models" data-i18n="nav.models">Models</a>
+      <a href="#market" data-i18n="nav.market">Skill Store</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+    </div>
+    <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>

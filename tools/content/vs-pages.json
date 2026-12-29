@@ -1,0 +1,422 @@
+{
+  "site": "https://supervergil.github.io/vibepix-site",
+  "pages": {
+    "comfyui": {
+      "name": "ComfyUI",
+      "official": "https://github.com/comfyanonymous/ComfyUI",
+      "i18n": {
+        "zh": {
+          "title": "VibePix vs ComfyUI — 本地 AI 生图，要不要连节点？",
+          "desc": "VibePix 与 ComfyUI 都在本机跑开源模型、都免费，区别在于上手方式：一句话直接出图，还是自己连节点调参数。逐项对比硬件门槛、隐私、局部修改与进阶工作流。",
+          "lede": "两者都免费、都在你自己的机器上跑开源模型，隐私上没有本质差别。真正的分水岭是上手方式：ComfyUI 把每一步交给你连成节点图，VibePix 默认一句话就出图，引擎补齐构图、光影和比例。需要多步串联时，VibePix 内置节点画布，ComfyUI 的节点生态更深。",
+          "tableHeading": "逐项对比",
+          "tableSub": "以下都是可直接核验的事实，不含主观评分。",
+          "thDim": "对比维度",
+          "rows": [
+            ["上手方式", "一句话描述直接出图，引擎自动补全构图、光影与比例", "自己把采样、模型、ControlNet 等步骤连成节点图"],
+            ["运行位置", "本机（Windows / macOS）", "本机（Windows / macOS / Linux）"],
+            ["价格", "免费，无订阅、无生成次数限制", "免费开源（GPL-3.0），无使用费用"],
+            ["隐私", "提示词、参考图与成品只存本机", "同样只存本机，节点与模型都在本地"],
+            ["局部修改", "涂抹遮罩，改哪里动哪里", "需自行搭 inpaint 节点链"],
+            ["进阶工作流", "内置 Skill 节点画布，可串联多步（可选）", "节点图是主界面，自定义深度最高"],
+            ["硬件门槛", "独显 6GB 显存或 16GB 统一内存起步", "取决于所选模型与节点，无固定下限"],
+            ["模型生态", "内置主流开源模型目录，一键下载、断点续传", "社区模型与自定义节点生态最丰富"]
+          ],
+          "fitHeading": "各自适合谁",
+          "fitOursTitle": "选 VibePix，如果你",
+          "fitOurs": [
+            "想描述一句就出图，不想先学节点图",
+            "要的是「改哪里动哪里」的局部精修，而不是搭 inpaint 流程",
+            "希望模型目录一键下载、断点续传，装完就能离线用"
+          ],
+          "fitTheirsTitle": "选 ComfyUI，如果你",
+          "fitTheirs": [
+            "要把每个环节都握在手里：采样器、ControlNet、后处理链路",
+            "依赖社区自定义节点与现成工作流分享",
+            "需要在 Linux 服务器上跑，或把生成接进自己的脚本"
+          ],
+          "adviceHeading": "两者可以并存",
+          "advice": "它们不互斥：ComfyUI 适合把生成流程当工程来搭的人，VibePix 适合想直接拿到图的人。很多人实际是「用 VibePix 出草稿和精修，用 ComfyUI 搭需要复用的流程」。VibePix 的 Skill 节点画布覆盖的正是后一种需求的轻量版。",
+          "ctaHeading": "现在就把画室搬回本机。",
+          "ctaNote": "免费下载，装好就能用；模型目录在应用内一键下载。",
+          "crumbHome": "首页",
+          "more": "继续看：",
+          "homeLink": "返回主页",
+          "faqHeading": "关于这个对比的常见问题",
+          "faq": [
+            ["VibePix 是开源的吗？", "主仓库目前未公开。可以确定的是它免费、本地运行、模型来自开源生态；开源与否不影响你在本机使用与出图。"],
+            ["从 ComfyUI 迁过来要重学吗？", "默认流程不用：一句话出图、涂抹局部修改。已有的节点流程如果必须复用，VibePix 的 Skill 节点画布可以串联多步，但节点语义与 ComfyUI 不完全相同。"],
+            ["硬件要求比 ComfyUI 高吗？", "不存在固定高低：两者都吃你选的模型。VibePix 的门槛是独显 6GB 显存或 16GB 统一内存起步，模型面板会按你的硬件标出每档模型的实际显存需求。"]
+          ]
+        },
+        "en": {
+          "title": "VibePix vs ComfyUI — Local AI image generation, with or without node graphs",
+          "desc": "VibePix and ComfyUI both run open models on your own machine and both are free. The real difference is how you start: one sentence and an image appears, or you wire nodes and tune parameters. A point-by-point comparison of hardware, privacy, local edits and advanced workflows.",
+          "lede": "Both are free, both run open models locally, and on privacy there is no fundamental difference. The dividing line is how you start: ComfyUI hands you every step to connect into a node graph, VibePix starts from one plain sentence and the engine fills in composition, lighting and aspect ratio. When steps must chain, VibePix has a built-in node canvas, while ComfyUI's node ecosystem goes much deeper.",
+          "tableHeading": "Point by point",
+          "tableSub": "Everything below is a verifiable fact, not a subjective score.",
+          "thDim": "Dimension",
+          "rows": [
+            ["How you start", "One plain sentence; the engine fills in composition, lighting and aspect ratio", "You wire sampling, model, ControlNet and other steps into a node graph"],
+            ["Where it runs", "On your machine (Windows / macOS)", "On your machine (Windows / macOS / Linux)"],
+            ["Price", "Free, no subscription and no generation quota", "Free and open source (GPL-3.0), no usage fee"],
+            ["Privacy", "Prompts, references and finished images stay on your disk", "Same: nodes and models all live locally"],
+            ["Local edits", "Paint a mask and only that area changes", "You build the inpaint node chain yourself"],
+            ["Advanced workflows", "Built-in Skill node canvas for chaining steps (optional)", "The node graph is the main interface; deepest customisation"],
+            ["Hardware bar", "6GB VRAM discrete GPU or 16GB unified memory to start", "Depends on the models and nodes you pick; no fixed floor"],
+            ["Model ecosystem", "Built-in catalog of mainstream open models, one-click download, resumable", "The deepest community model and custom-node ecosystem"]
+          ],
+          "fitHeading": "Who each one fits",
+          "fitOursTitle": "Pick VibePix if you",
+          "fitOurs": [
+            "want to describe something and get an image, without learning node graphs first",
+            "want paint-here-change-here refinements rather than assembling an inpaint pipeline",
+            "want a model catalog with one-click downloads and resumable transfers, then work offline"
+          ],
+          "fitTheirsTitle": "Pick ComfyUI if you",
+          "fitTheirs": [
+            "want every stage in your hands: samplers, ControlNet, post-processing chains",
+            "rely on community custom nodes and shared workflows",
+            "need to run on a Linux server or pipe generation into your own scripts"
+          ],
+          "adviceHeading": "They can coexist",
+          "advice": "They are not mutually exclusive: ComfyUI suits people who treat generation as an engineering pipeline, VibePix suits people who want the image now. In practice many people draft and refine in VibePix and build reusable pipelines in ComfyUI. VibePix's Skill node canvas covers the lighter version of that second need.",
+          "ctaHeading": "Move the studio back onto your own machine.",
+          "ctaNote": "Free to download and ready to use; models download from inside the app.",
+          "crumbHome": "Home",
+          "more": "Keep reading:",
+          "homeLink": "Back to home",
+          "faqHeading": "Questions about this comparison",
+          "faq": [
+            ["Is VibePix open source?", "The main repository is not public yet. What is verifiable: it is free, runs locally, and its models come from the open ecosystem. Openness does not change how you use it on your own machine."],
+            ["Do I have to relearn everything coming from ComfyUI?", "The default flow needs no relearning: one sentence to generate, paint to refine. If an existing node pipeline must be reused, VibePix's Skill node canvas can chain steps, but the node semantics are not identical to ComfyUI's."],
+            ["Is the hardware bar higher than ComfyUI?", "There is no fixed answer: both depend on the models you run. VibePix's bar is 6GB VRAM or 16GB unified memory to start, and the model panel shows each tier's real VRAM needs for your hardware."]
+          ]
+        },
+        "ja": {
+          "title": "VibePix vs ComfyUI — ローカルAI画像生成、ノードを繋ぐか?",
+          "desc": "VibePix と ComfyUI はどちらも自分のマシンでオープンモデルを動かし、どちらも無料です。違いは始め方：一文で画像が完成するのか、それともノードを繋いでパラメータを調整するのか。ハードウェア・プライバシー・部分修正・応用ワークフローを項目別に比較。",
+          "lede": "どちらも無料で、どちらもローカルのオープンモデルを動かします。プライバシーに本質的な差はありません。分かれ目は始め方です。ComfyUI は各ステップを自分でノードグラフに繋ぎ、VibePix は一文から開始して構図・光線・比率をエンジンが補完します。複数ステップを繋ぐ必要があるときは、VibePix に内蔵ノードキャンバス、ComfyUI のノード生態系の方がはるかに深いです。",
+          "tableHeading": "項目別比較",
+          "tableSub": "以下はすべて検証可能な事実であり、主観的な評価ではありません。",
+          "thDim": "比較項目",
+          "rows": [
+            ["始め方", "一文入力するだけで、構図・光線・比率をエンジンが補完", "サンプラー・モデル・ControlNet などを自分でノードに繋ぐ"],
+            ["動作場所", "自分のマシン（Windows / macOS）", "自分のマシン（Windows / macOS / Linux）"],
+            ["料金", "無料、サブスクなし・生成回数制限なし", "無料・オープンソース（GPL-3.0）、使用料なし"],
+            ["プライバシー", "プロンプト・参照画像・完成画像は端末内のみ", "同じく端末内：ノードもモデルもすべてローカル"],
+            ["部分修正", "マスクを塗ればその部分だけが変わる", "inpaint のノードチェーンを自分で組む"],
+            ["応用ワークフロー", "内蔵の Skill ノードキャンバスで多ステップを連結（任意）", "ノードグラフが主界面で、カスタマイズ自由度は最も高い"],
+            ["ハードウェア", "GPU VRAM 6GB またはユニファイドメモリ 16GB から", "選ぶモデルとノード次第で、固定の下限なし"],
+            ["モデル生態系", "主要オープンモデルを内蔵カタログ化、ワンクリック・中断再開", "コミュニティのモデルとカスタムノードの生態系が最も豊富"]
+          ],
+          "fitHeading": "それぞれの適した人",
+          "fitOursTitle": "VibePix が向くのは",
+          "fitOurs": [
+            "ノードグラフを学ぶ前に、説明すれば画像が欲しい人",
+            "inpaint 工程を組むのではなく、塗った場所だけ直したい人",
+            "モデルカタログをワンクリック・中断再開で入れ、オフラインで使いたい人"
+          ],
+          "fitTheirsTitle": "ComfyUI が向くのは",
+          "fitTheirs": [
+            "サンプラー・ControlNet・後処理まで全て自分の手で組みたい人",
+            "コミュニティのカスタムノードや共有ワークフローに依存したい人",
+            "Linux サーバーで動かす、生成を自分のスクリプトに組み込みたい人"
+          ],
+          "adviceHeading": "併用できます",
+          "advice": "排他ではありません。ComfyUI は生成をエンジニアリングとして組みたい人に、VibePix は今すぐ画像が欲しい人に合います。実際には「VibePix でラフと部分修正、ComfyUI で再利用する工程を組む」という使い分けが多いです。VibePix の Skill ノードキャンバスは後者の軽い版をカバーします。",
+          "ctaHeading": "スタジオを自分のマシンへ。",
+          "ctaNote": "無料でダウンロードし、すぐ使えます。モデルはアプリ内からダウンロード。",
+          "crumbHome": "ホーム",
+          "more": "関連ページ：",
+          "homeLink": "ホームへ戻る",
+          "faqHeading": "この比較に関するよくある質問",
+          "faq": [
+            ["VibePix はオープンソースですか?", "メインリポジトリはまだ非公開です。検証できるのは、無料・ローカル動作・モデルはオープンエコシステム由来の三点です。公開与否は自分のマシンでの使い方に影響しません。"],
+            ["ComfyUI から乗り換えると学び直し?", "標準ワークフローは学び直し不要：一文で生成、塗って部分修正。既存のノード工程を再利用する必要があるなら、Skill ノードキャンバスで多ステップを連結できます。ただしノードの意味は ComfyUI と完全に同じではありません。"],
+            ["ハードウェア要件は ComfyUI より高い?", "一概には言えません：どちらも選ぶモデルに依存します。VibePix の基準は GPU VRAM 6GB またはユニファイドメモリ 16GB からで、モデルパネルにハードウェア別の実際の要件が出ます。"]
+          ]
+        }
+      }
+    },
+    "midjourney": {
+      "name": "Midjourney",
+      "official": "https://www.midjourney.com",
+      "i18n": {
+        "zh": {
+          "title": "VibePix vs Midjourney — 本机出图与云端订阅的取舍",
+          "desc": "Midjourney 是云端订阅服务（Basic 每月 10 美元起），VibePix 在本机跑开源模型、免费无上限。对比隐私、断网可用性、局部修改、硬件门槛与成本结构。",
+          "lede": "Midjourney 的强项是出片审美和零硬件门槛——算力在云端，打开网页或 Discord 就能画。代价是订阅制、提示词与成品要上云、断网不能用。VibePix 把同一件事搬回本机：免费、无次数限制、素材不出机器，但需要你自己出硬件。",
+          "tableHeading": "逐项对比",
+          "tableSub": "价格来自 Midjourney 官方定价页，可能随时间调整。",
+          "thDim": "对比维度",
+          "rows": [
+            ["运行位置", "本机（Windows / macOS），模型下载后离线可用", "云端：网页或 Discord，算力在服务方"],
+            ["价格", "免费，无订阅、无生成次数限制", "订阅制：Basic 每月 10 美元、Standard 30、Pro 60、Mega 120（年付约 8 折）"],
+            ["隐私", "提示词、参考图与成品只存本机", "内容上云；公开频道里默认他人可见，Stealth 需 Pro/Mega 档"],
+            ["断网可用", "模型下载完成后完全离线出图", "需要联网"],
+            ["局部修改", "涂抹遮罩，改哪里动哪里", "云端编辑功能，依赖服务方提供的能力"],
+            ["进阶工作流", "内置 Skill 节点画布，可串联多步（可选）", "以提示词与参考图为中心，流程自定义有限"],
+            ["硬件门槛", "独显 6GB 显存或 16GB 统一内存起步", "无需本地硬件，任何能开浏览器的设备都行"],
+            ["模型与风格", "本机开源模型，可换可扩，风格由模型决定", "服务方模型，出片审美强且稳定，但不可自行更换"]
+          ],
+          "fitHeading": "各自适合谁",
+          "fitOursTitle": "选 VibePix，如果你",
+          "fitOurs": [
+            "不想按月付费，或生成量大到订阅不划算",
+            "素材不能上云：客户稿、内部资料、未发布企划",
+            "要在地铁、飞机、内网等无网环境继续出图",
+            "想换模型、扩模型，而不是被服务方的模型锁定"
+          ],
+          "fitTheirsTitle": "选 Midjourney，如果你",
+          "fitTheirs": [
+            "本机硬件太弱，不想为出图买显卡",
+            "最看重出片审美与风格一致性，愿意为此付费",
+            "已经在 Discord 协作流程里，团队都用它"
+          ],
+          "adviceHeading": "成本的分界线",
+          "advice": "订阅制与本机运行的差别不在功能，而在成本结构：Midjourney 把硬件成本摊进月费，VibePix 让你一次性出硬件、之后边际成本为零。生成量越大、跑得越久，本机方案越划算；偶尔画几张、又没有像样的显卡，云端订阅更省事。两者也常配合用：Midjourney 找感觉，VibePix 出量产图与精修。",
+          "ctaHeading": "现在就把画室搬回本机。",
+          "ctaNote": "免费下载，无需账号即可下载；模型在应用内一键获取。",
+          "crumbHome": "首页",
+          "more": "继续看：",
+          "homeLink": "返回主页",
+          "faqHeading": "关于这个对比的常见问题",
+          "faq": [
+            ["VibePix 的出图质量能比 Midjourney 好吗?", "取决于模型与你的硬件，不取决于谁更好听。VibePix 用的是开源生态里的模型，风格覆盖广；Midjourney 的优势在服务方调过的审美。想要哪种，取决于你要可控还是省事。"],
+            ["没有独立显卡能用吗?", "Apple 芯片 16GB 统一内存起步可以跑；显存更低的机器会在模型面板里看到每档模型的实际需求，选低一档即可。"],
+            ["素材真的完全不上传吗?", "在 VibePix 里是的：提示词、参考图与成品只写本地磁盘。联网只用于检查应用更新和拉取模型目录，出图过程不经过服务方。"]
+          ]
+        },
+        "en": {
+          "title": "VibePix vs Midjourney — Running locally versus a cloud subscription",
+          "desc": "Midjourney is a cloud subscription from $10/month; VibePix runs open models on your own machine, free with no quota. A comparison of privacy, offline use, local edits, hardware requirements and cost structure.",
+          "lede": "Midjourney's strength is output aesthetics with zero hardware barrier — the compute is in the cloud, so you draw from a browser or Discord. The trade-offs are a subscription, prompts and results going upstream, and no offline use. VibePix moves the same job onto your machine: free, no quota, nothing leaves your disk — but you bring the hardware.",
+          "tableHeading": "Point by point",
+          "tableSub": "Prices come from Midjourney's official pricing page and may change over time.",
+          "thDim": "Dimension",
+          "rows": [
+            ["Where it runs", "On your machine (Windows / macOS), offline once models are downloaded", "In the cloud: web or Discord, compute on the provider's side"],
+            ["Price", "Free, no subscription and no generation quota", "Subscription: Basic $10/mo, Standard $30, Pro $60, Mega $120 (about 20% off billed yearly)"],
+            ["Privacy", "Prompts, references and finished images stay on your disk", "Content goes upstream; public channels are visible by default, Stealth needs Pro or Mega"],
+            ["Offline use", "Fully offline generation once models are downloaded", "Requires a network connection"],
+            ["Local edits", "Paint a mask and only that area changes", "Cloud editing features, whatever the provider offers"],
+            ["Advanced workflows", "Built-in Skill node canvas for chaining steps (optional)", "Prompt- and reference-centric; limited pipeline customisation"],
+            ["Hardware bar", "6GB VRAM discrete GPU or 16GB unified memory to start", "No local hardware needed; any device with a browser works"],
+            ["Models and style", "Open models on your machine, swappable and expandable", "Provider models with strong, consistent aesthetics — but not yours to swap"]
+          ],
+          "fitHeading": "Who each one fits",
+          "fitOursTitle": "Pick VibePix if you",
+          "fitOurs": [
+            "would rather not pay monthly, or generate enough that a subscription stops paying off",
+            "cannot let material go upstream: client work, internal docs, unreleased plans",
+            "need to keep generating on a subway, a plane, or an intranet",
+            "want to swap and add models instead of being locked to one provider"
+          ],
+          "fitTheirsTitle": "Pick Midjourney if you",
+          "fitTheirs": [
+            "your machine is too weak and you would rather not buy a GPU",
+            "output aesthetics and style consistency matter most, and you will pay for them",
+            "your team already works inside Discord"
+          ],
+          "adviceHeading": "Where the cost line sits",
+          "advice": "The difference is not features but cost structure: Midjourney folds hardware into a monthly fee, VibePix makes you pay for hardware once and then drives marginal cost to zero. The more you generate and the longer you run, the better the local option pays; if you draw a few images occasionally and own no decent GPU, a cloud subscription is easier. Many people use both: Midjourney to explore looks, VibePix for volume and refinement.",
+          "ctaHeading": "Move the studio back onto your own machine.",
+          "ctaNote": "Free to download, no account required; models come from inside the app.",
+          "crumbHome": "Home",
+          "more": "Keep reading:",
+          "homeLink": "Back to home",
+          "faqHeading": "Questions about this comparison",
+          "faq": [
+            ["Is VibePix's output quality as good as Midjourney?", "It depends on the model and your hardware, not on branding. VibePix uses models from the open ecosystem with broad style coverage; Midjourney's edge is the provider-tuned aesthetic. Which one you want depends on whether you value control or convenience."],
+            ["Can I run it without a discrete GPU?", "Apple silicon with 16GB of unified memory works to start. On weaker machines the model panel shows each tier's real requirements, so you can pick a lighter tier."],
+            ["Does nothing really get uploaded?", "Inside VibePix, correct: prompts, references and finished images are written only to your local disk. The network is used for app updates and the model catalog; generation never passes through a provider."]
+          ]
+        },
+        "ja": {
+          "title": "VibePix vs Midjourney — ローカル実行とクラウド契約の違い",
+          "desc": "Midjourney は月額10ドルからのクラウド契約サービス、VibePix は自分のマシンでオープンモデルを動かし無料・回数制限なし。プライバシー・オフライン利用・部分修正・ハードウェア・コスト構造を比較。",
+          "lede": "Midjourney の強みは、ハードルゼロで良い画が得られることです。計算はクラウド側にあり、ブラウザや Discord から描けます。代償はサブスク、プロンプトと結果がクラウドへ上げること、オフラインで使えないこと。VibePix は同じ仕事を自分のマシンに戻します：無料・回数制限なし・素材は端末から出ない。代わりにハードウェアは自分で用意します。",
+          "tableHeading": "項目別比較",
+          "tableSub": "価格は Midjourney 公式の料金ページに基づき、変動する可能性があります。",
+          "thDim": "比較項目",
+          "rows": [
+            ["動作場所", "自分のマシン（Windows / macOS）、モデル取得後はオフライン", "クラウド：Web または Discord、計算は提供側"],
+            ["料金", "無料、サブスクなし・生成回数制限なし", "契約制：Basic 月10ドル、Standard 30ドル、Pro 60ドル、Mega 120ドル（年払いで約2割減）"],
+            ["プライバシー", "プロンプト・参照画像・完成画像は端末内のみ", "内容はクラウドへ。公開チャンネルは既定で他人に見え、Stealth は Pro/Mega"],
+            ["オフライン", "モデル取得後は完全オフラインで生成", "ネットワークが必要"],
+            ["部分修正", "マスクを塗ればその部分だけが変わる", "クラウド側の編集機能に依存"],
+            ["応用ワークフロー", "内蔵 Skill ノードキャンバスで多ステップ連結（任意）", "プロンプトと参照画像中心で、工程の自由度は限定的"],
+            ["ハードウェア", "GPU VRAM 6GB またはユニファイドメモリ 16GB から", "ローカル硬件が不要。ブラウザがあれば何でも動く"],
+            ["モデルと画風", "端末内のオープンモデル。入れ替え・拡張可能", "提供側のモデル。画風は強く安定するが、自分で替えられない"]
+          ],
+          "fitHeading": "それぞれの適した人",
+          "fitOursTitle": "VibePix が向くのは",
+          "fitOurs": [
+            "月払いにしたくない、または生成量が膨らんで契約が割に合わなくなる人",
+            "素材を上に上げたくない：クライアント案件・社内資料・未発表企画",
+            "地下鉄・飛行機・社内ネットワークでも描き続けたい人",
+            "提供側のモデルに縛られず、モデルを替え・増やしたい人"
+          ],
+          "fitTheirsTitle": "Midjourney が向くのは",
+          "fitTheirs": [
+            "マシンが弱く、GPU を買ったくない人",
+            "画風の一貫性を最優先し、代金を払う覚悟がある人",
+            "チームが既に Discord で協働している人"
+          ],
+          "adviceHeading": "コストの分岐点",
+          "advice": "違いは機能ではなくコスト構造です。Midjourney はハードウェア費を月額に織り込み、VibePix はハードウェアを一度払い、その後は限界コストがゼロになります。生成量が多いほど、長期で使うほどローカルが得です。時々少し描くだけで良い GPU がないなら、クラウド契約が楽です。併用も一般的です：Midjourney で方向性を試し、VibePix で量産と部分修正を。",
+          "ctaHeading": "スタジオを自分のマシンへ。",
+          "ctaNote": "無料でダウンロード、アカウント不要。モデルはアプリ内から取得。",
+          "crumbHome": "ホーム",
+          "more": "関連ページ：",
+          "homeLink": "ホームへ戻る",
+          "faqHeading": "この比較に関するよくある質問",
+          "faq": [
+            ["VibePix の画質は Midjourney に負けますか?", "モデルとハードウェア次第で、ブランド次第ではありません。VibePix はオープンエコシステムのモデルを使い、風格の幅広です。Midjourney の優位は提供側が詰めた画風です。コントロールか手軽さか、どちらを取るかで決まります。"],
+            ["デスクトップGPUがなくても使えますか?", "Apple silicon のユニファイドメモリ 16GB から使えます。より弱いマシンではモデルパネルに実際の要件が出るので、一段下のモデルを選べば動きます。"],
+            ["素材は本当に上がりません吗?", "VibePix 内ではそうです：プロンプト・参照画像・完成画像はローカルディスクにのみ書き込まれます。ネットワークはアプリ更新とモデルカタログ取得のみに使い、生成は提供側を通しません。"]
+          ]
+        }
+      }
+    },
+    "draw-things": {
+      "name": "Draw Things",
+      "official": "https://drawthings.ai",
+      "i18n": {
+        "zh": {
+          "title": "VibePix vs Draw Things — Windows 与 Apple 生态的本地生图选择",
+          "desc": "两者都免费、都在本机跑扩散模型。Draw Things 面向 Mac / iPhone / iPad，VibePix 面向 Windows 与 macOS。对比平台、界面形态、局部修改、模型生态与成本。",
+          "lede": "Draw Things 是 Apple 全家桶上的免费本地生图应用，界面固定、上手快，支持 Infinite Canvas 与设备端 LoRA 训练。VibePix 覆盖 Windows 与 macOS，默认一句话出图，需要多步串联时有内置节点画布。选谁主要看你手上是什么设备，以及你要固定界面还是可编排流程。",
+          "tableHeading": "逐项对比",
+          "tableSub": "Draw Things 的价格与平台信息来自其官网与 App Store 页面，可能随版本调整。",
+          "thDim": "对比维度",
+          "rows": [
+            ["支持平台", "Windows 10/11 与 macOS 12+", "macOS、iPhone、iPad 与 Apple Vision"],
+            ["运行位置", "本机，模型下载后离线可用", "本机为主；另有可选云模式（需账号）"],
+            ["价格", "免费，无订阅、无生成次数限制", "本地生成免费且无上限；云算力为可选付费（Draw Things+ 每月 8.99 美元等）"],
+            ["界面形态", "一句话输入框 + 可选的 Skill 节点画布", "固定原生界面，功能集合固定"],
+            ["局部修改", "涂抹遮罩，改哪里动哪里", "In-painting Mask 与 Infinite Canvas 扩图"],
+            ["进阶工作流", "内置节点画布串联多步；提示词改写、图转矢量等插件", "设备端 LoRA 训练；可从 Hugging Face / Civitai 导入模型"],
+            ["硬件门槛", "独显 6GB 显存或 16GB 统一内存起步", "官方 FAQ：图像生成约 8GB 内存起，视频类 16GB 以上"],
+            ["模型生态", "内置主流开源模型目录，一键下载、断点续传", "支持多家族扩散模型，可从社区导入检查点与 LoRA"]
+          ],
+          "fitHeading": "各自适合谁",
+          "fitOursTitle": "选 VibePix，如果你",
+          "fitOurs": [
+            "主力设备是 Windows，或要在 Windows 与 Mac 之间保持同一套流程",
+            "想用一句话出图起步，需要时再上节点画布",
+            "要提示词改写、图转矢量这类开箱即用的插件"
+          ],
+          "fitTheirsTitle": "选 Draw Things，如果你",
+          "fitTheirs": [
+            "主要在 iPhone / iPad 上创作，想要原生移动体验",
+            "喜欢在固定界面里快速出图，不想编排流程",
+            "需要在设备端训练 LoRA，或大量导入社区模型"
+          ],
+          "adviceHeading": "按设备选，不必二选一",
+          "advice": "Draw Things 的深度绑定 Apple 生态，VibePix 覆盖 Windows 与 macOS。很多人实际是「Mac 上用 Draw Things 出随手图，Windows 工作站上用 VibePix 跑量产与精修」。两者都免费、都本地运行，并存没有成本冲突。",
+          "ctaHeading": "现在就把画室搬回本机。",
+          "ctaNote": "免费下载，无需账号；模型在应用内一键获取，中断可续。",
+          "crumbHome": "首页",
+          "more": "继续看：",
+          "homeLink": "返回主页",
+          "faqHeading": "关于这个对比的常见问题",
+          "faq": [
+            ["VibePix 有 iPhone / iPad 版吗?", "目前没有。VibePix 是 Windows 与 macOS 的桌面应用；移动端创作目前仍是 Draw Things 的强项。"],
+            ["Draw Things 真的完全免费吗?", "本地生成免费且无使用上限；付费项是可选的云算力（订阅与加速包）。只在本地出图的话不需要付费。"],
+            ["两边的局部修改哪个更强?", "形态不同：VibePix 是涂抹遮罩改哪里动哪里，Draw Things 是 In-painting Mask 加 Infinite Canvas 扩图。都是本地完成，差别在交互习惯而不是能力边界。"]
+          ]
+        },
+        "en": {
+          "title": "VibePix vs Draw Things — Local image generation on Windows versus the Apple ecosystem",
+          "desc": "Both are free and run diffusion models on your own machine. Draw Things targets Mac / iPhone / iPad; VibePix targets Windows and macOS. A comparison of platforms, interface, local edits, model ecosystem and cost.",
+          "lede": "Draw Things is a free local image app across the Apple ecosystem, with a fixed interface that gets you producing quickly, plus Infinite Canvas and on-device LoRA training. VibePix covers Windows and macOS, starts from one plain sentence, and offers a built-in node canvas when steps must chain. The choice mostly comes down to which device you own and whether you want a fixed interface or an orchestrated pipeline.",
+          "tableHeading": "Point by point",
+          "tableSub": "Draw Things pricing and platform details come from its website and App Store listing, and may change between versions.",
+          "thDim": "Dimension",
+          "rows": [
+            ["Platforms", "Windows 10/11 and macOS 12+", "macOS, iPhone, iPad and Apple Vision"],
+            ["Where it runs", "On your machine, offline once models are downloaded", "Mostly on-device; an optional cloud mode needs an account"],
+            ["Price", "Free, no subscription and no generation quota", "Local generation is free with no cap; cloud compute is optional paid (Draw Things+ at $8.99/mo and similar)"],
+            ["Interface", "One input box plus an optional Skill node canvas", "Fixed native interface with a fixed feature set"],
+            ["Local edits", "Paint a mask and only that area changes", "In-painting Mask plus Infinite Canvas outpainting"],
+            ["Advanced workflows", "Built-in node canvas to chain steps; prompt rewrite and image-to-vector plugins", "On-device LoRA training; import checkpoints and LoRAs from Hugging Face / Civitai"],
+            ["Hardware bar", "6GB VRAM discrete GPU or 16GB unified memory to start", "Official FAQ: about 8GB RAM for images, 16GB+ for video"],
+            ["Model ecosystem", "Built-in catalog of mainstream open models, one-click download, resumable", "Multiple diffusion families, with community checkpoints and LoRAs importable"]
+          ],
+          "fitHeading": "Who each one fits",
+          "fitOursTitle": "Pick VibePix if you",
+          "fitOurs": [
+            "your main machine is Windows, or you want one pipeline across Windows and Mac",
+            "you want to start from one sentence and only reach for nodes when needed",
+            "you want ready-made plugins such as prompt rewrite and image-to-vector"
+          ],
+          "fitTheirsTitle": "Pick Draw Things if you",
+          "fitTheirs": [
+            "you create mostly on iPhone or iPad and want a native mobile experience",
+            "you prefer producing quickly inside a fixed interface rather than orchestrating pipelines",
+            "you train LoRAs on-device or import lots of community models"
+          ],
+          "adviceHeading": "Pick by device; you do not have to choose one",
+          "advice": "Draw Things is deep in the Apple ecosystem, VibePix covers Windows and macOS. In practice many people keep Draw Things for quick images on a Mac and run volume work and refinement in VibePix on a Windows workstation. Both are free and both run locally, so coexisting costs nothing extra.",
+          "ctaHeading": "Move the studio back onto your own machine.",
+          "ctaNote": "Free to download, no account required; models come from inside the app and resume after interruption.",
+          "crumbHome": "Home",
+          "more": "Keep reading:",
+          "homeLink": "Back to home",
+          "faqHeading": "Questions about this comparison",
+          "faq": [
+            ["Does VibePix have an iPhone or iPad version?", "Not yet. VibePix is a desktop app for Windows and macOS; mobile creation is still Draw Things' strong suit."],
+            ["Is Draw Things really free?", "Local generation is free with no usage cap; the paid parts are optional cloud compute (subscriptions and boost packs). If you only generate locally, you pay nothing."],
+            ["Which local editing is stronger?", "Different shapes: VibePix is paint-a-mask-and-only-that-changes, Draw Things is In-painting Mask plus Infinite Canvas outpainting. Both run locally; the difference is interaction style, not capability."]
+          ]
+        },
+        "ja": {
+          "title": "VibePix vs Draw Things — Windows と Apple 生態系でのローカル画像生成",
+          "desc": "どちらも無料で、自分のマシンで拡散モデルを動かします。Draw Things は Mac / iPhone / iPad 向け、VibePix は Windows と macOS 向け。プラットフォーム・界面・部分修正・モデル生態系・コストを比較。",
+          "lede": "Draw Things は Apple 生態系全体の無料ローカル画像アプリで、界面は固定され、すぐ慣れ、Infinite Canvas と端末内 LoRA 訓練にも対応します。VibePix は Windows と macOS をカバーし、一文から開始、必要なとき内蔵ノードキャンバスを使えます。選び分けは主に所有する設備と、固定界面が欲しいのか工程を組みたいかです。",
+          "tableHeading": "項目別比較",
+          "tableSub": "Draw Things の価格と対応設備は公式サイトと App Store 記載に基づき、バージョンで変わります。",
+          "thDim": "比較項目",
+          "rows": [
+            ["対応設備", "Windows 10/11 と macOS 12+", "macOS、iPhone、iPad、Apple Vision"],
+            ["動作場所", "自分のマシン。モデル取得後はオフライン", "ほぼ端末内；任意のクラウドモードはアカウント必要"],
+            ["料金", "無料、サブスクなし・生成回数制限なし", "ローカル生成は無料・上限なし；クラウド算力は任意の課金（Draw Things+ 月8.99ドル等）"],
+            ["界面", "一文入力欄 + 任意の Skill ノードキャンバス", "固定された原生界面で、機能セットも固定"],
+            ["部分修正", "マスクを塗ればその部分だけが変わる", "In-painting Mask と Infinite Canvas の扩図"],
+            ["応用ワークフロー", "内蔵ノードキャンバスで多ステップ連結；改写やベクター化プラグイン", "端末内 LoRA 訓練；Hugging Face / Civitai から取り込み"],
+            ["ハードウェア", "GPU VRAM 6GB またはユニファイドメモリ 16GB から", "公式 FAQ：画像はメモリ8GB頃、動画は16GB以上"],
+            ["モデル生態系", "主要オープンモデルを内蔵、ワンクリック・中断再開", "複数の拡散モデル家族に対応、コミュニティのLoRAも取り込める"]
+          ],
+          "fitHeading": "それぞれの適した人",
+          "fitOursTitle": "VibePix が向くのは",
+          "fitOurs": [
+            "主力が Windows、または Windows と Mac で同じ工程を使いたい人",
+            "一文から始めて、必要なときだけノードを使いたい人",
+            "改写やベクター化など、すぐ使えますプラグインが欲しい人"
+          ],
+          "fitTheirsTitle": "Draw Things が向くのは",
+          "fitTheirs": [
+            "主に iPhone / iPad で作り、原生のモバイル体験が欲しい人",
+            "固定界面で手早く描き、工程を組みたくない人",
+            "端末内で LoRA を訓練したり、コミュニティモデルを大量に取り込みたい人"
+          ],
+          "adviceHeading": "設備で選ぶ。どちらか一方である必要はありません",
+          "advice": "Draw Things は Apple 生態系に深く、VibePix は Windows と macOS をカバーします。実際には「Mac で Draw Things に手軽な画像を出させ、Windows マシンで VibePix に量産と部分修正をさせる」という使い分けが多いです。どちらも無料でローカル動作なので、併用しても追加コストはありません。",
+          "ctaHeading": "スタジオを自分のマシンへ。",
+          "ctaNote": "無料でダウンロード、アカウント不要。モデルはアプリ内から取得、中断も再開可能。",
+          "crumbHome": "ホーム",
+          "more": "関連ページ：",
+          "homeLink": "ホームへ戻る",
+          "faqHeading": "この比較に関するよくある質問",
+          "faq": [
+            ["VibePix に iPhone / iPad 版はありますか?", "現在はありません。VibePix は Windows と macOS のデスクトップアプリです。モバイル制作は引き続き Draw Things の強みです。"],
+            ["Draw Things は本当に無料ですか?", "ローカル生成は無料で使用上限もありません。課金するのは任意のクラウド算力（契約と加速パック）です。ローカルで描くだけなら無料です。"],
+            ["部分修正はどちらが強ですか?", "形が違います：VibePix は塗った場所だけ直す、Draw Things は In-painting Mask と Infinite Canvas の扩図。どちらもローカルで完結し、違いは操作習慣であって能力の限界ではありません。"]
+          ]
+        }
+      }
+    }
+  }
+}

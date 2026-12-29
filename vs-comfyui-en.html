@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VibePix vs ComfyUI — Local AI image generation, with or without node graphs</title>
+<meta name="description" content="VibePix and ComfyUI both run open models on your own machine and both are free. The real difference is how you start: one sentence and an image appears, or you wire nodes and tune parameters. A point-by-point comparison of hardware, privacy, local edits and advanced workflows.">
+<meta name="robots" content="index,follow">
+<meta name="google-site-verification" content="wSzDYCdOSFF8aV_gzUVaZ5NLugTuyZM8E5A3YcoXRs4" />
+<meta name="theme-color" content="#0A0714">
+<link rel="canonical" href="https://supervergil.github.io/vibepix-site/vs-comfyui-en.html">
+<link rel="alternate" hreflang="zh-CN" href="https://supervergil.github.io/vibepix-site/vs-comfyui.html">
+<link rel="alternate" hreflang="en" href="https://supervergil.github.io/vibepix-site/vs-comfyui-en.html">
+<link rel="alternate" hreflang="ja" href="https://supervergil.github.io/vibepix-site/vs-comfyui-ja.html">
+<link rel="alternate" hreflang="x-default" href="https://supervergil.github.io/vibepix-site/vs-comfyui.html">
+<meta property="og:title" content="VibePix vs ComfyUI — Local AI image generation, with or without node graphs">
+<meta property="og:description" content="VibePix and ComfyUI both run open models on your own machine and both are free. The real difference is how you start: one sentence and an image appears, or you wire nodes and tune parameters. A point-by-point comparison of hardware, privacy, local edits and advanced workflows.">
+<meta property="og:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<meta property="og:image:alt" content="VibePix app icon: a V formed by glass pixel blocks">
+<meta property="og:url" content="https://supervergil.github.io/vibepix-site/vs-comfyui-en.html">
+<meta property="og:site_name" content="VibePix">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VibePix vs ComfyUI — Local AI image generation, with or without node graphs">
+<meta name="twitter:description" content="VibePix and ComfyUI both run open models on your own machine and both are free. The real difference is how you start: one sentence and an image appears, or you wire nodes and tune parameters. A point-by-point comparison of hardware, privacy, local edits and advanced workflows.">
+<meta name="twitter:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "name": "VibePix vs ComfyUI — Local AI image generation, with or without node graphs",
+      "description": "VibePix and ComfyUI both run open models on your own machine and both are free. The real difference is how you start: one sentence and an image appears, or you wire nodes and tune parameters. A point-by-point comparison of hardware, privacy, local edits and advanced workflows.",
+      "url": "https://supervergil.github.io/vibepix-site/vs-comfyui-en.html",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "VibePix",
+        "url": "https://supervergil.github.io/vibepix-site/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://supervergil.github.io/vibepix-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "VibePix vs ComfyUI",
+          "item": "https://supervergil.github.io/vibepix-site/vs-comfyui-en.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is VibePix open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The main repository is not public yet. What is verifiable: it is free, runs locally, and its models come from the open ecosystem. Openness does not change how you use it on your own machine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to relearn everything coming from ComfyUI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The default flow needs no relearning: one sentence to generate, paint to refine. If an existing node pipeline must be reused, VibePix's Skill node canvas can chain steps, but the node semantics are not identical to ComfyUI's."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the hardware bar higher than ComfyUI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no fixed answer: both depend on the models you run. VibePix's bar is 6GB VRAM or 16GB unified memory to start, and the model panel shows each tier's real VRAM needs for your hardware."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix app icon" data-i18n-alt="brand.alt"><span class="brand-t">VibePix</span></a>
+    <div class="nav-links">
+      <a href="#models" data-i18n="nav.models">Models</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#market" data-i18n="nav.market">Skill Store</a>
+      <div class="lang-sw" aria-label="Language">
+        <a href="./" hreflang="zh-CN" lang="zh-CN" title="中文">中</a>
+        <a href="en.html" hreflang="en" lang="en" title="English" aria-current="page">EN</a>
+        <a href="ja.html" hreflang="ja" lang="ja" title="日本語">日</a>
+      </div>
+      <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">Download</a>
+      <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="Star this project on GitHub" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb"><a href="./">Home</a><span>/</span><span>vs ComfyUI</span></nav>
+  </div>
+  <header class="vs-hero"><div class="wrap">
+    <h1>VibePix vs ComfyUI</h1>
+    <p class="vs-lede">Both are free, both run open models locally, and on privacy there is no fundamental difference. The dividing line is how you start: ComfyUI hands you every step to connect into a node graph, VibePix starts from one plain sentence and the engine fills in composition, lighting and aspect ratio. When steps must chain, VibePix has a built-in node canvas, while ComfyUI's node ecosystem goes much deeper.</p>
+  </div></header>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Point by point</h2>
+    <p class="sec-sub">Everything below is a verifiable fact, not a subjective score.</p>
+    <div class="vs-table-wrap"><table class="vs-table">
+      <thead><tr><th>Dimension</th><th>VibePix</th><th>ComfyUI</th></tr></thead>
+      <tbody>
+        <tr><td class="dim-col">How you start</td><td class="ours">One plain sentence; the engine fills in composition, lighting and aspect ratio</td><td>You wire sampling, model, ControlNet and other steps into a node graph</td></tr>
+        <tr><td class="dim-col">Where it runs</td><td class="ours">On your machine (Windows / macOS)</td><td>On your machine (Windows / macOS / Linux)</td></tr>
+        <tr><td class="dim-col">Price</td><td class="ours">Free, no subscription and no generation quota</td><td>Free and open source (GPL-3.0), no usage fee</td></tr>
+        <tr><td class="dim-col">Privacy</td><td class="ours">Prompts, references and finished images stay on your disk</td><td>Same: nodes and models all live locally</td></tr>
+        <tr><td class="dim-col">Local edits</td><td class="ours">Paint a mask and only that area changes</td><td>You build the inpaint node chain yourself</td></tr>
+        <tr><td class="dim-col">Advanced workflows</td><td class="ours">Built-in Skill node canvas for chaining steps (optional)</td><td>The node graph is the main interface; deepest customisation</td></tr>
+        <tr><td class="dim-col">Hardware bar</td><td class="ours">6GB VRAM discrete GPU or 16GB unified memory to start</td><td>Depends on the models and nodes you pick; no fixed floor</td></tr>
+        <tr><td class="dim-col">Model ecosystem</td><td class="ours">Built-in catalog of mainstream open models, one-click download, resumable</td><td>The deepest community model and custom-node ecosystem</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Who each one fits</h2>
+    <div class="vs-cards">
+      <div class="vs-card"><h3>Pick VibePix if you</h3>
+        <ul>
+          <li>want to describe something and get an image, without learning node graphs first</li>
+          <li>want paint-here-change-here refinements rather than assembling an inpaint pipeline</li>
+          <li>want a model catalog with one-click downloads and resumable transfers, then work offline</li>
+        </ul>
+      </div>
+      <div class="vs-card"><h3>Pick ComfyUI if you</h3>
+        <ul>
+          <li>want every stage in your hands: samplers, ControlNet, post-processing chains</li>
+          <li>rely on community custom nodes and shared workflows</li>
+          <li>need to run on a Linux server or pipe generation into your own scripts</li>
+        </ul>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>They can coexist</h2>
+    <p class="vs-lede">They are not mutually exclusive: ComfyUI suits people who treat generation as an engineering pipeline, VibePix suits people who want the image now. In practice many people draft and refine in VibePix and build reusable pipelines in ComfyUI. VibePix's Skill node canvas covers the lighter version of that second need.</p>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <h2>Questions about this comparison</h2>
+    <div class="faq-list">
+      <details class="faq-item"><summary>Is VibePix open source?</summary><p class="faq-a">The main repository is not public yet. What is verifiable: it is free, runs locally, and its models come from the open ecosystem. Openness does not change how you use it on your own machine.</p></details>
+      <details class="faq-item"><summary>Do I have to relearn everything coming from ComfyUI?</summary><p class="faq-a">The default flow needs no relearning: one sentence to generate, paint to refine. If an existing node pipeline must be reused, VibePix's Skill node canvas can chain steps, but the node semantics are not identical to ComfyUI's.</p></details>
+      <details class="faq-item"><summary>Is the hardware bar higher than ComfyUI?</summary><p class="faq-a">There is no fixed answer: both depend on the models you run. VibePix's bar is 6GB VRAM or 16GB unified memory to start, and the model panel shows each tier's real VRAM needs for your hardware.</p></details>
+    </div>
+  </div></section>
+
+  <section class="dl" id="download"><div class="wrap">
+    <h2>Move the studio back onto your own machine.</h2>
+    <div class="cta-row">
+      <a class="btn btn-primary rel-dl" data-asset="win" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-portable.zip" data-track="dl-win-vs"><span>Download Windows portable</span></a>
+      <a class="btn btn-ghost rel-dl" data-asset="mac" href="https://github.com/supervergil/vibepix-site/releases/latest/download/VibePix-aarch64.dmg" title="Apple Silicon" data-track="dl-mac-vs"><span>Download for macOS</span></a>
+    </div>
+    <div class="req">Free to download and ready to use; models download from inside the app.</div>
+  </div></section>
+
+  <section class="vs-sec"><div class="wrap">
+    <div class="vs-links">
+      <span>Keep reading:</span>
+      <a href="vs-midjourney-en.html">vs Midjourney</a>
+      <a href="vs-draw-things-en.html">vs Draw Things</a>
+      <a href="./">Back to home</a>
+    </div>
+  </div></section>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="">VibePix</a>
+    <span data-i18n="foot.tag">Local AI image generation · © 2026</span>
+    <div class="sp">
+      <a href="#models" data-i18n="nav.models">Models</a>
+      <a href="#market" data-i18n="nav.market">Skill Store</a>
+      <a href="#download" data-i18n="nav.download">Download</a>
+    </div>
+    <a class="foot-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span> on GitHub</a>
+  </div>
+</footer>
+</body>
+</html>
