@@ -9,6 +9,10 @@
 <meta name="google-site-verification" content="wSzDYCdOSFF8aV_gzUVaZ5NLugTuyZM8E5A3YcoXRs4" />
 <meta name="theme-color" content="#0A0714">
 <link rel="canonical" href="https://supervergil.github.io/vibepix-site/">
+<link rel="alternate" hreflang="zh-CN" href="https://supervergil.github.io/vibepix-site/">
+<link rel="alternate" hreflang="en" href="https://supervergil.github.io/vibepix-site/en.html">
+<link rel="alternate" hreflang="ja" href="https://supervergil.github.io/vibepix-site/ja.html">
+<link rel="alternate" hreflang="x-default" href="https://supervergil.github.io/vibepix-site/">
 <meta property="og:title" content="VibePix — 本地 AI 图像生成桌面应用">
 <meta property="og:description" content="无需配置，提需求就出图；支持局部精细修改，离线运行、隐私不出本机。">
 <meta property="og:image" content="https://supervergil.github.io/vibepix-site/assets/icon.png">
@@ -112,16 +116,18 @@
   .nav-cta{font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);
       padding:8px 16px;border-radius:10px;transition:border-color .2s,background .2s}
   .nav-cta:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
-  @media(max-width:760px){.nav-links a:not(.nav-cta){display:none}.nav-in{gap:10px}.nav-links{gap:10px}.nav-cta{white-space:nowrap;padding:7px 11px;font-size:13px}.brand{font-size:16px;gap:8px}.brand img{width:26px;height:26px}.lang-sel{font-size:11px;padding:5px 22px 5px 10px}}
+  @media(max-width:760px){.nav-links>a:not(.nav-cta){display:none}.nav-in{gap:10px}.nav-links{gap:10px}.nav-cta{white-space:nowrap;padding:7px 11px;font-size:13px}.brand{font-size:16px;gap:8px}.brand img{width:26px;height:26px}.lang-sw a{font-size:10.5px;padding:5px 7px}}
   @media(max-width:400px){.brand{font-size:15px}.nav-cta{font-size:12px;padding:6px 10px}}
   .nav-star,.foot-star{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--text);border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:7px 14px;text-decoration:none}
   .nav-star:hover,.foot-star:hover{border-color:rgba(255,255,255,.25);background:var(--glass-2)}
   .nav-star svg,.foot-star svg{width:14px;height:14px;color:#f7c948;flex:none}
-  .lang-sel{appearance:none;-webkit-appearance:none;font-family:var(--mono);font-size:12.5px;color:var(--text);
-      border:1px solid var(--line);border-radius:999px;padding:7px 26px 7px 13px;cursor:pointer;flex:none;
-      background:var(--glass) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 6"><path d="M1 1l4 4 4-4" fill="none" stroke="%23A79FBB" stroke-width="1.6" stroke-linecap="round"/></svg>') no-repeat right 10px center/9px}
-  .lang-sel:hover{border-color:rgba(255,255,255,.25);background-color:var(--glass-2)}
-  .lang-sel option{background:#161126;color:var(--text)}
+  .lang-sw{display:inline-flex;align-items:center;gap:5px;flex:none}
+  .lang-sw a{font-family:var(--mono);font-size:11.5px;line-height:1;color:var(--muted);text-decoration:none;
+      border:1px solid var(--line);border-radius:999px;padding:6px 9px;
+      transition:border-color .2s,color .2s,background .2s}
+  .lang-sw a:hover{border-color:rgba(255,255,255,.25);color:var(--text);background:var(--glass-2)}
+  .lang-sw a[aria-current="page"]{color:var(--text);border-color:rgba(228,88,240,.5);
+      background:linear-gradient(115deg,rgba(228,88,240,.18),rgba(139,92,246,.18))}
   .copy-link{display:flex;justify-content:center;align-items:center;gap:6px;width:100%;margin-top:10px;padding:10px 0 0;border:0;border-top:1px dashed rgba(255,255,255,.18);background:none;border-radius:0;font-size:13.5px;color:var(--cyan);white-space:nowrap}
   .copy-link svg{width:14px;height:14px;flex:none}
   .copy-link.ok{color:var(--accent)}
@@ -330,16 +336,16 @@
 
 <nav>
   <div class="wrap nav-in">
-    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标"><span class="brand-t">VibePix</span></a>
+    <a class="brand" href="#top"><img src="assets/icon-256.png" alt="VibePix 图标" data-i18n-alt="brand.alt"><span class="brand-t">VibePix</span></a>
     <div class="nav-links">
       <a href="#models" data-i18n="nav.models">模型</a>
       <a href="#features" data-i18n="nav.features">特性</a>
       <a href="#market" data-i18n="nav.market">Skill 商城</a>
-      <select class="lang-sel" aria-label="Language">
-        <option value="zh">中文</option>
-        <option value="en">English</option>
-        <option value="ja">日本語</option>
-      </select>
+      <div class="lang-sw" aria-label="Language">
+        <a href="./" hreflang="zh-CN" lang="zh-CN" title="中文" aria-current="page">中</a>
+        <a href="en.html" hreflang="en" lang="en" title="English">EN</a>
+        <a href="ja.html" hreflang="ja" lang="ja" title="日本語">日</a>
+      </div>
       <a class="nav-cta" href="#download" data-track="nav-download" data-i18n="nav.download">下载</a>
       <a class="nav-star" href="https://github.com/supervergil/vibepix-site" target="_blank" rel="noopener" title="在 GitHub 上给这个项目加星" data-i18n-title="nav.starTitle"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.8 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></svg><span data-star>Star</span></a>
     </div>
@@ -391,7 +397,7 @@
           <div class="demo-bar"><span class="td"></span><span class="td"></span><span class="td"></span><span class="demo-title" data-i18n="demo.title">VibePix · 会话</span></div>
           <div class="demo-body">
             <div class="demo-phase ph-compose">
-              <div class="demo-input"><span id="dType">生成一辆酷炫的跑车在跑道上弯道超越其他车辆</span><span class="caret"></span></div>
+              <div class="demo-input"><span id="dType" data-i18n="demo.prompt">生成一辆酷炫的跑车在跑道上弯道超越其他车辆</span><span class="caret"></span></div>
               <div class="demo-chips"><span>Skills</span><span>1024×1024</span><span data-i18n="demo.chip">Turbo·4 步</span></div>
               <div class="demo-send" id="dSend">➤</div>
             </div>
@@ -404,7 +410,7 @@
             </div>
             <button class="demo-play" id="dPlay" type="button" hidden><span data-i18n="demo.play">▶ 播放演示</span></button>
             <div class="demo-phase ph-img">
-              <img src="assets/demo-car.jpg" alt="演示生成结果：跑车在跑道弯道超越其他车辆">
+              <img src="assets/demo-car.jpg" alt="演示生成结果：跑车在跑道弯道超越其他车辆" data-i18n-alt="demo.alt">
               <div class="demo-cap" data-i18n="demo.cap">生成完成 · 全程本地运行，素材未离开本机</div>
             </div>
           </div>
@@ -419,15 +425,15 @@
     <h2><span data-i18n="styles.h2a">60+ 种风格，</span><span class="grad" data-i18n="styles.h2b">随意选。</span></h2>
     <p class="sec-sub" data-i18n="styles.sub">下面只是其中 9 种——每种都配一张构图一致的参考图，差别一眼看懂；一键切换即生效，不用额外下载。</p>
     <div class="style-grid">
-      <figure><img src="assets/style-presets/anime.jpg" alt="日式动画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s1">日式动画</figcaption></figure>
-      <figure><img src="assets/style-presets/pixar3d.jpg" alt="3D 动画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s2">3D 动画</figcaption></figure>
-      <figure><img src="assets/style-presets/uscartoon.jpg" alt="美式卡通 风格参考图" loading="lazy"><figcaption data-i18n="styles.s3">美式卡通</figcaption></figure>
-      <figure><img src="assets/style-presets/liveaction.jpg" alt="电影实拍 风格参考图" loading="lazy"><figcaption data-i18n="styles.s4">电影实拍</figcaption></figure>
-      <figure><img src="assets/style-presets/hyperreal.jpg" alt="超写实 CG 风格参考图" loading="lazy"><figcaption data-i18n="styles.s5">超写实 CG</figcaption></figure>
-      <figure><img src="assets/style-presets/clay.jpg" alt="黏土定格 风格参考图" loading="lazy"><figcaption data-i18n="styles.s6">黏土定格</figcaption></figure>
-      <figure><img src="assets/style-presets/paper.jpg" alt="纸片动画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s7">纸片动画</figcaption></figure>
-      <figure><img src="assets/style-presets/watercolor.jpg" alt="水彩绘本 风格参考图" loading="lazy"><figcaption data-i18n="styles.s8">水彩绘本</figcaption></figure>
-      <figure><img src="assets/style-presets/oil.jpg" alt="古典油画 风格参考图" loading="lazy"><figcaption data-i18n="styles.s9">古典油画</figcaption></figure>
+      <figure><img src="assets/style-presets/anime.jpg" alt="日式动画 风格参考图" data-i18n-alt="styles.alt1" loading="lazy"><figcaption data-i18n="styles.s1">日式动画</figcaption></figure>
+      <figure><img src="assets/style-presets/pixar3d.jpg" alt="3D 动画 风格参考图" data-i18n-alt="styles.alt2" loading="lazy"><figcaption data-i18n="styles.s2">3D 动画</figcaption></figure>
+      <figure><img src="assets/style-presets/uscartoon.jpg" alt="美式卡通 风格参考图" data-i18n-alt="styles.alt3" loading="lazy"><figcaption data-i18n="styles.s3">美式卡通</figcaption></figure>
+      <figure><img src="assets/style-presets/liveaction.jpg" alt="电影实拍 风格参考图" data-i18n-alt="styles.alt4" loading="lazy"><figcaption data-i18n="styles.s4">电影实拍</figcaption></figure>
+      <figure><img src="assets/style-presets/hyperreal.jpg" alt="超写实 CG 风格参考图" data-i18n-alt="styles.alt5" loading="lazy"><figcaption data-i18n="styles.s5">超写实 CG</figcaption></figure>
+      <figure><img src="assets/style-presets/clay.jpg" alt="黏土定格 风格参考图" data-i18n-alt="styles.alt6" loading="lazy"><figcaption data-i18n="styles.s6">黏土定格</figcaption></figure>
+      <figure><img src="assets/style-presets/paper.jpg" alt="纸片动画 风格参考图" data-i18n-alt="styles.alt7" loading="lazy"><figcaption data-i18n="styles.s7">纸片动画</figcaption></figure>
+      <figure><img src="assets/style-presets/watercolor.jpg" alt="水彩绘本 风格参考图" data-i18n-alt="styles.alt8" loading="lazy"><figcaption data-i18n="styles.s8">水彩绘本</figcaption></figure>
+      <figure><img src="assets/style-presets/oil.jpg" alt="古典油画 风格参考图" data-i18n-alt="styles.alt9" loading="lazy"><figcaption data-i18n="styles.s9">古典油画</figcaption></figure>
     </div>
     <div class="styles-cta">
       <a class="btn btn-primary" href="#download" data-track="styles-cta"><span data-i18n="styles.cta">更多风格，立即体验</span>
@@ -745,12 +751,15 @@
 
 <script>
   /* ---------- i18n: zh / en / ja ----------
-     文案节点挂 data-i18n，title 挂 data-i18n-title；选择存 localStorage 'vp-lang'，
-     首次访问按 navigator.language 判定（zh / en / ja，其余回落 zh）。 */
+     语言页 = 三个静态 URL（index.html / en.html / ja.html），导航里的「中 / EN / 日」是跨页链接。
+     每个变体页的正文都静态写进 HTML（Googlebot 默认渲染态即可见，不依赖 JS）；
+     此字典用于运行期文案（演示动画等）与 data-i18n* 节点的兜底填充。
+     en.html / ja.html 由 tools/build-variants.mjs 从本文件派生，改文案后重跑该脚本即可同步。 */
   (function () {
     var D = {
       zh: {
         "meta.title": "VibePix — 本地 AI 图像生成桌面应用",
+        "og.imageAlt": "VibePix 应用图标：玻璃质感像素方块组成的 V",
         "meta.desc": "VibePix 是无需配置的本地 AI 生图桌面应用：提需求就出图，支持局部精细修改，离线运行、隐私不出本机。支持 Windows 与 macOS。",
         "nav.models": "模型", "nav.features": "特性", "nav.market": "Skill 商城", "nav.download": "下载",
         "nav.starTitle": "在 GitHub 上给这个项目加星",
@@ -773,10 +782,15 @@
         "demo.step1": "提示词重写", "demo.step2": "加载生图模型", "demo.step3": "采样生成",
         "demo.eta": "预计剩余 {s} 秒", "demo.etaInit": "预计剩余 43 秒",
         "demo.play": "▶ 播放演示", "demo.cap": "生成完成 · 全程本地运行，素材未离开本机",
+        "demo.alt": "演示生成结果：跑车在跑道弯道超越其他车辆",
         "styles.h2a": "60+ 种风格，", "styles.h2b": "随意选。",
         "styles.sub": "下面只是其中 9 种——每种都配一张构图一致的参考图，差别一眼看懂；一键切换即生效，不用额外下载。",
         "styles.s1": "日式动画", "styles.s2": "3D 动画", "styles.s3": "美式卡通", "styles.s4": "电影实拍",
         "styles.s5": "超写实 CG", "styles.s6": "黏土定格", "styles.s7": "纸片动画", "styles.s8": "水彩绘本", "styles.s9": "古典油画",
+        "styles.alt1": "日式动画 风格参考图", "styles.alt2": "3D 动画 风格参考图", "styles.alt3": "美式卡通 风格参考图",
+        "styles.alt4": "电影实拍 风格参考图", "styles.alt5": "超写实 CG 风格参考图", "styles.alt6": "黏土定格 风格参考图",
+        "styles.alt7": "纸片动画 风格参考图", "styles.alt8": "水彩绘本 风格参考图", "styles.alt9": "古典油画 风格参考图",
+        "brand.alt": "VibePix 图标",
         "styles.cta": "更多风格，立即体验",
         "plugins.h2a": "插件，", "plugins.h2b": "按需加装。",
         "plugins.sub": "改写、转矢量、加速——在插件市场装上需要的插件，对应工具直接出现在输入框旁。",
@@ -803,6 +817,7 @@
       },
       en: {
         "meta.title": "VibePix — Local AI Image Generation Desktop App",
+        "og.imageAlt": "VibePix app icon: a V formed by glass pixel blocks",
         "meta.desc": "VibePix is a no-setup local AI image generation desktop app: describe it and get an image, refine areas locally, run offline with everything kept on-device. For Windows and macOS.",
         "nav.models": "Models", "nav.features": "Features", "nav.market": "Skill Store", "nav.download": "Download",
         "nav.starTitle": "Star this project on GitHub",
@@ -825,10 +840,15 @@
         "demo.step1": "Rewriting prompt", "demo.step2": "Loading model", "demo.step3": "Sampling",
         "demo.eta": "about {s}s left", "demo.etaInit": "about 43s left",
         "demo.play": "▶ Play demo", "demo.cap": "Done · fully local, nothing left this machine",
+        "demo.alt": "Demo generation result: a sports car overtaking on a track corner",
         "styles.h2a": "60+ styles, ", "styles.h2b": "pick any.",
         "styles.sub": "Nine of them below — each with a composition-matched reference image so the difference is obvious at a glance; one click applies it, nothing extra to download.",
         "styles.s1": "Anime", "styles.s2": "3D Animation", "styles.s3": "US Cartoon", "styles.s4": "Live Action",
         "styles.s5": "Hyperreal CG", "styles.s6": "Claymation", "styles.s7": "Paper Animation", "styles.s8": "Watercolor", "styles.s9": "Classical Oil",
+        "styles.alt1": "Anime style reference image", "styles.alt2": "3D animation style reference image", "styles.alt3": "US cartoon style reference image",
+        "styles.alt4": "Live-action style reference image", "styles.alt5": "Hyperreal CG style reference image", "styles.alt6": "Claymation style reference image",
+        "styles.alt7": "Paper animation style reference image", "styles.alt8": "Watercolor style reference image", "styles.alt9": "Classical oil painting style reference image",
+        "brand.alt": "VibePix app icon",
         "styles.cta": "More styles — try it now",
         "plugins.h2a": "Plugins, ", "plugins.h2b": "add only what you need.",
         "plugins.sub": "Rewriting, vectorizing, speeding up — install a plugin from the store and its tool appears right beside the input box.",
@@ -855,6 +875,7 @@
       },
       ja: {
         "meta.title": "VibePix — ローカルAI画像生成デスクトップアプリ",
+        "og.imageAlt": "VibePix アプリアイコン：ガラスのピクセルブロックでできた V",
         "meta.desc": "VibePix は設定不要のローカルAI画像生成デスクトップアプリ。説明すれば画像が生成され、一部の修正も可能。オフライン動作、データは端末内完結。Windows / macOS 対応。",
         "nav.models": "モデル", "nav.features": "機能", "nav.market": "Skillストア", "nav.download": "ダウンロード",
         "nav.starTitle": "GitHub でスターをお願いします",
@@ -877,10 +898,15 @@
         "demo.step1": "プロンプト書き換え", "demo.step2": "モデル読み込み", "demo.step3": "サンプリング生成",
         "demo.eta": "残り約 {s} 秒", "demo.etaInit": "残り約 43 秒",
         "demo.play": "▶ デモを再生", "demo.cap": "生成完了 · すべて端末内で実行、素材は端末外へ",
+        "demo.alt": "デモ生成結果：コースのカーブで追い抜くスポーツカー",
         "styles.h2a": "60 以上のスタイル、", "styles.h2b": "選び放題。",
         "styles.sub": "以下はその中の 9 種——いずれも構図が揃った参照画像付きで差が一目瞭然。ワンクリックで反映、追加ダウンロード不要。",
         "styles.s1": "日本アニメ", "styles.s2": "3Dアニメ", "styles.s3": "カートゥーン", "styles.s4": "実写",
         "styles.s5": "超リアルCG", "styles.s6": "クレイ", "styles.s7": "紙アニメ", "styles.s8": "水彩絵本", "styles.s9": "古典油絵",
+        "styles.alt1": "アニメ 参考画像", "styles.alt2": "3Dアニメ 参考画像", "styles.alt3": "カートゥーン 参考画像",
+        "styles.alt4": "実写 参考画像", "styles.alt5": "超リアルCG 参考画像", "styles.alt6": "クレイ 参考画像",
+        "styles.alt7": "紙アニメ 参考画像", "styles.alt8": "水彩絵本 参考画像", "styles.alt9": "古典油絵 参考画像",
+        "brand.alt": "VibePix アプリアイコン",
         "styles.cta": "他のスタイルを試す",
         "plugins.h2a": "プラグイン、", "plugins.h2b": "必要なものだけ追加。",
         "plugins.sub": "書き換え・ベクター化・高速化——ストアから入れれば、対応ツールが入力欄のすぐ隣に現れます。",
@@ -933,18 +959,11 @@
       document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
         el.setAttribute("title", window.vpI18n.t(el.getAttribute("data-i18n-title")));
       });
-      var sel = document.querySelector(".lang-sel");
-      if (sel) sel.value = lang;
+      document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+        el.setAttribute("alt", window.vpI18n.t(el.getAttribute("data-i18n-alt")));
+      });
       if (window.vpDemoRefresh) window.vpDemoRefresh();
     }
-    var langSel = document.querySelector(".lang-sel");
-    if (langSel) langSel.addEventListener("change", function () {
-      var l = langSel.value;
-      if (!D[l] || l === lang) return;
-      lang = l;
-      try { localStorage.setItem(KEY, l); } catch (e) {}
-      apply();
-    });
     apply();
   })();
 </script>
