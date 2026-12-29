@@ -19,7 +19,9 @@ Key facts:
 
 ## Site
 
-- Homepage: https://supervergil.github.io/vibepix-site/
+- Homepage (Chinese): https://supervergil.github.io/vibepix-site/
+- English page: https://supervergil.github.io/vibepix-site/en.html
+- Japanese page: https://supervergil.github.io/vibepix-site/ja.html
 - Update feed (in-app updater): https://github.com/supervergil/vibepix-site/releases/latest/download/latest.json
 
 ## Optional

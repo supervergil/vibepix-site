@@ -116,7 +116,38 @@ function cjkResidue(html, langKey) {
   return out;
 }
 
-const src = readFileSync(SRC, "utf8");
+/* 0. 版本号同步：JSON-LD 的 softwareVersion 跟随 release-status.json 的 tag，
+   母版 index.html 一并回写，避免母版与语言页版本不一致。 */
+const STATUS_FILE = resolve(ROOT, "release-status.json");
+function readVersion() {
+  try {
+    const st = JSON.parse(readFileSync(STATUS_FILE, "utf8"));
+    if (st && typeof st.tag === "string" && st.tag.trim()) return st.tag.trim().replace(/^v/, "");
+  } catch { /* release-status.json 缺失或损坏时保持页面原值 */ }
+  return null;
+}
+function syncVersion(html, version) {
+  const re = /("softwareVersion":\s*)"[^"]*"/;
+  if (!re.test(html)) return { html, changed: false };
+  const next = html.replace(re, `$1"${version}"`);
+  return { html: next, changed: next !== html };
+}
+
+let src = readFileSync(SRC, "utf8");
+const version = readVersion();
+if (version) {
+  const synced = syncVersion(src, version);
+  src = synced.html;
+  if (synced.changed) {
+    writeFileSync(SRC, src);
+    console.log(`[version] index.html softwareVersion → ${version}（来自 release-status.json）`);
+  } else {
+    console.log(`[version] softwareVersion 已是 ${version}`);
+  }
+} else {
+  console.log("[version] release-status.json 无 tag，跳过版本同步");
+}
+
 const dict = extractDict(src);
 
 let report = [];
